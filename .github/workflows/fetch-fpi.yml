@@ -24,5 +24,8 @@ jobs:
         run: |
           git add data/fpi.json
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git -c user.name="roundsalmon4" -c user.email="209016228+RoundSalmon4@users.noreply.github.com" commit -m "Update ESPN FPI (daily)"
-          git -c http.extraHeader="Authorization: Basic $b64" push origin main
+          git config user.name "roundsalmon4"
+          git config user.email "209016228+RoundSalmon4@users.noreply.github.com"
+          git commit -m "Update ESPN FPI (daily)"
+          git pull --rebase origin main
+          git push
