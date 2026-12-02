@@ -1,12 +1,12 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/rankings",
-  "fetched_at": "2026-11-30T13:04:39.732Z",
+  "fetched_at": "2026-12-02T03:19:49.358Z",
   "season": 2026,
   "primary": "cfp",
   "primaryLabel": "CFP",
   "poll": "CFP Rankings",
-  "poll_date": "2026-11-24T00:00:00",
-  "poll_updated": "2026-11-24T00:00:00",
+  "poll_date": "2026-12-01T00:00:00",
+  "poll_updated": "2026-12-01T00:00:00",
   "ranks": [
     {
       "rank": 1,
@@ -41,62 +41,62 @@
     {
       "rank": 6,
       "id": "",
-      "espn": "Alabama",
-      "sagarin": "Alabama"
-    },
-    {
-      "rank": 7,
-      "id": "",
       "espn": "Miami",
       "sagarin": "Miami-Florida"
     },
     {
-      "rank": 8,
+      "rank": 7,
       "id": "",
       "espn": "Wake Forest",
       "sagarin": "Wake Forest"
     },
     {
-      "rank": 9,
-      "id": "",
-      "espn": "UCLA",
-      "sagarin": "UCLA"
-    },
-    {
-      "rank": 10,
+      "rank": 8,
       "id": "",
       "espn": "BYU",
       "sagarin": "BYU"
     },
     {
-      "rank": 11,
+      "rank": 9,
       "id": "",
       "espn": "Texas Tech",
       "sagarin": "Texas Tech"
     },
     {
-      "rank": 12,
-      "id": "",
-      "espn": "Oregon",
-      "sagarin": "Oregon"
-    },
-    {
-      "rank": 13,
+      "rank": 10,
       "id": "",
       "espn": "Iowa",
       "sagarin": "Iowa"
     },
     {
-      "rank": 14,
+      "rank": 11,
       "id": "",
       "espn": "Indiana",
       "sagarin": "Indiana"
     },
     {
-      "rank": 15,
+      "rank": 12,
       "id": "",
       "espn": "Southern California",
       "sagarin": "Southern California"
+    },
+    {
+      "rank": 13,
+      "id": "",
+      "espn": "Alabama",
+      "sagarin": "Alabama"
+    },
+    {
+      "rank": 14,
+      "id": "",
+      "espn": "UCLA",
+      "sagarin": "UCLA"
+    },
+    {
+      "rank": 15,
+      "id": "",
+      "espn": "Oklahoma",
+      "sagarin": "Oklahoma"
     },
     {
       "rank": 16,
@@ -107,8 +107,8 @@
     {
       "rank": 17,
       "id": "",
-      "espn": "Oklahoma",
-      "sagarin": "Oklahoma"
+      "espn": "Oregon",
+      "sagarin": "Oregon"
     },
     {
       "rank": 18,
@@ -119,44 +119,44 @@
     {
       "rank": 19,
       "id": "",
-      "espn": "Louisville",
-      "sagarin": "Louisville"
-    },
-    {
-      "rank": 20,
-      "id": "",
       "espn": "Florida",
       "sagarin": "Florida"
     },
     {
-      "rank": 21,
+      "rank": 20,
       "id": "",
       "espn": "Ohio State",
       "sagarin": "Ohio State"
     },
     {
-      "rank": 22,
+      "rank": 21,
       "id": "",
       "espn": "Ole Miss",
       "sagarin": "Mississippi"
     },
     {
-      "rank": 23,
-      "id": "",
-      "espn": "Missouri",
-      "sagarin": "Missouri"
-    },
-    {
-      "rank": 24,
+      "rank": 22,
       "id": "",
       "espn": "Washington",
       "sagarin": "Washington"
     },
     {
+      "rank": 23,
+      "id": "",
+      "espn": "Auburn",
+      "sagarin": "Auburn"
+    },
+    {
+      "rank": 24,
+      "id": "",
+      "espn": "Kentucky",
+      "sagarin": "Kentucky"
+    },
+    {
       "rank": 25,
       "id": "",
-      "espn": "Nebraska",
-      "sagarin": "Nebraska"
+      "espn": "Wisconsin",
+      "sagarin": "Wisconsin"
     }
   ],
   "byTeam": {
@@ -165,26 +165,26 @@
     "Texas": 3,
     "Notre Dame": 4,
     "Tennessee": 5,
-    "Alabama": 6,
-    "Miami-Florida": 7,
-    "Wake Forest": 8,
-    "UCLA": 9,
-    "BYU": 10,
-    "Texas Tech": 11,
-    "Oregon": 12,
-    "Iowa": 13,
-    "Indiana": 14,
-    "Southern California": 15,
+    "Miami-Florida": 6,
+    "Wake Forest": 7,
+    "BYU": 8,
+    "Texas Tech": 9,
+    "Iowa": 10,
+    "Indiana": 11,
+    "Southern California": 12,
+    "Alabama": 13,
+    "UCLA": 14,
+    "Oklahoma": 15,
     "Arizona": 16,
-    "Oklahoma": 17,
+    "Oregon": 17,
     "Houston": 18,
-    "Louisville": 19,
-    "Florida": 20,
-    "Ohio State": 21,
-    "Mississippi": 22,
-    "Missouri": 23,
-    "Washington": 24,
-    "Nebraska": 25
+    "Florida": 19,
+    "Ohio State": 20,
+    "Mississippi": 21,
+    "Washington": 22,
+    "Auburn": 23,
+    "Kentucky": 24,
+    "Wisconsin": 25
   },
   "polls": {
     "ap": {
@@ -766,13 +766,13 @@
       }
     },
     "cfp": {
-      "id": "89",
+      "id": "90",
       "name": "CFP Rankings",
       "shortName": "CFP Rankings",
       "type": "cfp",
       "source": "https://collegefootballplayoff.com/api/v2/rankings",
-      "date": "2026-11-24T00:00:00",
-      "updated": "2026-11-24T00:00:00",
+      "date": "2026-12-01T00:00:00",
+      "updated": "2026-12-01T00:00:00",
       "ranks": [
         {
           "rank": 1,
@@ -807,62 +807,62 @@
         {
           "rank": 6,
           "id": "",
-          "espn": "Alabama",
-          "sagarin": "Alabama"
-        },
-        {
-          "rank": 7,
-          "id": "",
           "espn": "Miami",
           "sagarin": "Miami-Florida"
         },
         {
-          "rank": 8,
+          "rank": 7,
           "id": "",
           "espn": "Wake Forest",
           "sagarin": "Wake Forest"
         },
         {
-          "rank": 9,
-          "id": "",
-          "espn": "UCLA",
-          "sagarin": "UCLA"
-        },
-        {
-          "rank": 10,
+          "rank": 8,
           "id": "",
           "espn": "BYU",
           "sagarin": "BYU"
         },
         {
-          "rank": 11,
+          "rank": 9,
           "id": "",
           "espn": "Texas Tech",
           "sagarin": "Texas Tech"
         },
         {
-          "rank": 12,
-          "id": "",
-          "espn": "Oregon",
-          "sagarin": "Oregon"
-        },
-        {
-          "rank": 13,
+          "rank": 10,
           "id": "",
           "espn": "Iowa",
           "sagarin": "Iowa"
         },
         {
-          "rank": 14,
+          "rank": 11,
           "id": "",
           "espn": "Indiana",
           "sagarin": "Indiana"
         },
         {
-          "rank": 15,
+          "rank": 12,
           "id": "",
           "espn": "Southern California",
           "sagarin": "Southern California"
+        },
+        {
+          "rank": 13,
+          "id": "",
+          "espn": "Alabama",
+          "sagarin": "Alabama"
+        },
+        {
+          "rank": 14,
+          "id": "",
+          "espn": "UCLA",
+          "sagarin": "UCLA"
+        },
+        {
+          "rank": 15,
+          "id": "",
+          "espn": "Oklahoma",
+          "sagarin": "Oklahoma"
         },
         {
           "rank": 16,
@@ -873,8 +873,8 @@
         {
           "rank": 17,
           "id": "",
-          "espn": "Oklahoma",
-          "sagarin": "Oklahoma"
+          "espn": "Oregon",
+          "sagarin": "Oregon"
         },
         {
           "rank": 18,
@@ -885,44 +885,44 @@
         {
           "rank": 19,
           "id": "",
-          "espn": "Louisville",
-          "sagarin": "Louisville"
-        },
-        {
-          "rank": 20,
-          "id": "",
           "espn": "Florida",
           "sagarin": "Florida"
         },
         {
-          "rank": 21,
+          "rank": 20,
           "id": "",
           "espn": "Ohio State",
           "sagarin": "Ohio State"
         },
         {
-          "rank": 22,
+          "rank": 21,
           "id": "",
           "espn": "Ole Miss",
           "sagarin": "Mississippi"
         },
         {
-          "rank": 23,
-          "id": "",
-          "espn": "Missouri",
-          "sagarin": "Missouri"
-        },
-        {
-          "rank": 24,
+          "rank": 22,
           "id": "",
           "espn": "Washington",
           "sagarin": "Washington"
         },
         {
+          "rank": 23,
+          "id": "",
+          "espn": "Auburn",
+          "sagarin": "Auburn"
+        },
+        {
+          "rank": 24,
+          "id": "",
+          "espn": "Kentucky",
+          "sagarin": "Kentucky"
+        },
+        {
           "rank": 25,
           "id": "",
-          "espn": "Nebraska",
-          "sagarin": "Nebraska"
+          "espn": "Wisconsin",
+          "sagarin": "Wisconsin"
         }
       ],
       "byTeam": {
@@ -931,28 +931,28 @@
         "Texas": 3,
         "Notre Dame": 4,
         "Tennessee": 5,
-        "Alabama": 6,
-        "Miami-Florida": 7,
-        "Wake Forest": 8,
-        "UCLA": 9,
-        "BYU": 10,
-        "Texas Tech": 11,
-        "Oregon": 12,
-        "Iowa": 13,
-        "Indiana": 14,
-        "Southern California": 15,
+        "Miami-Florida": 6,
+        "Wake Forest": 7,
+        "BYU": 8,
+        "Texas Tech": 9,
+        "Iowa": 10,
+        "Indiana": 11,
+        "Southern California": 12,
+        "Alabama": 13,
+        "UCLA": 14,
+        "Oklahoma": 15,
         "Arizona": 16,
-        "Oklahoma": 17,
+        "Oregon": 17,
         "Houston": 18,
-        "Louisville": 19,
-        "Florida": 20,
-        "Ohio State": 21,
-        "Mississippi": 22,
-        "Missouri": 23,
-        "Washington": 24,
-        "Nebraska": 25
+        "Florida": 19,
+        "Ohio State": 20,
+        "Mississippi": 21,
+        "Washington": 22,
+        "Auburn": 23,
+        "Kentucky": 24,
+        "Wisconsin": 25
       }
     }
   },
-  "signature": "fa4a9b2d"
+  "signature": "34a9d62b"
 }
