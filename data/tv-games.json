@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
-  "fetched_at": "2026-11-30T13:12:15.284Z",
+  "fetched_at": "2026-12-02T06:25:37.089Z",
   "season": 2026,
   "startWeek": 14,
   "games": [
@@ -21,7 +21,7 @@
       "city": "Lynchburg, VA",
       "spread": -13.5,
       "details": "LIB -13.5",
-      "overUnder": 51.5
+      "overUnder": 50.5
     },
     {
       "id": "401869546",
@@ -38,9 +38,9 @@
       "tv": "ESPN",
       "venue": "Allen E. Paulson Stadium",
       "city": "Statesboro, GA",
-      "spread": -3,
-      "details": "GASO -3",
-      "overUnder": 51.5
+      "spread": -2.5,
+      "details": "GASO -2.5",
+      "overUnder": 52.5
     },
     {
       "id": "401869533",
@@ -114,9 +114,9 @@
       "tv": "ABC",
       "venue": "Bank of America Stadium",
       "city": "Charlotte, NC",
-      "spread": -3,
-      "details": "MIA -3",
-      "overUnder": 58.5
+      "spread": -3.5,
+      "details": "MIA -3.5",
+      "overUnder": 56.5
     },
     {
       "id": "401869536",
@@ -135,7 +135,7 @@
       "city": "Detroit, MI",
       "spread": 7.5,
       "details": "TOL -7.5",
-      "overUnder": 49.5
+      "overUnder": 48.5
     },
     {
       "id": "401934104",
@@ -152,9 +152,9 @@
       "tv": "ESPN+",
       "venue": "Five Star Stadium",
       "city": "Macon, GA",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": 7.5,
+      "details": "UND -7.5",
+      "overUnder": 57.5
     },
     {
       "id": "401934110",
@@ -171,9 +171,9 @@
       "tv": "ESPN+",
       "venue": "Stambaugh Stadium",
       "city": "Youngstown, OH",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -11.5,
+      "details": "YSU -11.5",
+      "overUnder": 62.5
     },
     {
       "id": "401872642",
@@ -190,9 +190,9 @@
       "tv": "ESPN2",
       "venue": "Panther Stadium",
       "city": "Prairie View, TX",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -1.5,
+      "details": "PV -1.5",
+      "overUnder": 50.5
     },
     {
       "id": "401934108",
@@ -209,9 +209,9 @@
       "tv": "ESPN+",
       "venue": "Provost Umphrey Stadium",
       "city": "Beaumont, TX",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": 1.5,
+      "details": "APSU -1.5",
+      "overUnder": 55.5
     },
     {
       "id": "401934109",
@@ -228,9 +228,9 @@
       "tv": "ESPN+",
       "venue": "Homer Bryce Stadium",
       "city": "Nacogdoches, TX",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -16.5,
+      "details": "SFA -16.5",
+      "overUnder": 51.5
     },
     {
       "id": "401934105",
@@ -247,9 +247,9 @@
       "tv": "ESPN+",
       "venue": "Bobcat Stadium (MT)",
       "city": "Bozeman, MT",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -18.5,
+      "details": "MTST -18.5",
+      "overUnder": 56.5
     },
     {
       "id": "401934107",
@@ -266,9 +266,9 @@
       "tv": "ESPN+",
       "venue": "Dana J. Dykhouse Stadium",
       "city": "Brookings, SD",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -20.5,
+      "details": "SDST -20.5",
+      "overUnder": 59.5
     },
     {
       "id": "401869545",
@@ -304,9 +304,9 @@
       "tv": "ESPN+",
       "venue": "Tarleton Memorial Stadium",
       "city": "Stephenville, TX",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -6.5,
+      "details": "TAR -6.5",
+      "overUnder": 67.5
     },
     {
       "id": "401869532",
@@ -323,8 +323,8 @@
       "tv": "ABC",
       "venue": "Alamodome",
       "city": "San Antonio, TX",
-      "spread": -7.5,
-      "details": "UTSA -7.5",
+      "spread": -7,
+      "details": "UTSA -7",
       "overUnder": 54.5
     },
     {
@@ -333,17 +333,17 @@
       "week": 14,
       "neutral": true,
       "completed": false,
-      "homeId": "26",
-      "awayId": "84",
-      "homeName": "UCLA",
-      "awayName": "Indiana",
+      "homeId": "84",
+      "awayId": "26",
+      "homeName": "Indiana",
+      "awayName": "UCLA",
       "homeScore": null,
       "awayScore": null,
       "tv": "Fox",
       "venue": "Lucas Oil Stadium",
       "city": "Indianapolis, IN",
-      "spread": 13.5,
-      "details": "IU -13.5",
+      "spread": -14,
+      "details": "IU -14",
       "overUnder": 38.5
     },
     {
@@ -358,12 +358,12 @@
       "awayName": "N Arizona",
       "homeScore": null,
       "awayScore": null,
-      "tv": "ESPN+",
+      "tv": "ESPN",
       "venue": "The DakotaDome",
       "city": "Vermillion, SD",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -9.5,
+      "details": "SDAK -9.5",
+      "overUnder": 59.5
     },
     {
       "id": "401934111",
@@ -461,5 +461,5 @@
       "overUnder": null
     }
   ],
-  "signature": "142ec53e"
+  "signature": "5e19f805"
 }
