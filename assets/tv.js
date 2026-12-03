@@ -124,6 +124,33 @@
       ctx.divisionStandings = SG.state.modules.playoff.divisionStandings(METHOD);
     }
 
+    // Actual CCG matchups (conference championship games) from projected standings
+    var ccgSet = {};
+    var standings = SG.projectedStandings ? SG.projectedStandings(METHOD) : null;
+    if (standings && standings.ccgs) {
+      Object.keys(standings.ccgs).forEach(function(conf) {
+        var m = standings.ccgs[conf].matchup;
+        if (m && m.a && m.b) {
+          var key = [SG.normalizeName(m.a.team), SG.normalizeName(m.b.team)].sort().join("|");
+          ccgSet[key] = true;
+        }
+      });
+    }
+    // Playoff first-round matchups from the deterministic 12-team field
+    var playoffSet = {};
+    var pf = SG.playoffField ? SG.playoffField(12, METHOD) : null;
+    if (pf && pf.seeds) {
+      [[8,9],[5,12],[7,10],[6,11]].forEach(function(p) {
+        var t1 = pf.seeds[p[0]], t2 = pf.seeds[p[1]];
+        if (t1 && t2) {
+          var key = [SG.normalizeName(t1.team), SG.normalizeName(t2.team)].sort().join("|");
+          playoffSet[key] = true;
+        }
+      });
+    }
+    ctx.ccgMatchups = ccgSet;
+    ctx.playoffMatchups = playoffSet;
+
     return ctx;
   }
 
@@ -236,6 +263,16 @@
 
     var rival = isRivalry(na, nb) ? 1 : 0;
 
+    // Actual conference championship game or playoff game take priority over
+    // implications labels. A CCG game is an actual title game, not just one
+    // with CCG implications. A playoff game is a first-round CFP matchup.
+    var isCCGGame = false, isPlayoffGame = false;
+    if (a && b) {
+      var gKey = [SG.normalizeName(na), SG.normalizeName(nb)].sort().join("|");
+      if (ctx.ccgMatchups && ctx.ccgMatchups[gKey]) isCCGGame = true;
+      if (ctx.playoffMatchups && ctx.playoffMatchups[gKey]) isPlayoffGame = true;
+    }
+
     // Weights: CCG-implication games get the CCG component; others renormalize
     var hasCCG = ccgImplications > 0;
     var value;
@@ -250,7 +287,9 @@
     var apA = a ? SG.apRank(na) : null;
     var apB = b ? SG.apRank(nb) : null;
     var reason;
-    if (ccgImplications > 0 && rival) reason = "Rivalry, CCG implications";
+    if (isPlayoffGame) reason = "Playoff Game";
+    else if (isCCGGame) reason = "Conference Championship";
+    else if (ccgImplications > 0 && rival) reason = "Rivalry, CCG implications";
     else if (ccgImplications > 0) reason = "CCG implications";
     else if (inFieldA && inFieldB && rival) reason = "Rivalry, playoff stakes";
     else if (inFieldA && inFieldB) reason = "Playoff clash";
