@@ -24,6 +24,7 @@
     "connecticut": "uconn",
     "mississippi": "ole miss",
     "southern california": "usc",
+    "new mexico": "new mexico lobos",
     "appalachian state": "app state",
     "sam houston state": "sam houston",
     "monmouth nj": "monmouth",

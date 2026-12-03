@@ -124,8 +124,11 @@
       ctx.divisionStandings = SG.state.modules.playoff.divisionStandings(METHOD);
     }
 
-    // Actual CCG matchups (conference championship games) from projected standings
+    // Actual CCG matchups (conference championship games) from projected standings.
+    // Store both exact matchup keys (for precise labeling) and top-2 teams per
+    // conference (for robust labeling when tiebreakers differ from the model).
     var ccgSet = {};
+    var ccgTop2 = {};
     var standings = SG.projectedStandings ? SG.projectedStandings(METHOD) : null;
     if (standings && standings.ccgs) {
       Object.keys(standings.ccgs).forEach(function(conf) {
@@ -133,6 +136,7 @@
         if (m && m.a && m.b) {
           var key = [SG.normalizeName(m.a.team), SG.normalizeName(m.b.team)].sort().join("|");
           ccgSet[key] = true;
+          ccgTop2[conf] = [m.a.team, m.b.team];
         }
       });
     }
@@ -149,6 +153,7 @@
       });
     }
     ctx.ccgMatchups = ccgSet;
+    ctx.ccgTop2 = ccgTop2;
     ctx.playoffMatchups = playoffSet;
 
     return ctx;
@@ -263,15 +268,32 @@
 
     var rival = isRivalry(na, nb) ? 1 : 0;
 
-    // Restrict CCG/playoff labels to the weeks those games actually happen.
-    // Without this, a regular-season game between two teams that happen to
-    // match a projected CCG or playoff matchup could be mislabeled.
+    // Actual conference championship game or playoff game take priority over
+    // implications labels. A CCG game is an actual title game, not just one
+    // with CCG implications. A playoff game is a first-round CFP matchup.
+    // CCG detection matches either the exact projected matchup, or (more
+    // robustly) both teams being the projected top-2 of the same conference.
+    // This handles cases where the conference tiebreakers differ from the model.
     var isCCGGame = false, isPlayoffGame = false;
     if (a && b) {
       var gKey = [SG.normalizeName(na), SG.normalizeName(nb)].sort().join("|");
-      // Conference championship games happen in the CCG week (week 14 for 2026).
+      // Exact matchup from projected standings
       if (ctx.ccgMatchups && ctx.ccgMatchups[gKey] && g.week === 14) isCCGGame = true;
-      // First-round CFP playoff games happen in playoff weeks (week 15+).
+      // Robust: both teams are projected top-2 of the same conference in CCG week
+      if (!isCCGGame && g.week === 14 && ctx.ccgTop2) {
+        Object.keys(ctx.ccgTop2).forEach(function(conf) {
+          var top2 = ctx.ccgTop2[conf];
+          if (top2 && top2.length === 2) {
+            var n1 = SG.normalizeName(top2[0]);
+            var n2 = SG.normalizeName(top2[1]);
+            if ((n1 === SG.normalizeName(na) && n2 === SG.normalizeName(nb)) ||
+                (n1 === SG.normalizeName(nb) && n2 === SG.normalizeName(na))) {
+              isCCGGame = true;
+            }
+          }
+        });
+      }
+      // Playoff first-round matchups only in playoff weeks
       if (ctx.playoffMatchups && ctx.playoffMatchups[gKey] && g.week >= 15) isPlayoffGame = true;
     }
 
