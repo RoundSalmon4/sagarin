@@ -787,8 +787,9 @@
     }
     // All teams with simulation chances (from server-loaded sim data)
     var all = Object.keys(sim.field || {}).map(function(name) { return { name: name, c: sim.field[name], pct: sim.field[name] / (sim.n || 100000) }; });
-    // Bubble = teams with chances that are NOT in the projected field
-    var bubble = all.filter(function(r) { return !projectedFieldTeams[r.name]; })
+    // Bubble = teams with chances that are NOT in the projected field,
+    // excluding teams with zero or sub-0.05% chance (displays as 0.0%)
+    var bubble = all.filter(function(r) { return !projectedFieldTeams[r.name] && r.c > 0 && r.pct * 100 >= 0.05; })
       .sort(function(a, b) { return b.pct - a.pct || b.c - a.c; })
       .slice(0, 20);
     var methodLabel = view.method === "rating" ? "RATING" : SG.methodLabel(view.method);
