@@ -322,14 +322,36 @@ function simContext(teams, espnGames, espnIdToSag, method, homeEdge) {
   teams.forEach(function (t) { if (t.level === "A") confOf[t.team] = mergeConf(t.conference); });
   var base = {};
   var games = [];
+  // Track which team pairs have already had a conference game counted.
+  // Duplicate matchups (same teams playing twice) should not double-count
+  // conference games — only the first meeting counts, unless it's the actual
+  // CCG which is handled separately by ccgOutcomes/foldCcg.
+  var confGameSeen = {};
   espnGames.forEach(function (g) {
     var h = espnIdToSag[g.homeId];
     var a = espnIdToSag[g.awayId];
     if (g.completed && g.homeScore !== null && g.awayScore !== null) {
+      if (h && a) {
+        var sameConf = confOf[h.team] && confOf[a.team] && confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND.";
+        if (sameConf) {
+          var pairKey = [h.team, a.team].sort().join("|");
+          if (confGameSeen[pairKey]) {
+            applyResultNoConf(base, confOf, h, a, g.homeScore > g.awayScore);
+            return;
+          }
+          confGameSeen[pairKey] = true;
+        }
+      }
       applyResult(base, confOf, h, a, g.homeScore > g.awayScore);
     } else if (h && a) {
+      var sameConf = h && a && confOf[h.team] && confOf[a.team] && confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND.";
+      if (sameConf) {
+        var pairKey = [h.team, a.team].sort().join("|");
+        if (confGameSeen[pairKey]) return; // skip duplicate remaining conference game
+        confGameSeen[pairKey] = true;
+      }
       var p = normCdf((h[method] - a[method] + (g.neutral ? 0 : homeEdge)) / SIGMA);
-      games.push({ h: h.team, a: a.team, p: p, conf: confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND." });
+      games.push({ h: h.team, a: a.team, p: p, conf: sameConf });
     } else if (h) {
       applyResult(base, confOf, h, null, true);
     } else if (a) {
@@ -337,6 +359,13 @@ function simContext(teams, espnGames, espnIdToSag, method, homeEdge) {
     }
   });
   return { base: base, games: games };
+}
+
+// applyResult variant that counts overall W/L but not conference W/L,
+// used for duplicate conference matchups.
+function applyResultNoConf(rec, confOf, h, a, hWin) {
+  if (h) { var rh = getRec(rec, h.team); rh.ow += hWin ? 1 : 0; rh.ol += hWin ? 0 : 1; }
+  if (a) { var ra = getRec(rec, a.team); ra.ow += hWin ? 0 : 1; ra.ol += hWin ? 1 : 0; }
 }
 
 function computeSim(format, method, ratings, espnGames, espnIdToSag, resume, homeEdge, fpiData, apData) {
