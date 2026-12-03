@@ -4,70 +4,53 @@
     "Georgia": 100000,
     "Utah": 100000,
     "Notre Dame": 100000,
-    "Miami-Florida": 100000,
-    "Texas": 100000,
-    "Alabama": 100000,
-    "Tennessee": 100000,
-    "Iowa": 100000,
-    "Texas Tech": 100000,
-    "Oregon": 100000,
     "Wake Forest": 100000,
+    "Tennessee": 100000,
+    "Texas": 100000,
     "Indiana": 100000,
+    "Iowa": 100000,
+    "Miami-Florida": 100000,
+    "Texas Tech": 100000,
+    "Alabama": 100000,
     "BYU": 100000,
-    "UCLA": 100000,
     "Ohio State": 100000,
-    "Louisville": 100000,
-    "Mississippi": 100000,
     "Southern California": 100000,
-    "Oklahoma": 78792,
-    "Arizona": 75568,
-    "LSU": 78903,
-    "Boise State": 98327,
-    "Wisconsin": 30845,
-    "Oklahoma State": 10097,
-    "Florida": 68377,
-    "Houston": 58010,
-    "Auburn": 12766,
-    "Kentucky": 8900,
-    "Nebraska": 25974,
-    "Missouri": 51415,
-    "Louisiana Tech": 299,
-    "Liberty": 1128,
-    "New Mexico": 192,
-    "Washington": 353,
-    "UTSA": 51,
-    "Texas State": 3
+    "Oregon": 100000,
+    "Mississippi": 100000,
+    "Oklahoma": 100000,
+    "Arizona": 100000,
+    "UCLA": 100000,
+    "Florida": 100000,
+    "LSU": 100000,
+    "Auburn": 100000,
+    "Houston": 100000,
+    "Boise State": 86899,
+    "Liberty": 13101
   },
   "champ": {
-    "Tennessee": 6813,
-    "Texas": 13830,
-    "Oregon": 5603,
-    "Georgia": 26765,
-    "Louisville": 566,
-    "Iowa": 2052,
-    "Alabama": 8201,
-    "Miami-Florida": 4628,
-    "Wake Forest": 3519,
-    "Notre Dame": 13468,
-    "Mississippi": 573,
-    "Texas Tech": 1331,
-    "BYU": 497,
-    "Utah": 4439,
-    "LSU": 1029,
-    "Indiana": 1741,
-    "UCLA": 1510,
-    "Ohio State": 2313,
-    "Oklahoma": 415,
-    "Southern California": 206,
-    "Missouri": 105,
-    "Arizona": 110,
-    "Houston": 31,
-    "Wisconsin": 51,
-    "Florida": 109,
-    "Auburn": 14,
-    "Nebraska": 62,
-    "Kentucky": 6,
-    "Oklahoma State": 6,
+    "Georgia": 31006,
+    "Texas": 11767,
+    "Notre Dame": 14514,
+    "Utah": 4700,
+    "Tennessee": 6653,
+    "Alabama": 2860,
+    "Oklahoma": 474,
+    "Miami-Florida": 4542,
+    "Florida": 162,
+    "LSU": 1302,
+    "Southern California": 919,
+    "Oregon": 2386,
+    "Ohio State": 3902,
+    "Wake Forest": 3732,
+    "Iowa": 3649,
+    "Texas Tech": 2368,
+    "Auburn": 215,
+    "Indiana": 3253,
+    "Mississippi": 610,
+    "Houston": 67,
+    "BYU": 648,
+    "UCLA": 116,
+    "Arizona": 148,
     "Boise State": 7
   },
   "bcs": {
@@ -79,23 +62,23 @@
       "https://masseyratings.com/cf/ratings",
       "https://wolferatings.com/ratings.htm"
     ],
-    "fetched_at": "2026-11-01T20:12:24.607Z",
-    "signature": "8bfdd229",
+    "fetched_at": "2026-12-02T03:19:57.797Z",
+    "signature": "5b8105c9",
     "top3": [
       {
         "rank": 1,
-        "team": "Miami-Florida",
-        "score": 0.9768166992824527
+        "team": "Georgia",
+        "score": 0.9854920634920635
       },
       {
         "rank": 2,
-        "team": "Georgia",
-        "score": 0.9178773646444879
+        "team": "Utah",
+        "score": 0.9679947089947091
       },
       {
         "rank": 3,
-        "team": "Utah",
-        "score": 0.8604109589041097
+        "team": "Notre Dame",
+        "score": 0.9092698412698413
       }
     ]
   },
@@ -103,23 +86,23 @@
     "source": [
       "https://www.espn.com/college-football/fpi/_/view/fpi"
     ],
-    "fetched_at": "2026-11-02T19:51:04.943Z",
-    "signature": "fpi-mvzocc1c",
+    "fetched_at": "2026-12-03T10:06:20.951Z",
+    "signature": "fpi-mx7e3rq0",
     "top3": [
       {
         "rank": 1,
-        "team": "Notre Dame Fighting Irish",
-        "score": 26.8
+        "team": "Georgia Bulldogs",
+        "score": 30
       },
       {
         "rank": 2,
-        "team": "Ohio State Buckeyes",
-        "score": 26.2
+        "team": "Notre Dame Fighting Irish",
+        "score": 28.1
       },
       {
         "rank": 3,
-        "team": "Miami Hurricanes",
-        "score": 26.1
+        "team": "Texas Longhorns",
+        "score": 25.1
       }
     ]
   }

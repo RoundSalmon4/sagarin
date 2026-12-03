@@ -3,46 +3,36 @@
   "field": {
     "Georgia": 100000,
     "Utah": 100000,
+    "Texas": 100000,
     "Notre Dame": 100000,
-    "Indiana": 81974,
-    "Alabama": 100000,
-    "Wake Forest": 28427,
-    "Tennessee": 99205,
-    "Texas": 99965,
-    "Oregon": 82629,
-    "Miami-Florida": 99663,
-    "Texas Tech": 88269,
-    "Boise State": 82571,
-    "Iowa": 48396,
-    "Liberty": 14754,
-    "UCLA": 54493,
-    "UTSA": 1041,
-    "BYU": 11740,
-    "Louisville": 4288,
-    "Ohio State": 951,
-    "New Mexico": 885,
-    "Louisiana Tech": 337,
-    "North Dakota State": 409,
-    "Air Force": 3
+    "Tennessee": 100000,
+    "Miami-Florida": 100000,
+    "Wake Forest": 100000,
+    "BYU": 100000,
+    "Texas Tech": 100000,
+    "Iowa": 100000,
+    "Indiana": 89656,
+    "Boise State": 76745,
+    "New Mexico": 5662,
+    "UCLA": 10344,
+    "Liberty": 14980,
+    "UTSA": 2565,
+    "North Dakota State": 48
   },
   "champ": {
-    "Notre Dame": 19647,
-    "Georgia": 26336,
-    "Texas": 11391,
-    "Indiana": 5157,
-    "Miami-Florida": 11668,
-    "Alabama": 7926,
-    "Utah": 4180,
-    "Tennessee": 4650,
-    "UCLA": 756,
-    "Oregon": 4198,
-    "Iowa": 747,
-    "Texas Tech": 2816,
-    "Wake Forest": 377,
-    "BYU": 66,
-    "Louisville": 27,
-    "Ohio State": 35,
-    "Boise State": 23
+    "Notre Dame": 19906,
+    "Texas": 16838,
+    "Georgia": 31334,
+    "Indiana": 3503,
+    "Texas Tech": 1951,
+    "Iowa": 2788,
+    "Utah": 6839,
+    "Wake Forest": 2265,
+    "Miami-Florida": 7428,
+    "Tennessee": 6168,
+    "BYU": 926,
+    "UCLA": 43,
+    "Boise State": 11
   },
   "bcs": {
     "source": [
@@ -53,23 +43,23 @@
       "https://masseyratings.com/cf/ratings",
       "https://wolferatings.com/ratings.htm"
     ],
-    "fetched_at": "2026-11-01T20:12:24.607Z",
-    "signature": "8bfdd229",
+    "fetched_at": "2026-12-02T03:19:57.797Z",
+    "signature": "5b8105c9",
     "top3": [
       {
         "rank": 1,
-        "team": "Miami-Florida",
-        "score": 0.9768166992824527
+        "team": "Georgia",
+        "score": 0.9854920634920635
       },
       {
         "rank": 2,
-        "team": "Georgia",
-        "score": 0.9178773646444879
+        "team": "Utah",
+        "score": 0.9679947089947091
       },
       {
         "rank": 3,
-        "team": "Utah",
-        "score": 0.8604109589041097
+        "team": "Notre Dame",
+        "score": 0.9092698412698413
       }
     ]
   },
@@ -77,23 +67,23 @@
     "source": [
       "https://www.espn.com/college-football/fpi/_/view/fpi"
     ],
-    "fetched_at": "2026-11-02T19:51:04.943Z",
-    "signature": "fpi-mvzocc1c",
+    "fetched_at": "2026-12-03T10:06:20.951Z",
+    "signature": "fpi-mx7e3rq0",
     "top3": [
       {
         "rank": 1,
-        "team": "Notre Dame Fighting Irish",
-        "score": 26.8
+        "team": "Georgia Bulldogs",
+        "score": 30
       },
       {
         "rank": 2,
-        "team": "Ohio State Buckeyes",
-        "score": 26.2
+        "team": "Notre Dame Fighting Irish",
+        "score": 28.1
       },
       {
         "rank": 3,
-        "team": "Miami Hurricanes",
-        "score": 26.1
+        "team": "Texas Longhorns",
+        "score": 25.1
       }
     ]
   }

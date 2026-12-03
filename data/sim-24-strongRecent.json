@@ -4,68 +4,55 @@
     "Georgia": 100000,
     "Wake Forest": 100000,
     "Utah": 100000,
-    "Texas": 100000,
     "Notre Dame": 100000,
     "Tennessee": 100000,
-    "Alabama": 100000,
-    "UCLA": 100000,
-    "Iowa": 100000,
-    "Oregon": 100000,
     "Texas Tech": 100000,
+    "Iowa": 100000,
+    "Texas": 100000,
     "BYU": 100000,
-    "Miami-Florida": 100000,
     "Indiana": 100000,
-    "Louisville": 100000,
-    "Louisiana Tech": 85945,
-    "Arizona": 89799,
-    "Boise State": 82513,
-    "Ohio State": 82543,
-    "Mississippi": 90197,
-    "Houston": 57741,
-    "LSU": 73111,
-    "Missouri": 43086,
-    "Liberty": 93934,
-    "Nebraska": 29461,
-    "Oklahoma": 53685,
-    "Oklahoma State": 72426,
-    "Southern California": 21401,
-    "Wisconsin": 17914,
-    "Air Force": 1503,
-    "Florida": 1490,
-    "New Mexico": 2971,
-    "Texas State": 279,
-    "Auburn": 1
+    "Miami-Florida": 100000,
+    "Alabama": 100000,
+    "Arizona": 100000,
+    "Ohio State": 100000,
+    "Southern California": 100000,
+    "Oregon": 100000,
+    "Boise State": 77153,
+    "Oklahoma": 100000,
+    "Mississippi": 100000,
+    "Houston": 100000,
+    "LSU": 100000,
+    "Auburn": 100000,
+    "Wisconsin": 75131,
+    "Liberty": 94689,
+    "UCLA": 53027
   },
   "champ": {
-    "Georgia": 40773,
-    "Wake Forest": 24327,
-    "Alabama": 3611,
-    "Texas": 8442,
-    "Tennessee": 6473,
-    "Utah": 6564,
-    "Notre Dame": 3853,
-    "Iowa": 1477,
-    "Oklahoma State": 145,
-    "Louisville": 357,
-    "Oregon": 1670,
-    "Miami-Florida": 341,
-    "UCLA": 483,
-    "LSU": 206,
-    "Texas Tech": 646,
-    "Ohio State": 51,
-    "Arizona": 78,
-    "BYU": 220,
-    "Indiana": 59,
-    "Oklahoma": 62,
-    "Louisiana Tech": 37,
-    "Missouri": 16,
-    "Nebraska": 27,
-    "Wisconsin": 9,
-    "Mississippi": 49,
-    "Boise State": 8,
-    "Liberty": 8,
-    "Houston": 7,
-    "Southern California": 1
+    "Utah": 6685,
+    "Georgia": 51175,
+    "Wake Forest": 19649,
+    "Texas": 4663,
+    "Alabama": 479,
+    "Miami-Florida": 481,
+    "Iowa": 3765,
+    "Oklahoma": 116,
+    "Notre Dame": 5412,
+    "Texas Tech": 1526,
+    "Tennessee": 4147,
+    "Arizona": 229,
+    "Southern California": 82,
+    "Indiana": 103,
+    "LSU": 288,
+    "Ohio State": 387,
+    "Mississippi": 70,
+    "Oregon": 177,
+    "BYU": 448,
+    "Houston": 16,
+    "UCLA": 14,
+    "Wisconsin": 43,
+    "Auburn": 35,
+    "Liberty": 6,
+    "Boise State": 4
   },
   "bcs": {
     "source": [
@@ -76,23 +63,23 @@
       "https://masseyratings.com/cf/ratings",
       "https://wolferatings.com/ratings.htm"
     ],
-    "fetched_at": "2026-11-01T20:12:24.607Z",
-    "signature": "8bfdd229",
+    "fetched_at": "2026-12-02T03:19:57.797Z",
+    "signature": "5b8105c9",
     "top3": [
       {
         "rank": 1,
-        "team": "Miami-Florida",
-        "score": 0.9768166992824527
+        "team": "Georgia",
+        "score": 0.9854920634920635
       },
       {
         "rank": 2,
-        "team": "Georgia",
-        "score": 0.9178773646444879
+        "team": "Utah",
+        "score": 0.9679947089947091
       },
       {
         "rank": 3,
-        "team": "Utah",
-        "score": 0.8604109589041097
+        "team": "Notre Dame",
+        "score": 0.9092698412698413
       }
     ]
   },
@@ -100,23 +87,23 @@
     "source": [
       "https://www.espn.com/college-football/fpi/_/view/fpi"
     ],
-    "fetched_at": "2026-11-02T19:51:04.943Z",
-    "signature": "fpi-mvzocc1c",
+    "fetched_at": "2026-12-03T10:06:20.951Z",
+    "signature": "fpi-mx7e3rq0",
     "top3": [
       {
         "rank": 1,
-        "team": "Notre Dame Fighting Irish",
-        "score": 26.8
+        "team": "Georgia Bulldogs",
+        "score": 30
       },
       {
         "rank": 2,
-        "team": "Ohio State Buckeyes",
-        "score": 26.2
+        "team": "Notre Dame Fighting Irish",
+        "score": 28.1
       },
       {
         "rank": 3,
-        "team": "Miami Hurricanes",
-        "score": 26.1
+        "team": "Texas Longhorns",
+        "score": 25.1
       }
     ]
   }

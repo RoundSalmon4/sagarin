@@ -3,71 +3,57 @@
   "field": {
     "Georgia": 100000,
     "Utah": 100000,
-    "Texas": 100000,
-    "Notre Dame": 100000,
-    "Tennessee": 100000,
-    "Alabama": 100000,
-    "Texas Tech": 100000,
-    "UCLA": 100000,
-    "Miami-Florida": 100000,
-    "Iowa": 100000,
     "Wake Forest": 100000,
-    "BYU": 100000,
+    "Notre Dame": 100000,
+    "Texas": 100000,
+    "Tennessee": 100000,
+    "Iowa": 100000,
+    "Texas Tech": 100000,
     "Indiana": 100000,
+    "BYU": 100000,
+    "Miami-Florida": 100000,
+    "Alabama": 100000,
+    "Ohio State": 100000,
+    "Southern California": 100000,
     "Oregon": 100000,
-    "Louisville": 99085,
-    "Ohio State": 98065,
-    "Boise State": 93332,
-    "Mississippi": 93566,
-    "Oklahoma": 53436,
-    "LSU": 78213,
-    "Houston": 56601,
-    "Liberty": 68911,
-    "Oklahoma State": 67298,
-    "Louisiana Tech": 41137,
-    "Arizona": 86533,
-    "Southern California": 38892,
-    "Missouri": 51367,
-    "Florida": 41032,
-    "Nebraska": 13410,
-    "Wisconsin": 17538,
-    "Auburn": 1312,
-    "Texas State": 195,
-    "Kentucky": 54,
-    "New Mexico": 23
+    "Arizona": 100000,
+    "Oklahoma": 100000,
+    "Boise State": 79581,
+    "Mississippi": 100000,
+    "Houston": 100000,
+    "Liberty": 78641,
+    "LSU": 100000,
+    "Auburn": 100000,
+    "UCLA": 100000,
+    "Florida": 38084,
+    "New Mexico": 3694
   },
   "champ": {
-    "Utah": 7157,
-    "Georgia": 33560,
-    "Texas": 13274,
-    "Notre Dame": 6938,
-    "Wake Forest": 12129,
-    "Tennessee": 7492,
-    "Southern California": 19,
-    "Alabama": 5913,
-    "Miami-Florida": 1523,
-    "Oregon": 3476,
-    "Texas Tech": 2467,
-    "LSU": 894,
-    "Louisville": 482,
-    "Mississippi": 245,
-    "Iowa": 1459,
-    "BYU": 601,
-    "Oklahoma State": 185,
-    "Ohio State": 555,
-    "UCLA": 598,
-    "Missouri": 91,
-    "Indiana": 430,
-    "Arizona": 189,
+    "Georgia": 41760,
+    "Notre Dame": 8250,
+    "Wake Forest": 11740,
+    "Indiana": 462,
+    "Tennessee": 5466,
+    "Texas Tech": 3155,
+    "Utah": 7409,
+    "Miami-Florida": 1474,
+    "Ohio State": 1749,
+    "Southern California": 373,
+    "Iowa": 3958,
+    "Texas": 8729,
+    "Alabama": 1247,
+    "Oregon": 1112,
+    "LSU": 844,
+    "Houston": 77,
+    "Oklahoma": 295,
+    "UCLA": 48,
     "Boise State": 21,
-    "Florida": 20,
-    "Oklahoma": 187,
-    "Houston": 41,
-    "Nebraska": 19,
-    "Louisiana Tech": 10,
-    "Wisconsin": 20,
-    "Liberty": 3,
-    "Auburn": 2
+    "BYU": 1140,
+    "Mississippi": 258,
+    "Auburn": 131,
+    "Arizona": 271,
+    "Liberty": 6,
+    "Florida": 25
   },
   "bcs": {
     "source": [
@@ -78,23 +64,23 @@
       "https://masseyratings.com/cf/ratings",
       "https://wolferatings.com/ratings.htm"
     ],
-    "fetched_at": "2026-11-01T20:12:24.607Z",
-    "signature": "8bfdd229",
+    "fetched_at": "2026-12-02T03:19:57.797Z",
+    "signature": "5b8105c9",
     "top3": [
       {
         "rank": 1,
-        "team": "Miami-Florida",
-        "score": 0.9768166992824527
+        "team": "Georgia",
+        "score": 0.9854920634920635
       },
       {
         "rank": 2,
-        "team": "Georgia",
-        "score": 0.9178773646444879
+        "team": "Utah",
+        "score": 0.9679947089947091
       },
       {
         "rank": 3,
-        "team": "Utah",
-        "score": 0.8604109589041097
+        "team": "Notre Dame",
+        "score": 0.9092698412698413
       }
     ]
   },
@@ -102,23 +88,23 @@
     "source": [
       "https://www.espn.com/college-football/fpi/_/view/fpi"
     ],
-    "fetched_at": "2026-11-02T19:51:04.943Z",
-    "signature": "fpi-mvzocc1c",
+    "fetched_at": "2026-12-03T10:06:20.951Z",
+    "signature": "fpi-mx7e3rq0",
     "top3": [
       {
         "rank": 1,
-        "team": "Notre Dame Fighting Irish",
-        "score": 26.8
+        "team": "Georgia Bulldogs",
+        "score": 30
       },
       {
         "rank": 2,
-        "team": "Ohio State Buckeyes",
-        "score": 26.2
+        "team": "Notre Dame Fighting Irish",
+        "score": 28.1
       },
       {
         "rank": 3,
-        "team": "Miami Hurricanes",
-        "score": 26.1
+        "team": "Texas Longhorns",
+        "score": 25.1
       }
     ]
   }

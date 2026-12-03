@@ -135,7 +135,7 @@ function espnL(team, espnRecord) { return espnRecord && espnRecord[team] ? espnR
 function espnConfW(team, espnConfRecord) { return espnConfRecord && espnConfRecord[team] ? espnConfRecord[team].w : 0; }
 function espnConfL(team, espnConfRecord) { return espnConfRecord && espnConfRecord[team] ? espnConfRecord[team].l : 0; }
 
-function buildField(teams, method, format, regRec, ccgs, resumeWeights, espnRecord, espnConfRecord) {
+function buildField(teams, method, format, regRec, ccgs, resumeWeights, espnRecord, espnConfRecord, ap) {
   var is12 = Number(format) === 12;
   var champs = {};
 
@@ -155,9 +155,9 @@ function buildField(teams, method, format, regRec, ccgs, resumeWeights, espnReco
   var seeds = [null];
   var bid = {};
 
-  var ap = { primary: "cfp", byTeam: null }; // CFP not available in CI, fallback to resume
-  var hasCfp = false;
-  var cfpRank = null;
+  var apData = ap;
+  var hasCfp = apData && apData.primary === "cfp" && apData.byTeam;
+  var cfpRank = hasCfp ? apData.byTeam : null;
 
   // Resume score weights
   var avgSched = 0;
@@ -316,7 +316,7 @@ function simContext(teams, espnGames, espnIdToSag, method, homeEdge) {
   return { base: base, games: games };
 }
 
-function computeSim(format, method, ratings, espnGames, espnIdToSag, resume, homeEdge, fpiData) {
+function computeSim(format, method, ratings, espnGames, espnIdToSag, resume, homeEdge, fpiData, apData) {
   var teams = ratings.teams.filter(function (t) { return t.level === "A"; });
   // Enrich teams with FPI scores when running the FPI method so team["fpi"]
   // works throughout the simulation (champScore, simContext, play).
@@ -341,7 +341,7 @@ function computeSim(format, method, ratings, espnGames, espnIdToSag, resume, hom
       if (g.conf) { rh.cw += hw ? 1 : 0; rh.cl += hw ? 0 : 1; ra.cw += hw ? 0 : 1; ra.cl += hw ? 1 : 0; }
     }
     var ccgs = (format === 12) ? ccgOutcomes(teams, method, homeEdge, regRec, true) : null;
-    var f = buildField(teams, method, format, regRec, ccgs, resumeWeights, null, null);
+    var f = buildField(teams, method, format, regRec, ccgs, resumeWeights, null, null, apData);
     for (var k = 1; k < f.seeds.length; k++) { var t = f.seeds[k]; if (t) fieldCount[t.team] = (fieldCount[t.team] || 0) + 1; }
     var r = runOnce(f.seeds, format, method, homeEdge, true);
     var c = r.champion.team.team;
@@ -401,6 +401,7 @@ function main() {
     const resume = JSON.parse(fs.readFileSync('data/resume-weights.json', 'utf8'));
     const bcs = JSON.parse(fs.readFileSync('data/bcs.json', 'utf8')) || null;
     const fpi = JSON.parse(fs.readFileSync('data/fpi.json', 'utf8')) || null;
+    const ap = JSON.parse(fs.readFileSync('data/ap-poll.json', 'utf8')) || null;
 
     // Build ESPN id -> Sagarin team mapping (same as core.js, WITH aliases)
     const teams = ratings.teams;
@@ -434,7 +435,7 @@ function main() {
           return;
         }
         console.log(`Running simulation: ${format}-team, ${method}...`);
-        const result = computeSim(format, method, ratings, espnGames, espnIdToSag, resume, homeEdges[method], fpi);
+        const result = computeSim(format, method, ratings, espnGames, espnIdToSag, resume, homeEdges[method], fpi, ap);
         // Attach BCS reference for predictor/sim use (strict-Sagarin data excluded from Teams/Conferences)
         if (bcs && bcs.ranks) {
           result.bcs = { source: bcs.source, fetched_at: bcs.fetched_at, signature: bcs.signature, top3: bcs.ranks.slice(0,3).map(function(r){ return { rank: r.rank, team: r.team, score: r.score }; }) };

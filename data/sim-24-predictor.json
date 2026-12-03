@@ -3,72 +3,54 @@
   "field": {
     "Georgia": 100000,
     "Utah": 100000,
-    "Miami-Florida": 100000,
     "Notre Dame": 100000,
+    "Miami-Florida": 100000,
     "Texas": 100000,
     "Indiana": 100000,
     "Tennessee": 100000,
-    "Oregon": 100000,
-    "Texas Tech": 100000,
-    "Alabama": 100000,
     "Iowa": 100000,
     "Wake Forest": 100000,
-    "UCLA": 100000,
+    "Alabama": 100000,
+    "Ohio State": 100000,
+    "Texas Tech": 100000,
     "BYU": 100000,
     "Southern California": 100000,
-    "Louisville": 100000,
-    "Ohio State": 100000,
-    "Oklahoma": 77980,
-    "LSU": 83554,
-    "Florida": 73457,
-    "Arizona": 70914,
+    "Oregon": 100000,
     "Mississippi": 100000,
-    "Houston": 56664,
-    "Boise State": 98488,
-    "Missouri": 51563,
-    "Nebraska": 29112,
-    "Wisconsin": 21268,
-    "Auburn": 14541,
-    "Oklahoma State": 3173,
-    "Kentucky": 17438,
-    "Liberty": 1019,
-    "New Mexico": 366,
-    "Washington": 336,
-    "Louisiana Tech": 98,
-    "UTSA": 28,
-    "Texas State": 1
+    "Oklahoma": 100000,
+    "Florida": 100000,
+    "LSU": 100000,
+    "UCLA": 100000,
+    "Arizona": 100000,
+    "Auburn": 100000,
+    "Houston": 100000,
+    "Boise State": 100000
   },
   "champ": {
-    "Georgia": 20113,
-    "Miami-Florida": 6578,
-    "Texas": 12747,
-    "Wake Forest": 2827,
-    "Alabama": 8598,
-    "Ohio State": 4072,
-    "LSU": 1770,
-    "Oregon": 7514,
-    "Notre Dame": 13964,
-    "Oklahoma": 600,
-    "Mississippi": 1177,
-    "Tennessee": 5834,
-    "Texas Tech": 1143,
-    "Louisville": 589,
-    "Utah": 3363,
-    "Iowa": 1669,
-    "Indiana": 4354,
-    "Missouri": 193,
-    "UCLA": 1546,
-    "Florida": 250,
-    "Arizona": 86,
-    "Houston": 45,
-    "BYU": 415,
-    "Nebraska": 110,
-    "Southern California": 350,
-    "Auburn": 30,
-    "Wisconsin": 46,
-    "Kentucky": 11,
-    "Boise State": 2,
-    "Oklahoma State": 4
+    "Georgia": 25672,
+    "Indiana": 4855,
+    "Texas": 12429,
+    "Oregon": 3741,
+    "Tennessee": 5484,
+    "Notre Dame": 13877,
+    "Wake Forest": 3735,
+    "Miami-Florida": 6039,
+    "Arizona": 173,
+    "Ohio State": 7205,
+    "Iowa": 2900,
+    "Alabama": 3614,
+    "Utah": 2967,
+    "LSU": 1675,
+    "Mississippi": 1057,
+    "Texas Tech": 1622,
+    "Oklahoma": 620,
+    "Southern California": 982,
+    "BYU": 546,
+    "Auburn": 236,
+    "Houston": 58,
+    "Florida": 320,
+    "UCLA": 189,
+    "Boise State": 4
   },
   "bcs": {
     "source": [
@@ -79,23 +61,23 @@
       "https://masseyratings.com/cf/ratings",
       "https://wolferatings.com/ratings.htm"
     ],
-    "fetched_at": "2026-11-01T20:12:24.607Z",
-    "signature": "8bfdd229",
+    "fetched_at": "2026-12-02T03:19:57.797Z",
+    "signature": "5b8105c9",
     "top3": [
       {
         "rank": 1,
-        "team": "Miami-Florida",
-        "score": 0.9768166992824527
+        "team": "Georgia",
+        "score": 0.9854920634920635
       },
       {
         "rank": 2,
-        "team": "Georgia",
-        "score": 0.9178773646444879
+        "team": "Utah",
+        "score": 0.9679947089947091
       },
       {
         "rank": 3,
-        "team": "Utah",
-        "score": 0.8604109589041097
+        "team": "Notre Dame",
+        "score": 0.9092698412698413
       }
     ]
   },
@@ -103,23 +85,23 @@
     "source": [
       "https://www.espn.com/college-football/fpi/_/view/fpi"
     ],
-    "fetched_at": "2026-11-02T19:51:04.943Z",
-    "signature": "fpi-mvzocc1c",
+    "fetched_at": "2026-12-03T10:06:20.951Z",
+    "signature": "fpi-mx7e3rq0",
     "top3": [
       {
         "rank": 1,
-        "team": "Notre Dame Fighting Irish",
-        "score": 26.8
+        "team": "Georgia Bulldogs",
+        "score": 30
       },
       {
         "rank": 2,
-        "team": "Ohio State Buckeyes",
-        "score": 26.2
+        "team": "Notre Dame Fighting Irish",
+        "score": 28.1
       },
       {
         "rank": 3,
-        "team": "Miami Hurricanes",
-        "score": 26.1
+        "team": "Texas Longhorns",
+        "score": 25.1
       }
     ]
   }
