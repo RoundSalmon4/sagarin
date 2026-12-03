@@ -89,12 +89,35 @@ function ccgResult(conf, top, second, method, homeEdge) {
   return { conf: conf, a: top, b: second, neutral: neutral, spread: spread, p: p, winner: p >= 0.5 ? top : second };
 }
 
-function ccgOutcomes(teams, method, homeEdge, regRec, stochastic) {
+// Find actual CCG matchups from unplayed same-conference games on the schedule.
+// Uses these instead of projecting top-2 teams, so the CCG shown matches what's
+// actually scheduled (e.g. SDSU @ Boise State for the PAC-12).
+function buildActualCcgs(espnGames, espnIdToSag) {
+  var matchups = {};
+  espnGames.forEach(function(g) {
+    if (g.completed) return;
+    var h = espnIdToSag[g.homeId];
+    var a = espnIdToSag[g.awayId];
+    if (!h || !a) return;
+    if (mergeConf(h.conference) === mergeConf(a.conference) && mergeConf(h.conference) !== "I-A IND.") {
+      matchups[mergeConf(h.conference)] = { a: h.team, b: a.team };
+    }
+  });
+  return matchups;
+}
+
+function ccgOutcomes(teams, method, homeEdge, regRec, stochastic, actualCcgs) {
   var order = conferenceOrder(teams, method, regRec);
   var out = {};
   Object.keys(order).forEach(function (c) {
     if (c === "I-A IND.") return;
-    var list = titleTeams(order[c]);
+    var list;
+    if (actualCcgs && actualCcgs[c]) {
+      list = [order[c].find(function(t) { return t.team === actualCcgs[c].a; }),
+              order[c].find(function(t) { return t.team === actualCcgs[c].b; })];
+    } else {
+      list = titleTeams(order[c]);
+    }
     if (!list[0] || !list[1]) return;
     var m = ccgResult(c, list[0], list[1], method, homeEdge);
     var win = (stochastic ? Math.random() : 0.5) < m.p ? m.a : m.b;
@@ -329,6 +352,8 @@ function computeSim(format, method, ratings, espnGames, espnIdToSag, resume, hom
   var resumeWeights = loadResumeWeights(resume);
   var ctx = simContext(teams, espnGames, espnIdToSag, method, homeEdge);
   var fieldCount = {}, champCount = {};
+  // Build actual CCG matchups from unplayed same-conference games on the schedule
+  var actualCcgs = buildActualCcgs(espnGames, espnIdToSag);
 
   for (var i = 0; i < SIMS; i++) {
     var regRec = cloneRecords(ctx.base);
@@ -340,7 +365,7 @@ function computeSim(format, method, ratings, espnGames, espnIdToSag, resume, hom
       ra.ow += hw ? 0 : 1; ra.ol += hw ? 1 : 0;
       if (g.conf) { rh.cw += hw ? 1 : 0; rh.cl += hw ? 0 : 1; ra.cw += hw ? 0 : 1; ra.cl += hw ? 1 : 0; }
     }
-    var ccgs = (format === 12) ? ccgOutcomes(teams, method, homeEdge, regRec, true) : null;
+    var ccgs = (format === 12) ? ccgOutcomes(teams, method, homeEdge, regRec, true, actualCcgs) : null;
     var f = buildField(teams, method, format, regRec, ccgs, resumeWeights, null, null, apData);
     for (var k = 1; k < f.seeds.length; k++) { var t = f.seeds[k]; if (t) fieldCount[t.team] = (fieldCount[t.team] || 0) + 1; }
     var r = runOnce(f.seeds, format, method, homeEdge, true);

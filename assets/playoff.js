@@ -83,16 +83,42 @@
   // The two participants are chosen from the regular-season records alone.
   function ccgOutcomes(regRec, method, stochastic) {
     var order = conferenceOrder(method, regRec);
+    var actualCcgs = getActualCcgs();
     var out = {};
     Object.keys(order).forEach(function (c) {
       if (c === "I-A IND.") return;
-      var list = titleTeams(order[c]);
+      var list;
+      if (actualCcgs[c]) {
+        list = [order[c].find(function(t) { return t.team === actualCcgs[c].a; }),
+                order[c].find(function(t) { return t.team === actualCcgs[c].b; })];
+      } else {
+        list = titleTeams(order[c]);
+      }
       if (!list[0] || !list[1]) return;
       var m = ccgResult(c, list[0], list[1], method);
       var win = (stochastic ? Math.random() : 0.5) < m.p ? m.a : m.b;
       out[c] = { winner: win, loser: win === m.a ? m.b : m.a, matchup: m };
     });
     return out;
+  }
+
+  // Find actual CCG matchups from unplayed same-conference games on the schedule.
+  // Uses these instead of projecting top-2 teams, so the CCG shown matches what's
+  // actually scheduled (e.g. SDSU @ Boise State for the PAC-12, NDSU @ New Mexico
+  // for the Mountain West) rather than what the model's tiebreakers project.
+  function getActualCcgs() {
+    var matchups = {};
+    var games = (SG.state.espn && SG.state.espn.games) || [];
+    games.forEach(function(g) {
+      if (g.completed) return;
+      var h = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
+      var a = SG.state.espnIdToSag && SG.state.espnIdToSag[g.awayId];
+      if (!h || !a) return;
+      if (mergeConf(h.conference) === mergeConf(a.conference) && mergeConf(h.conference) !== "I-A IND.") {
+        matchups[mergeConf(h.conference)] = { a: h.team, b: a.team };
+      }
+    });
+    return matchups;
   }
 
   // Projected records with the projected conference title games folded in (the
@@ -200,10 +226,17 @@
 
   function ccgMatchups(method) {
     var order = conferenceOrder(method);
+    var actualCcgs = getActualCcgs();
     var out = [];
     Object.keys(order).forEach(function (c) {
       if (c === "I-A IND.") return;
-      var list = titleTeams(order[c]);
+      var list;
+      if (actualCcgs[c]) {
+        list = [order[c].find(function(t) { return t.team === actualCcgs[c].a; }),
+                order[c].find(function(t) { return t.team === actualCcgs[c].b; })];
+      } else {
+        list = titleTeams(order[c]);
+      }
       if (list[0] && list[1]) out.push(ccgResult(c, list[0], list[1], method));
     });
     out.sort(function (x, y) {
