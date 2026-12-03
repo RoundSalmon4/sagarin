@@ -46,11 +46,6 @@
     function ensure(n) { return rec[n] || (rec[n] = { cw: 0, cl: 0, ow: 0, ol: 0 }); }
     var edge = SG.homeEdge(method);
     var games = (SG.state.espn && SG.state.espn.games) || [];
-    // Track which team pairs have already had a conference game counted.
-    // Duplicate matchups (same teams playing twice) should not double-count
-    // conference games — only the first meeting counts, unless it's the actual
-    // CCG which is handled separately by ccgOutcomes/foldCcg.
-    var confGameSeen = {};
     games.forEach(function (g) {
       var h = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
       var a = SG.state.espnIdToSag && SG.state.espnIdToSag[g.awayId];
@@ -75,9 +70,6 @@
       if (h && a) {
         var ch = confOf[h.team], ca = confOf[a.team];
         if (ch && ca && ch === ca && ch !== "I-A IND.") {
-          var pairKey = [h.team, a.team].sort().join("|");
-          if (confGameSeen[pairKey]) return; // duplicate matchup, skip
-          confGameSeen[pairKey] = true;
           rh.cw += hWin ? 1 : 0; rh.cl += hWin ? 0 : 1;
           ra.cw += hWin ? 0 : 1; ra.cl += hWin ? 1 : 0;
         }
@@ -898,37 +890,14 @@
     var base = {};
     var games = [];
     var edge = SG.homeEdge(method);
-    // Track which team pairs have already had a conference game counted.
-    // Duplicate matchups (same teams playing twice) should not double-count
-    // conference games in the simulation either.
-    var confGameSeen = {};
     ((SG.state.espn && SG.state.espn.games) || []).forEach(function (g) {
       var h = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
       var a = SG.state.espnIdToSag && SG.state.espnIdToSag[g.awayId];
       if (g.completed && g.homeScore !== null && g.awayScore !== null) {
-        if (h && a) {
-          var ch = confOf[h.team], ca = confOf[a.team];
-          var sameConf = ch && ca && ch === ca && ch !== "I-A IND.";
-          if (sameConf) {
-            var pairKey = [h.team, a.team].sort().join("|");
-            if (confGameSeen[pairKey]) {
-              // Duplicate conference matchup — count overall W/L but not conference W/L
-              applyResultNoConf(base, h, a, g.homeScore > g.awayScore);
-              return;
-            }
-            confGameSeen[pairKey] = true;
-          }
-        }
         applyResult(base, confOf, h, a, g.homeScore > g.awayScore);
       } else if (h && a) {
         var p = SG.normCdf((getTeamMethodScore(h, method) - getTeamMethodScore(a, method) + (g.neutral ? 0 : edge)) / SG.SIGMA);
-        var sameConf = h && a && confOf[h.team] && confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND.";
-        if (sameConf) {
-          var pairKey = [h.team, a.team].sort().join("|");
-          if (confGameSeen[pairKey]) return; // skip duplicate remaining conference game
-          confGameSeen[pairKey] = true;
-        }
-        games.push({ h: h.team, a: a.team, p: p, conf: sameConf });
+        games.push({ h: h.team, a: a.team, p: p, conf: confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND." });
       } else if (h) {
         applyResult(base, confOf, h, null, true);
       } else if (a) {
@@ -938,11 +907,10 @@
     return { base: base, games: games };
   }
 
-  // applyResult variant that counts overall W/L but not conference W/L,
-  // used for duplicate conference matchups.
-  function applyResultNoConf(rec, h, a, hWin) {
-    if (h) { var rh = getRec(rec, h.team); rh.ow += hWin ? 1 : 0; rh.ol += hWin ? 0 : 1; }
-    if (a) { var ra = getRec(rec, a.team); ra.ow += hWin ? 0 : 1; ra.ol += hWin ? 1 : 0; }
+  function applyResult(rec, confOf, h, a, hWin) {
+    var same = h && a && confOf[h.team] && confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND.";
+    if (h) { var rh = getRec(rec, h.team); rh.ow += hWin ? 1 : 0; rh.ol += hWin ? 0 : 1; if (same) { rh.cw += hWin ? 1 : 0; rh.cl += hWin ? 0 : 1; } }
+    if (a) { var ra = getRec(rec, a.team); ra.ow += hWin ? 0 : 1; ra.ol += hWin ? 1 : 0; if (same) { ra.cw += hWin ? 0 : 1; ra.cl += hWin ? 1 : 0; } }
   }
 
   function computeSim() {
