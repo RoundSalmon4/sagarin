@@ -107,6 +107,29 @@ function buildActualCcgs(espnGames, espnIdToSag) {
   return matchups;
 }
 
+// Return { gameId: true } for conference championship games: unplayed
+// same-conference games that match an actual scheduled CCG matchup.
+// These are folded in separately by ccgOutcomes / foldCcg, so they must not
+// be simulated as regular games (avoids double counting).
+function getCcgGameIds(espnGames, espnIdToSag) {
+  var actualCcgs = buildActualCcgs(espnGames, espnIdToSag);
+  var ids = {};
+  espnGames.forEach(function(g) {
+    if (g.completed) return;
+    var h = espnIdToSag[g.homeId];
+    var a = espnIdToSag[g.awayId];
+    if (!h || !a) return;
+    var ch = mergeConf(h.conference), ca = mergeConf(a.conference);
+    if (ch === ca && ch !== "I-A IND.") {
+      var m = actualCcgs[ch];
+      if (m && ((m.a === h.team && m.b === a.team) || (m.a === a.team && m.b === h.team))) {
+        ids[g.id] = true;
+      }
+    }
+  });
+  return ids;
+}
+
 function ccgOutcomes(teams, method, homeEdge, regRec, stochastic, actualCcgs) {
   var order = conferenceOrder(teams, method, regRec);
   var out = {};
@@ -325,6 +348,9 @@ function simContext(teams, espnGames, espnIdToSag, method, homeEdge) {
   var games = [];
   // Flex week games count for overall W/L but not conference W/L.
   var flexWeekGameIds = SGFlex.findFlexGameIds(espnGames, espnIdToSag, function (t) { return confOf[t.team]; });
+  // Conference championship games are folded in by ccgOutcomes / foldCcg,
+  // do not simulate them as regular games here.
+  var ccgGameIds = getCcgGameIds(espnGames, espnIdToSag);
   espnGames.forEach(function (g) {
     var h = espnIdToSag[g.homeId];
     var a = espnIdToSag[g.awayId];
@@ -341,6 +367,7 @@ function simContext(teams, espnGames, espnIdToSag, method, homeEdge) {
       }
       applyResult(base, confOf, h, a, hWin);
     } else if (h && a) {
+      if (ccgGameIds[g.id]) return;
       var sameConf = confOf[h.team] && confOf[a.team] && confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND.";
       if (sameConf && flexWeekGameIds[g.id]) sameConf = false;
       var p = normCdf((h[method] - a[method] + (g.neutral ? 0 : homeEdge)) / SIGMA);
