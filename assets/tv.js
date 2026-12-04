@@ -297,12 +297,25 @@
       if (ctx.playoffMatchups && ctx.playoffMatchups[gKey] && g.week >= 15) isPlayoffGame = true;
     }
 
-    // Weights: CCG-implication games get the CCG component; others renormalize
-    var hasCCG = ccgImplications > 0;
+    // Conference championship games between two playoff locks still carry
+    // seeding and first-round-bye implications even though neither team's
+    // field status is at stake. Bump stakes up from the "both locks"
+    // baseline so a #1 vs #3 CCG isn't scored like a meaningless lock
+    // matchup.
+    if (isCCGGame && inFieldA && inFieldB && !bubA && !bubB && stakes < 0.6) {
+      stakes = 0.6;
+    }
+
+    // Weights: CCG-implication games get the CCG component; others renormalize.
+    // An actual conference championship game always gets the CCG weight even
+    // though its result does not change who plays in it (they are already the
+    // two participants).
+    var hasCCG = ccgImplications > 0 || isCCGGame;
+    var ccgWeight = isCCGGame ? 1 : ccgImplications;
     var value;
     if (hasCCG) {
       // Closeness + Stakes + Quality + Rivalry + CCG = 35+25+15+10+10 = 100
-      value = Math.round(100 * (0.35 * closeness + 0.25 * stakes + 0.15 * quality + 0.10 * rival + 0.10 * ccgImplications));
+      value = Math.round(100 * (0.35 * closeness + 0.25 * stakes + 0.15 * quality + 0.10 * rival + 0.10 * ccgWeight));
     } else {
       // No CCG implications: renormalize 35+25+15+10 = 85 -> divide by 0.85
       value = Math.round(100 * (0.35 * closeness + 0.25 * stakes + 0.15 * quality + 0.10 * rival) / 0.85);
