@@ -5,6 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const TeamDivisions = require('../assets/divisions.js');
+const SGFlex = require('../assets/flex.js');
 
 const SIGMA = 15.5;
 const P4 = ["SEC", "BIG TEN", "BIG 12", "ACC"];
@@ -322,14 +323,28 @@ function simContext(teams, espnGames, espnIdToSag, method, homeEdge) {
   teams.forEach(function (t) { if (t.level === "A") confOf[t.team] = mergeConf(t.conference); });
   var base = {};
   var games = [];
+  // Flex week games count for overall W/L but not conference W/L.
+  var flexWeekGameIds = SGFlex.findFlexGameIds(espnGames, espnIdToSag, function (t) { return confOf[t.team]; });
   espnGames.forEach(function (g) {
     var h = espnIdToSag[g.homeId];
     var a = espnIdToSag[g.awayId];
     if (g.completed && g.homeScore !== null && g.awayScore !== null) {
-      applyResult(base, confOf, h, a, g.homeScore > g.awayScore);
+      var hWin = g.homeScore > g.awayScore;
+      if (h && a) {
+        var sameConf = confOf[h.team] && confOf[a.team] && confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND.";
+        if (sameConf && flexWeekGameIds[g.id]) {
+          // Flex week game: count overall W/L but NOT conference W/L
+          if (h) { var rh = getRec(base, h.team); rh.ow += hWin ? 1 : 0; rh.ol += hWin ? 0 : 1; }
+          if (a) { var ra = getRec(base, a.team); ra.ow += hWin ? 0 : 1; ra.ol += hWin ? 1 : 0; }
+          return;
+        }
+      }
+      applyResult(base, confOf, h, a, hWin);
     } else if (h && a) {
+      var sameConf = confOf[h.team] && confOf[a.team] && confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND.";
+      if (sameConf && flexWeekGameIds[g.id]) sameConf = false;
       var p = normCdf((h[method] - a[method] + (g.neutral ? 0 : homeEdge)) / SIGMA);
-      games.push({ h: h.team, a: a.team, p: p, conf: confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND." });
+      games.push({ h: h.team, a: a.team, p: p, conf: sameConf });
     } else if (h) {
       applyResult(base, confOf, h, null, true);
     } else if (a) {

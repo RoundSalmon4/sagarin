@@ -978,12 +978,17 @@ SG.DIVISIONS = window.TeamDivisions || {};
     function ensureConf(n) { return confRec[n] || (confRec[n] = { w: 0, l: 0 }); }
     var confKey = {};
     SG.state.data.teams.forEach(function (t) { confKey[t.team] = confOf(t); });
+    // Flex week games count for overall W-L but not conference W-L.
+    var flexWeekGameIds = window.SGFlex
+      ? window.SGFlex.findFlexGameIds(games, espnIdToSag, function (t) { return confKey[t.team]; })
+      : {};
     games.forEach(function (g) {
       if (!g.completed || g.homeScore === null || g.awayScore === null) return;
       var h = espnIdToSag[g.homeId];
       var a = espnIdToSag[g.awayId];
       if (!h || !a) return;
       if (confKey[h.team] !== confKey[a.team]) return;
+      if (flexWeekGameIds[g.id]) return;
       if (g.homeScore > g.awayScore) { ensureConf(h.team).w += 1; ensureConf(a.team).l += 1; }
       else { ensureConf(a.team).w += 1; ensureConf(h.team).l += 1; }
     });

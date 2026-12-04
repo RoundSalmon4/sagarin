@@ -162,6 +162,10 @@
     var confKey = {};
     SG.state.data.teams.forEach(function (t) { confKey[t.team] = SG.mergeConf ? SG.mergeConf(t.conference) : t.conference; });
     var myConf = confKey[name];
+    // Flex week games count for overall W-L but not conference W-L.
+    var flexWeekGameIds = window.SGFlex
+      ? window.SGFlex.findFlexGameIds((SG.state.espn && SG.state.espn.games) || [], SG.state.espnIdToSag, function (t) { return confKey[t.team]; })
+      : {};
 
     games.forEach(function (g) {
       var isHome = String(g.homeId) === id;
@@ -170,7 +174,7 @@
       var oppSag = SG.state.espnIdToSag[oppId];
       var neutral = !!g.neutral;
       var oppConf = oppSag ? confKey[oppSag.team] : null;
-      var isConfGame = oppConf && oppConf === myConf && myConf !== "I-A IND.";
+      var isConfGame = oppConf && oppConf === myConf && myConf !== "I-A IND." && !flexWeekGameIds[g.id];
 
       var row = {
         date: fmtDate(g.date),

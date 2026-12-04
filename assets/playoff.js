@@ -5,6 +5,7 @@
 (function () {
   "use strict";
   var SG = window.SG;
+  var SGFlex = window.SGFlex;
 
   var P4 = ["SEC", "BIG TEN", "BIG 12", "ACC"];
   var G6 = ["AMERICAN", "CONF-USA", "MAC", "MOUNTAIN WEST", "SUN BELT", "PAC-12"];
@@ -46,6 +47,10 @@
     function ensure(n) { return rec[n] || (rec[n] = { cw: 0, cl: 0, ow: 0, ol: 0 }); }
     var edge = SG.homeEdge(method);
     var games = (SG.state.espn && SG.state.espn.games) || [];
+    // Flex week games count for overall W/L but not conference W/L.
+    var flexWeekGameIds = SGFlex
+      ? SGFlex.findFlexGameIds(games, SG.state.espnIdToSag, function (t) { return confOf[t.team]; })
+      : {};
     games.forEach(function (g) {
       var h = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
       var a = SG.state.espnIdToSag && SG.state.espnIdToSag[g.awayId];
@@ -70,6 +75,8 @@
       if (h && a) {
         var ch = confOf[h.team], ca = confOf[a.team];
         if (ch && ca && ch === ca && ch !== "I-A IND.") {
+          // Flex week games count for overall but NOT conference standings
+          if (flexWeekGameIds[g.id]) return;
           rh.cw += hWin ? 1 : 0; rh.cl += hWin ? 0 : 1;
           ra.cw += hWin ? 0 : 1; ra.cl += hWin ? 1 : 0;
         }
@@ -890,14 +897,30 @@
     var base = {};
     var games = [];
     var edge = SG.homeEdge(method);
+    // Flex week games count for overall W/L but not conference W/L.
+    var flexWeekGameIds = SGFlex
+      ? SGFlex.findFlexGameIds(SG.state.espn && SG.state.espn.games, SG.state.espnIdToSag, function (t) { return confOf[t.team]; })
+      : {};
     ((SG.state.espn && SG.state.espn.games) || []).forEach(function (g) {
       var h = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
       var a = SG.state.espnIdToSag && SG.state.espnIdToSag[g.awayId];
       if (g.completed && g.homeScore !== null && g.awayScore !== null) {
-        applyResult(base, confOf, h, a, g.homeScore > g.awayScore);
+        var hWin = g.homeScore > g.awayScore;
+        if (h && a) {
+          var sameConf = confOf[h.team] && confOf[a.team] && confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND.";
+          if (sameConf && flexWeekGameIds[g.id]) {
+            // Flex week game: count overall W/L but NOT conference W/L
+            if (h) { var rh = getRec(base, h.team); rh.ow += hWin ? 1 : 0; rh.ol += hWin ? 0 : 1; }
+            if (a) { var ra = getRec(base, a.team); ra.ow += hWin ? 0 : 1; ra.ol += hWin ? 1 : 0; }
+            return;
+          }
+        }
+        applyResult(base, confOf, h, a, hWin);
       } else if (h && a) {
+        var sameConf = confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND.";
+        if (sameConf && flexWeekGameIds[g.id]) sameConf = false;
         var p = SG.normCdf((getTeamMethodScore(h, method) - getTeamMethodScore(a, method) + (g.neutral ? 0 : edge)) / SG.SIGMA);
-        games.push({ h: h.team, a: a.team, p: p, conf: confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND." });
+        games.push({ h: h.team, a: a.team, p: p, conf: sameConf });
       } else if (h) {
         applyResult(base, confOf, h, null, true);
       } else if (a) {
