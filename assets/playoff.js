@@ -52,8 +52,8 @@
       ? SGFlex.findFlexGameIds(games, SG.state.espnIdToSag, function (t) { return confOf[t.team]; })
       : {};
     // Conference championship games are folded in separately by finalRecords /
-    // foldCcg, so exclude them here to avoid double counting conference W/L.
-    // Overall W/L is still counted (the game result stands either way).
+    // projectedStandings via foldCcg, so exclude them here entirely (both
+    // overall and conference W/L) to avoid double counting.
     var ccgGameIds = getCcgGameIds();
     games.forEach(function (g) {
       var h = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
@@ -72,6 +72,9 @@
       } else {
         return;
       }
+      // Championship games are folded in by foldCcg; skip here entirely so
+      // overall W/L is not double counted.
+      if (ccgGameIds[g.id]) return;
       var rh = h ? ensure(h.team) : null;
       var ra = a ? ensure(a.team) : null;
       if (rh) { rh.ow += hWin ? 1 : 0; rh.ol += hWin ? 0 : 1; }
@@ -81,9 +84,6 @@
         if (ch && ca && ch === ca && ch !== "I-A IND.") {
           // Flex week games count for overall but NOT conference standings
           if (flexWeekGameIds[g.id]) return;
-          // Championship games are folded in by foldCcg; skip here to avoid
-          // double counting conference W/L (overall W/L still counts).
-          if (ccgGameIds[g.id]) return;
           rh.cw += hWin ? 1 : 0; rh.cl += hWin ? 0 : 1;
           ra.cw += hWin ? 0 : 1; ra.cl += hWin ? 1 : 0;
         }
@@ -933,6 +933,10 @@
     var flexWeekGameIds = SGFlex
       ? SGFlex.findFlexGameIds(SG.state.espn && SG.state.espn.games, SG.state.espnIdToSag, function (t) { return confOf[t.team]; })
       : {};
+    // Conference championship games are folded in by foldCcg in
+    // computeSim/fieldFromRecords, so exclude them here to avoid double
+    // counting overall and conference W/L.
+    var ccgGameIds = getCcgGameIds();
     ((SG.state.espn && SG.state.espn.games) || []).forEach(function (g) {
       var h = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
       var a = SG.state.espnIdToSag && SG.state.espnIdToSag[g.awayId];
@@ -949,6 +953,9 @@
         }
         applyResult(base, confOf, h, a, hWin);
       } else if (h && a) {
+        // Championship games are folded in by foldCcg; skip here to avoid
+        // double counting overall and conference W/L.
+        if (ccgGameIds[g.id]) return;
         var sameConf = confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND.";
         if (sameConf && flexWeekGameIds[g.id]) sameConf = false;
         var p = SG.normCdf((getTeamMethodScore(h, method) - getTeamMethodScore(a, method) + (g.neutral ? 0 : edge)) / SG.SIGMA);
