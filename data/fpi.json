@@ -2,10 +2,10 @@
   "source": [
     "https://www.espn.com/college-football/fpi/_/view/fpi"
   ],
-  "fetched_at": "2026-12-04T10:04:43.033Z",
+  "fetched_at": "2026-12-05T10:04:31.429Z",
   "season": 2026,
   "note": "FPI parsed from ESPN FPI page. Used for predictor/sim/head-to-head reference.",
-  "signature": "fpi-mx8thiu2",
+  "signature": "fpi-mxa8x4jp",
   "method": "ESPN FPI: Football Power Index for predictor/sim/head-to-head; not strict-Sagarin data",
   "inputs": [
     "ESPN FPI"
@@ -70,7 +70,7 @@
     {
       "rank": 9,
       "team": "LSU Tigers",
-      "score": 20.7,
+      "score": 20.6,
       "record": "7-5",
       "conference": "SEC"
     },
@@ -84,8 +84,8 @@
     {
       "rank": 11,
       "team": "Utah Utes",
-      "score": 19.8,
-      "record": "12-0",
+      "score": 19.4,
+      "record": "13-0",
       "conference": "Big 12"
     },
     {
@@ -105,8 +105,8 @@
     {
       "rank": 14,
       "team": "Texas Tech Red Raiders",
-      "score": 17.7,
-      "record": "11-1",
+      "score": 18.1,
+      "record": "11-2",
       "conference": "Big 12"
     },
     {
@@ -182,7 +182,7 @@
     {
       "rank": 25,
       "team": "Auburn Tigers",
-      "score": 11.6,
+      "score": 11.5,
       "record": "8-4",
       "conference": "SEC"
     }
@@ -245,7 +245,7 @@
       "conference": "ACC"
     },
     "LSU": {
-      "score": 20.7,
+      "score": 20.6,
       "rank": 9,
       "record": "7-5",
       "teamId": "99",
@@ -259,9 +259,9 @@
       "conference": "Big Ten"
     },
     "Utah": {
-      "score": 19.8,
+      "score": 19.4,
       "rank": 11,
-      "record": "12-0",
+      "record": "13-0",
       "teamId": "254",
       "conference": "Big 12"
     },
@@ -280,9 +280,9 @@
       "conference": "SEC"
     },
     "Texas Tech": {
-      "score": 17.7,
+      "score": 18.1,
       "rank": 14,
-      "record": "11-1",
+      "record": "11-2",
       "teamId": "2641",
       "conference": "Big 12"
     },
@@ -357,28 +357,28 @@
       "conference": "Big Ten"
     },
     "Auburn": {
-      "score": 11.6,
+      "score": 11.5,
       "rank": 25,
       "record": "8-4",
       "teamId": "2",
       "conference": "SEC"
     },
     "Houston": {
-      "score": 11.4,
+      "score": 11.5,
       "rank": 26,
       "record": "9-3",
       "teamId": "248",
       "conference": "Big 12"
     },
     "Penn State": {
-      "score": 11.2,
+      "score": 11.3,
       "rank": 27,
       "record": "7-5",
       "teamId": "213",
       "conference": "Big Ten"
     },
     "Oklahoma State": {
-      "score": 11.2,
+      "score": 11.3,
       "rank": 28,
       "record": "8-4",
       "teamId": "197",
@@ -399,14 +399,14 @@
       "conference": "ACC"
     },
     "Texas A&M": {
-      "score": 10.5,
+      "score": 10.4,
       "rank": 31,
       "record": "4-8",
       "teamId": "245",
       "conference": "SEC"
     },
     "Baylor": {
-      "score": 10.4,
+      "score": 10.3,
       "rank": 32,
       "record": "6-6",
       "teamId": "239",
@@ -433,19 +433,19 @@
       "teamId": "264",
       "conference": "Big Ten"
     },
-    "Boise State": {
-      "score": 9.4,
-      "rank": 36,
-      "record": "10-2",
-      "teamId": "68",
-      "conference": "Pac-12"
-    },
     "South Carolina": {
-      "score": 9.2,
-      "rank": 37,
+      "score": 9.1,
+      "rank": 36,
       "record": "6-6",
       "teamId": "2579",
       "conference": "SEC"
+    },
+    "Boise State": {
+      "score": 9,
+      "rank": 37,
+      "record": "11-2",
+      "teamId": "68",
+      "conference": "Pac-12"
     },
     "North Carolina": {
       "score": 8.4,
@@ -475,40 +475,40 @@
       "teamId": "258",
       "conference": "ACC"
     },
-    "New Mexico": {
-      "score": 6.5,
-      "rank": 42,
-      "record": "10-2",
-      "teamId": "167",
-      "conference": "Mountain West"
-    },
     "TCU": {
       "score": 6.3,
-      "rank": 43,
+      "rank": 42,
       "record": "5-7",
       "teamId": "2628",
       "conference": "Big 12"
     },
     "Michigan": {
       "score": 6.1,
-      "rank": 44,
+      "rank": 43,
       "record": "6-6",
       "teamId": "130",
       "conference": "Big Ten"
     },
     "Illinois": {
       "score": 5.9,
-      "rank": 45,
+      "rank": 44,
       "record": "6-6",
       "teamId": "356",
       "conference": "Big Ten"
     },
     "Clemson": {
       "score": 5.9,
-      "rank": 46,
+      "rank": 45,
       "record": "8-4",
       "teamId": "228",
       "conference": "ACC"
+    },
+    "New Mexico": {
+      "score": 5.7,
+      "rank": 46,
+      "record": "11-2",
+      "teamId": "167",
+      "conference": "Mountain West"
     },
     "James Madison": {
       "score": 5,
@@ -517,19 +517,19 @@
       "teamId": "256",
       "conference": "Sun Belt"
     },
-    "Liberty": {
-      "score": 4.4,
-      "rank": 48,
-      "record": "11-1",
-      "teamId": "2335",
-      "conference": "CUSA"
-    },
     "Florida State": {
       "score": 4.2,
-      "rank": 49,
+      "rank": 48,
       "record": "5-7",
       "teamId": "52",
       "conference": "ACC"
+    },
+    "Georgia Southern": {
+      "score": 3.8,
+      "rank": 49,
+      "record": "9-4",
+      "teamId": "290",
+      "conference": "Sun Belt"
     },
     "Oregon State": {
       "score": 3.6,
@@ -545,47 +545,47 @@
       "teamId": "326",
       "conference": "Pac-12"
     },
+    "Liberty": {
+      "score": 3.6,
+      "rank": 52,
+      "record": "11-2",
+      "teamId": "2335",
+      "conference": "CUSA"
+    },
     "Iowa State": {
       "score": 3.4,
-      "rank": 52,
+      "rank": 53,
       "record": "6-6",
       "teamId": "66",
       "conference": "Big 12"
     },
     "Mississippi State": {
-      "score": 3.2,
-      "rank": 53,
+      "score": 3.1,
+      "rank": 54,
       "record": "5-7",
       "teamId": "344",
       "conference": "SEC"
     },
     "Arizona State": {
       "score": 3,
-      "rank": 54,
+      "rank": 55,
       "record": "6-6",
       "teamId": "9",
       "conference": "Big 12"
     },
     "Central Florida(UCF)": {
       "score": 2.7,
-      "rank": 55,
+      "rank": 56,
       "record": "6-6",
       "teamId": "2116",
       "conference": "Big 12"
     },
     "Pittsburgh": {
       "score": 2.5,
-      "rank": 56,
+      "rank": 57,
       "record": "6-6",
       "teamId": "221",
       "conference": "ACC"
-    },
-    "Georgia Southern": {
-      "score": 2.5,
-      "rank": 57,
-      "record": "8-4",
-      "teamId": "290",
-      "conference": "Sun Belt"
     },
     "Arkansas": {
       "score": 2.4,
@@ -622,19 +622,19 @@
       "teamId": "38",
       "conference": "Big 12"
     },
-    "Memphis": {
-      "score": 1.1,
-      "rank": 63,
-      "record": "8-4",
-      "teamId": "235",
-      "conference": "American"
-    },
     "West Virginia": {
       "score": 1,
-      "rank": 64,
+      "rank": 63,
       "record": "5-7",
       "teamId": "277",
       "conference": "Big 12"
+    },
+    "Memphis": {
+      "score": 1,
+      "rank": 64,
+      "record": "8-4",
+      "teamId": "235",
+      "conference": "American"
     },
     "Virginia Tech": {
       "score": 0.9,
@@ -650,40 +650,40 @@
       "teamId": "2306",
       "conference": "Big 12"
     },
+    "North Dakota State": {
+      "score": 0.4,
+      "rank": 67,
+      "record": "10-3",
+      "teamId": "2449",
+      "conference": "Mountain West"
+    },
     "Michigan State": {
       "score": 0.3,
-      "rank": 67,
+      "rank": 68,
       "record": "4-8",
       "teamId": "127",
       "conference": "Big Ten"
     },
     "Minnesota": {
       "score": 0,
-      "rank": 68,
+      "rank": 69,
       "record": "6-6",
       "teamId": "135",
       "conference": "Big Ten"
     },
     "Syracuse": {
       "score": -0.1,
-      "rank": 69,
+      "rank": 70,
       "record": "5-7",
       "teamId": "183",
       "conference": "ACC"
     },
     "Tulsa": {
       "score": -0.1,
-      "rank": 70,
+      "rank": 71,
       "record": "7-5",
       "teamId": "202",
       "conference": "American"
-    },
-    "Louisiana Tech": {
-      "score": -0.1,
-      "rank": 71,
-      "record": "9-3",
-      "teamId": "2348",
-      "conference": "Sun Belt"
     },
     "NC State": {
       "score": -0.2,
@@ -692,29 +692,29 @@
       "teamId": "152",
       "conference": "ACC"
     },
-    "North Dakota State": {
-      "score": -0.6,
-      "rank": 73,
-      "record": "10-2",
-      "teamId": "2449",
-      "conference": "Mountain West"
-    },
     "Purdue": {
       "score": -1.1,
-      "rank": 74,
+      "rank": 73,
       "record": "3-9",
       "teamId": "2509",
       "conference": "Big Ten"
     },
     "Air Force": {
       "score": -1.1,
-      "rank": 75,
+      "rank": 74,
       "record": "9-3",
       "teamId": "2005",
       "conference": "Mountain West"
     },
-    "UTSA": {
+    "Louisiana Tech": {
       "score": -1.4,
+      "rank": 75,
+      "record": "9-4",
+      "teamId": "2348",
+      "conference": "Sun Belt"
+    },
+    "UTSA": {
+      "score": -1.5,
       "rank": 76,
       "record": "10-2",
       "teamId": "2636",
@@ -735,7 +735,7 @@
       "conference": "Pac-12"
     },
     "Army West Point": {
-      "score": -2.9,
+      "score": -3,
       "rank": 79,
       "record": "6-5",
       "teamId": "349",
@@ -749,14 +749,14 @@
       "conference": "MAC"
     },
     "UNLV": {
-      "score": -3.3,
+      "score": -3.2,
       "rank": 81,
       "record": "8-4",
       "teamId": "2439",
       "conference": "Mountain West"
     },
     "Louisiana-Lafayette": {
-      "score": -3.3,
+      "score": -3.4,
       "rank": 82,
       "record": "9-3",
       "teamId": "309",
@@ -769,19 +769,19 @@
       "teamId": "41",
       "conference": "FBS Indep."
     },
+    "Jacksonville State": {
+      "score": -4.1,
+      "rank": 84,
+      "record": "10-3",
+      "teamId": "55",
+      "conference": "CUSA"
+    },
     "Navy": {
       "score": -4.3,
-      "rank": 84,
+      "rank": 85,
       "record": "5-6",
       "teamId": "2426",
       "conference": "American"
-    },
-    "Western Michigan": {
-      "score": -4.5,
-      "rank": 85,
-      "record": "8-4",
-      "teamId": "2711",
-      "conference": "MAC"
     },
     "Utah State": {
       "score": -4.6,
@@ -790,54 +790,54 @@
       "teamId": "328",
       "conference": "Pac-12"
     },
-    "Florida Atlantic": {
+    "Western Michigan": {
       "score": -4.6,
       "rank": 87,
+      "record": "8-4",
+      "teamId": "2711",
+      "conference": "MAC"
+    },
+    "Florida Atlantic": {
+      "score": -4.6,
+      "rank": 88,
       "record": "8-4",
       "teamId": "2226",
       "conference": "American"
     },
     "Georgia Tech": {
       "score": -4.9,
-      "rank": 88,
+      "rank": 89,
       "record": "3-9",
       "teamId": "59",
       "conference": "ACC"
     },
     "Boston College": {
       "score": -4.9,
-      "rank": 89,
+      "rank": 90,
       "record": "5-7",
       "teamId": "103",
       "conference": "ACC"
     },
     "South Florida": {
       "score": -4.9,
-      "rank": 90,
+      "rank": 91,
       "record": "7-5",
       "teamId": "58",
       "conference": "American"
     },
     "Rutgers": {
       "score": -5.1,
-      "rank": 91,
+      "rank": 92,
       "record": "3-9",
       "teamId": "164",
       "conference": "Big Ten"
     },
     "Stanford": {
       "score": -5.1,
-      "rank": 92,
+      "rank": 93,
       "record": "7-5",
       "teamId": "24",
       "conference": "ACC"
-    },
-    "Jacksonville State": {
-      "score": -5.1,
-      "rank": 93,
-      "record": "9-3",
-      "teamId": "55",
-      "conference": "CUSA"
     },
     "Washington State": {
       "score": -5.9,
@@ -846,19 +846,19 @@
       "teamId": "265",
       "conference": "Pac-12"
     },
+    "San Diego State": {
+      "score": -6.2,
+      "rank": 95,
+      "record": "6-7",
+      "teamId": "21",
+      "conference": "Pac-12"
+    },
     "East Carolina": {
       "score": -6.4,
-      "rank": 95,
+      "rank": 96,
       "record": "7-5",
       "teamId": "151",
       "conference": "American"
-    },
-    "San Diego State": {
-      "score": -6.6,
-      "rank": 96,
-      "record": "6-6",
-      "teamId": "21",
-      "conference": "Pac-12"
     },
     "California": {
       "score": -6.9,
@@ -875,7 +875,7 @@
       "conference": "MAC"
     },
     "Georgia State": {
-      "score": -9.1,
+      "score": -9,
       "rank": 99,
       "record": "5-7",
       "teamId": "2247",
@@ -888,29 +888,29 @@
       "teamId": "2440",
       "conference": "Mountain West"
     },
-    "Tulane": {
-      "score": -9.3,
-      "rank": 101,
-      "record": "6-6",
-      "teamId": "2655",
-      "conference": "American"
-    },
     "Delaware": {
       "score": -9.3,
-      "rank": 102,
+      "rank": 101,
       "record": "6-6",
       "teamId": "48",
       "conference": "CUSA"
     },
-    "South Alabama": {
+    "Tulane": {
       "score": -9.3,
+      "rank": 102,
+      "record": "6-6",
+      "teamId": "2655",
+      "conference": "American"
+    },
+    "South Alabama": {
+      "score": -9.4,
       "rank": 103,
       "record": "7-5",
       "teamId": "6",
       "conference": "Sun Belt"
     },
     "Ohio": {
-      "score": -9.8,
+      "score": -9.7,
       "rank": 104,
       "record": "8-4",
       "teamId": "195",
@@ -938,25 +938,25 @@
       "conference": "Mountain West"
     },
     "Appalachian State": {
-      "score": -11.5,
+      "score": -11.4,
       "rank": 108,
       "record": "7-5",
       "teamId": "2026",
       "conference": "Sun Belt"
     },
-    "UAB": {
+    "Hawai'i": {
       "score": -11.6,
       "rank": 109,
-      "record": "6-6",
-      "teamId": "5",
-      "conference": "American"
-    },
-    "Hawai'i": {
-      "score": -11.7,
-      "rank": 110,
       "record": "4-8",
       "teamId": "62",
       "conference": "Mountain West"
+    },
+    "UAB": {
+      "score": -11.7,
+      "rank": 110,
+      "record": "6-6",
+      "teamId": "5",
+      "conference": "American"
     },
     "Temple": {
       "score": -11.9,
@@ -966,7 +966,7 @@
       "conference": "American"
     },
     "Arkansas State": {
-      "score": -12.4,
+      "score": -12.5,
       "rank": 112,
       "record": "5-7",
       "teamId": "2032",
@@ -979,22 +979,22 @@
       "teamId": "23",
       "conference": "Mountain West"
     },
-    "Central Michigan": {
-      "score": -13.2,
-      "rank": 114,
-      "record": "6-6",
-      "teamId": "2117",
-      "conference": "MAC"
-    },
     "Fla. International": {
       "score": -13.3,
-      "rank": 115,
+      "rank": 114,
       "record": "5-7",
       "teamId": "2229",
       "conference": "CUSA"
     },
+    "Central Michigan": {
+      "score": -13.3,
+      "rank": 115,
+      "record": "6-6",
+      "teamId": "2117",
+      "conference": "MAC"
+    },
     "Middle Tennessee": {
-      "score": -14.3,
+      "score": -14.2,
       "rank": 116,
       "record": "7-5",
       "teamId": "2393",
@@ -1008,7 +1008,7 @@
       "conference": "Sun Belt"
     },
     "Southern Miss": {
-      "score": -14.8,
+      "score": -14.9,
       "rank": 118,
       "record": "4-8",
       "teamId": "2572",
@@ -1021,29 +1021,29 @@
       "teamId": "2653",
       "conference": "Sun Belt"
     },
-    "Rice": {
-      "score": -15.1,
-      "rank": 120,
-      "record": "2-10",
-      "teamId": "242",
-      "conference": "American"
-    },
     "Marshall": {
-      "score": -15.1,
-      "rank": 121,
+      "score": -15,
+      "rank": 120,
       "record": "7-5",
       "teamId": "276",
       "conference": "Sun Belt"
     },
+    "Rice": {
+      "score": -15.1,
+      "rank": 121,
+      "record": "2-10",
+      "teamId": "242",
+      "conference": "American"
+    },
     "Western Kentucky": {
-      "score": -15.2,
+      "score": -15.1,
       "rank": 122,
       "record": "4-8",
       "teamId": "98",
       "conference": "CUSA"
     },
     "Colorado State": {
-      "score": -15.4,
+      "score": -15.5,
       "rank": 123,
       "record": "3-9",
       "teamId": "36",
@@ -1092,14 +1092,14 @@
       "conference": "MAC"
     },
     "Charlotte": {
-      "score": -20.5,
+      "score": -20.6,
       "rank": 130,
       "record": "1-11",
       "teamId": "2429",
       "conference": "American"
     },
     "Northern Illinois": {
-      "score": -20.9,
+      "score": -20.8,
       "rank": 131,
       "record": "1-11",
       "teamId": "2459",
@@ -1113,7 +1113,7 @@
       "conference": "MAC"
     },
     "Sam Houston State": {
-      "score": -22.3,
+      "score": -22.2,
       "rank": 133,
       "record": "1-11",
       "teamId": "2534",
@@ -1127,7 +1127,7 @@
       "conference": "MAC"
     },
     "LouisianaMonroe(ULM)": {
-      "score": -23.5,
+      "score": -23.6,
       "rank": 135,
       "record": "2-10",
       "teamId": "2433",
@@ -1213,7 +1213,7 @@
       "conference": "ACC"
     },
     "LSU Tigers": {
-      "score": 20.7,
+      "score": 20.6,
       "rank": 9,
       "record": "7-5",
       "teamId": "99",
@@ -1227,9 +1227,9 @@
       "conference": "Big Ten"
     },
     "Utah Utes": {
-      "score": 19.8,
+      "score": 19.4,
       "rank": 11,
-      "record": "12-0",
+      "record": "13-0",
       "teamId": "254",
       "conference": "Big 12"
     },
@@ -1248,9 +1248,9 @@
       "conference": "SEC"
     },
     "Texas Tech Red Raiders": {
-      "score": 17.7,
+      "score": 18.1,
       "rank": 14,
-      "record": "11-1",
+      "record": "11-2",
       "teamId": "2641",
       "conference": "Big 12"
     },
@@ -1325,28 +1325,28 @@
       "conference": "Big Ten"
     },
     "Auburn Tigers": {
-      "score": 11.6,
+      "score": 11.5,
       "rank": 25,
       "record": "8-4",
       "teamId": "2",
       "conference": "SEC"
     },
     "Houston Cougars": {
-      "score": 11.4,
+      "score": 11.5,
       "rank": 26,
       "record": "9-3",
       "teamId": "248",
       "conference": "Big 12"
     },
     "Penn State Nittany Lions": {
-      "score": 11.2,
+      "score": 11.3,
       "rank": 27,
       "record": "7-5",
       "teamId": "213",
       "conference": "Big Ten"
     },
     "Oklahoma State Cowboys": {
-      "score": 11.2,
+      "score": 11.3,
       "rank": 28,
       "record": "8-4",
       "teamId": "197",
@@ -1367,14 +1367,14 @@
       "conference": "ACC"
     },
     "Texas A & M Aggies": {
-      "score": 10.5,
+      "score": 10.4,
       "rank": 31,
       "record": "4-8",
       "teamId": "245",
       "conference": "SEC"
     },
     "Baylor Bears": {
-      "score": 10.4,
+      "score": 10.3,
       "rank": 32,
       "record": "6-6",
       "teamId": "239",
@@ -1401,19 +1401,19 @@
       "teamId": "264",
       "conference": "Big Ten"
     },
-    "Boise State Broncos": {
-      "score": 9.4,
-      "rank": 36,
-      "record": "10-2",
-      "teamId": "68",
-      "conference": "Pac-12"
-    },
     "South Carolina Gamecocks": {
-      "score": 9.2,
-      "rank": 37,
+      "score": 9.1,
+      "rank": 36,
       "record": "6-6",
       "teamId": "2579",
       "conference": "SEC"
+    },
+    "Boise State Broncos": {
+      "score": 9,
+      "rank": 37,
+      "record": "11-2",
+      "teamId": "68",
+      "conference": "Pac-12"
     },
     "North Carolina Tar Heels": {
       "score": 8.4,
@@ -1443,40 +1443,40 @@
       "teamId": "258",
       "conference": "ACC"
     },
-    "New Mexico Lobos": {
-      "score": 6.5,
-      "rank": 42,
-      "record": "10-2",
-      "teamId": "167",
-      "conference": "Mountain West"
-    },
     "TCU Horned Frogs": {
       "score": 6.3,
-      "rank": 43,
+      "rank": 42,
       "record": "5-7",
       "teamId": "2628",
       "conference": "Big 12"
     },
     "Michigan Wolverines": {
       "score": 6.1,
-      "rank": 44,
+      "rank": 43,
       "record": "6-6",
       "teamId": "130",
       "conference": "Big Ten"
     },
     "Illinois Fighting Illini": {
       "score": 5.9,
-      "rank": 45,
+      "rank": 44,
       "record": "6-6",
       "teamId": "356",
       "conference": "Big Ten"
     },
     "Clemson Tigers": {
       "score": 5.9,
-      "rank": 46,
+      "rank": 45,
       "record": "8-4",
       "teamId": "228",
       "conference": "ACC"
+    },
+    "New Mexico Lobos": {
+      "score": 5.7,
+      "rank": 46,
+      "record": "11-2",
+      "teamId": "167",
+      "conference": "Mountain West"
     },
     "James Madison Dukes": {
       "score": 5,
@@ -1485,19 +1485,19 @@
       "teamId": "256",
       "conference": "Sun Belt"
     },
-    "Liberty Flames": {
-      "score": 4.4,
-      "rank": 48,
-      "record": "11-1",
-      "teamId": "2335",
-      "conference": "CUSA"
-    },
     "Florida State Seminoles": {
       "score": 4.2,
-      "rank": 49,
+      "rank": 48,
       "record": "5-7",
       "teamId": "52",
       "conference": "ACC"
+    },
+    "Georgia Southern Eagles": {
+      "score": 3.8,
+      "rank": 49,
+      "record": "9-4",
+      "teamId": "290",
+      "conference": "Sun Belt"
     },
     "Oregon State Beavers": {
       "score": 3.6,
@@ -1513,47 +1513,47 @@
       "teamId": "326",
       "conference": "Pac-12"
     },
+    "Liberty Flames": {
+      "score": 3.6,
+      "rank": 52,
+      "record": "11-2",
+      "teamId": "2335",
+      "conference": "CUSA"
+    },
     "Iowa State Cyclones": {
       "score": 3.4,
-      "rank": 52,
+      "rank": 53,
       "record": "6-6",
       "teamId": "66",
       "conference": "Big 12"
     },
     "Mississippi State Bulldogs": {
-      "score": 3.2,
-      "rank": 53,
+      "score": 3.1,
+      "rank": 54,
       "record": "5-7",
       "teamId": "344",
       "conference": "SEC"
     },
     "Arizona State Sun Devils": {
       "score": 3,
-      "rank": 54,
+      "rank": 55,
       "record": "6-6",
       "teamId": "9",
       "conference": "Big 12"
     },
     "UCF Knights": {
       "score": 2.7,
-      "rank": 55,
+      "rank": 56,
       "record": "6-6",
       "teamId": "2116",
       "conference": "Big 12"
     },
     "Pittsburgh Panthers": {
       "score": 2.5,
-      "rank": 56,
+      "rank": 57,
       "record": "6-6",
       "teamId": "221",
       "conference": "ACC"
-    },
-    "Georgia Southern Eagles": {
-      "score": 2.5,
-      "rank": 57,
-      "record": "8-4",
-      "teamId": "290",
-      "conference": "Sun Belt"
     },
     "Arkansas Razorbacks": {
       "score": 2.4,
@@ -1590,19 +1590,19 @@
       "teamId": "38",
       "conference": "Big 12"
     },
-    "Memphis Tigers": {
-      "score": 1.1,
-      "rank": 63,
-      "record": "8-4",
-      "teamId": "235",
-      "conference": "American"
-    },
     "West Virginia Mountaineers": {
       "score": 1,
-      "rank": 64,
+      "rank": 63,
       "record": "5-7",
       "teamId": "277",
       "conference": "Big 12"
+    },
+    "Memphis Tigers": {
+      "score": 1,
+      "rank": 64,
+      "record": "8-4",
+      "teamId": "235",
+      "conference": "American"
     },
     "Virginia Tech Hokies": {
       "score": 0.9,
@@ -1618,40 +1618,40 @@
       "teamId": "2306",
       "conference": "Big 12"
     },
+    "North Dakota State Bison": {
+      "score": 0.4,
+      "rank": 67,
+      "record": "10-3",
+      "teamId": "2449",
+      "conference": "Mountain West"
+    },
     "Michigan State Spartans": {
       "score": 0.3,
-      "rank": 67,
+      "rank": 68,
       "record": "4-8",
       "teamId": "127",
       "conference": "Big Ten"
     },
     "Minnesota Golden Gophers": {
       "score": 0,
-      "rank": 68,
+      "rank": 69,
       "record": "6-6",
       "teamId": "135",
       "conference": "Big Ten"
     },
     "Syracuse Orange": {
       "score": -0.1,
-      "rank": 69,
+      "rank": 70,
       "record": "5-7",
       "teamId": "183",
       "conference": "ACC"
     },
     "Tulsa Golden Hurricane": {
       "score": -0.1,
-      "rank": 70,
+      "rank": 71,
       "record": "7-5",
       "teamId": "202",
       "conference": "American"
-    },
-    "Louisiana Tech Bulldogs": {
-      "score": -0.1,
-      "rank": 71,
-      "record": "9-3",
-      "teamId": "2348",
-      "conference": "Sun Belt"
     },
     "NC State Wolfpack": {
       "score": -0.2,
@@ -1660,29 +1660,29 @@
       "teamId": "152",
       "conference": "ACC"
     },
-    "North Dakota State Bison": {
-      "score": -0.6,
-      "rank": 73,
-      "record": "10-2",
-      "teamId": "2449",
-      "conference": "Mountain West"
-    },
     "Purdue Boilermakers": {
       "score": -1.1,
-      "rank": 74,
+      "rank": 73,
       "record": "3-9",
       "teamId": "2509",
       "conference": "Big Ten"
     },
     "Air Force Falcons": {
       "score": -1.1,
-      "rank": 75,
+      "rank": 74,
       "record": "9-3",
       "teamId": "2005",
       "conference": "Mountain West"
     },
-    "UTSA Roadrunners": {
+    "Louisiana Tech Bulldogs": {
       "score": -1.4,
+      "rank": 75,
+      "record": "9-4",
+      "teamId": "2348",
+      "conference": "Sun Belt"
+    },
+    "UTSA Roadrunners": {
+      "score": -1.5,
       "rank": 76,
       "record": "10-2",
       "teamId": "2636",
@@ -1703,7 +1703,7 @@
       "conference": "Pac-12"
     },
     "Army Black Knights": {
-      "score": -2.9,
+      "score": -3,
       "rank": 79,
       "record": "6-5",
       "teamId": "349",
@@ -1717,14 +1717,14 @@
       "conference": "MAC"
     },
     "UNLV Rebels": {
-      "score": -3.3,
+      "score": -3.2,
       "rank": 81,
       "record": "8-4",
       "teamId": "2439",
       "conference": "Mountain West"
     },
     "Louisiana Ragin' Cajuns": {
-      "score": -3.3,
+      "score": -3.4,
       "rank": 82,
       "record": "9-3",
       "teamId": "309",
@@ -1737,19 +1737,19 @@
       "teamId": "41",
       "conference": "FBS Indep."
     },
+    "Jacksonville State Gamecocks": {
+      "score": -4.1,
+      "rank": 84,
+      "record": "10-3",
+      "teamId": "55",
+      "conference": "CUSA"
+    },
     "Navy Midshipmen": {
       "score": -4.3,
-      "rank": 84,
+      "rank": 85,
       "record": "5-6",
       "teamId": "2426",
       "conference": "American"
-    },
-    "Western Michigan Broncos": {
-      "score": -4.5,
-      "rank": 85,
-      "record": "8-4",
-      "teamId": "2711",
-      "conference": "MAC"
     },
     "Utah State Aggies": {
       "score": -4.6,
@@ -1758,54 +1758,54 @@
       "teamId": "328",
       "conference": "Pac-12"
     },
-    "Florida Atlantic Owls": {
+    "Western Michigan Broncos": {
       "score": -4.6,
       "rank": 87,
+      "record": "8-4",
+      "teamId": "2711",
+      "conference": "MAC"
+    },
+    "Florida Atlantic Owls": {
+      "score": -4.6,
+      "rank": 88,
       "record": "8-4",
       "teamId": "2226",
       "conference": "American"
     },
     "Georgia Tech Yellow Jackets": {
       "score": -4.9,
-      "rank": 88,
+      "rank": 89,
       "record": "3-9",
       "teamId": "59",
       "conference": "ACC"
     },
     "Boston College Eagles": {
       "score": -4.9,
-      "rank": 89,
+      "rank": 90,
       "record": "5-7",
       "teamId": "103",
       "conference": "ACC"
     },
     "South Florida Bulls": {
       "score": -4.9,
-      "rank": 90,
+      "rank": 91,
       "record": "7-5",
       "teamId": "58",
       "conference": "American"
     },
     "Rutgers Scarlet Knights": {
       "score": -5.1,
-      "rank": 91,
+      "rank": 92,
       "record": "3-9",
       "teamId": "164",
       "conference": "Big Ten"
     },
     "Stanford Cardinal": {
       "score": -5.1,
-      "rank": 92,
+      "rank": 93,
       "record": "7-5",
       "teamId": "24",
       "conference": "ACC"
-    },
-    "Jacksonville State Gamecocks": {
-      "score": -5.1,
-      "rank": 93,
-      "record": "9-3",
-      "teamId": "55",
-      "conference": "CUSA"
     },
     "Washington State Cougars": {
       "score": -5.9,
@@ -1814,19 +1814,19 @@
       "teamId": "265",
       "conference": "Pac-12"
     },
+    "San Diego State Aztecs": {
+      "score": -6.2,
+      "rank": 95,
+      "record": "6-7",
+      "teamId": "21",
+      "conference": "Pac-12"
+    },
     "East Carolina Pirates": {
       "score": -6.4,
-      "rank": 95,
+      "rank": 96,
       "record": "7-5",
       "teamId": "151",
       "conference": "American"
-    },
-    "San Diego State Aztecs": {
-      "score": -6.6,
-      "rank": 96,
-      "record": "6-6",
-      "teamId": "21",
-      "conference": "Pac-12"
     },
     "California Golden Bears": {
       "score": -6.9,
@@ -1843,7 +1843,7 @@
       "conference": "MAC"
     },
     "Georgia State Panthers": {
-      "score": -9.1,
+      "score": -9,
       "rank": 99,
       "record": "5-7",
       "teamId": "2247",
@@ -1856,29 +1856,29 @@
       "teamId": "2440",
       "conference": "Mountain West"
     },
-    "Tulane Green Wave": {
-      "score": -9.3,
-      "rank": 101,
-      "record": "6-6",
-      "teamId": "2655",
-      "conference": "American"
-    },
     "Delaware Blue Hens": {
       "score": -9.3,
-      "rank": 102,
+      "rank": 101,
       "record": "6-6",
       "teamId": "48",
       "conference": "CUSA"
     },
-    "South Alabama Jaguars": {
+    "Tulane Green Wave": {
       "score": -9.3,
+      "rank": 102,
+      "record": "6-6",
+      "teamId": "2655",
+      "conference": "American"
+    },
+    "South Alabama Jaguars": {
+      "score": -9.4,
       "rank": 103,
       "record": "7-5",
       "teamId": "6",
       "conference": "Sun Belt"
     },
     "Ohio Bobcats": {
-      "score": -9.8,
+      "score": -9.7,
       "rank": 104,
       "record": "8-4",
       "teamId": "195",
@@ -1906,25 +1906,25 @@
       "conference": "Mountain West"
     },
     "App State Mountaineers": {
-      "score": -11.5,
+      "score": -11.4,
       "rank": 108,
       "record": "7-5",
       "teamId": "2026",
       "conference": "Sun Belt"
     },
-    "UAB Blazers": {
+    "Hawai'i Rainbow Warriors": {
       "score": -11.6,
       "rank": 109,
-      "record": "6-6",
-      "teamId": "5",
-      "conference": "American"
-    },
-    "Hawai'i Rainbow Warriors": {
-      "score": -11.7,
-      "rank": 110,
       "record": "4-8",
       "teamId": "62",
       "conference": "Mountain West"
+    },
+    "UAB Blazers": {
+      "score": -11.7,
+      "rank": 110,
+      "record": "6-6",
+      "teamId": "5",
+      "conference": "American"
     },
     "Temple Owls": {
       "score": -11.9,
@@ -1934,7 +1934,7 @@
       "conference": "American"
     },
     "Arkansas State Red Wolves": {
-      "score": -12.4,
+      "score": -12.5,
       "rank": 112,
       "record": "5-7",
       "teamId": "2032",
@@ -1947,22 +1947,22 @@
       "teamId": "23",
       "conference": "Mountain West"
     },
-    "Central Michigan Chippewas": {
-      "score": -13.2,
-      "rank": 114,
-      "record": "6-6",
-      "teamId": "2117",
-      "conference": "MAC"
-    },
     "Florida International Panthers": {
       "score": -13.3,
-      "rank": 115,
+      "rank": 114,
       "record": "5-7",
       "teamId": "2229",
       "conference": "CUSA"
     },
+    "Central Michigan Chippewas": {
+      "score": -13.3,
+      "rank": 115,
+      "record": "6-6",
+      "teamId": "2117",
+      "conference": "MAC"
+    },
     "Middle Tennessee Blue Raiders": {
-      "score": -14.3,
+      "score": -14.2,
       "rank": 116,
       "record": "7-5",
       "teamId": "2393",
@@ -1976,7 +1976,7 @@
       "conference": "Sun Belt"
     },
     "Southern Miss Golden Eagles": {
-      "score": -14.8,
+      "score": -14.9,
       "rank": 118,
       "record": "4-8",
       "teamId": "2572",
@@ -1989,29 +1989,29 @@
       "teamId": "2653",
       "conference": "Sun Belt"
     },
-    "Rice Owls": {
-      "score": -15.1,
-      "rank": 120,
-      "record": "2-10",
-      "teamId": "242",
-      "conference": "American"
-    },
     "Marshall Thundering Herd": {
-      "score": -15.1,
-      "rank": 121,
+      "score": -15,
+      "rank": 120,
       "record": "7-5",
       "teamId": "276",
       "conference": "Sun Belt"
     },
+    "Rice Owls": {
+      "score": -15.1,
+      "rank": 121,
+      "record": "2-10",
+      "teamId": "242",
+      "conference": "American"
+    },
     "Western Kentucky Hilltoppers": {
-      "score": -15.2,
+      "score": -15.1,
       "rank": 122,
       "record": "4-8",
       "teamId": "98",
       "conference": "CUSA"
     },
     "Colorado State Rams": {
-      "score": -15.4,
+      "score": -15.5,
       "rank": 123,
       "record": "3-9",
       "teamId": "36",
@@ -2060,14 +2060,14 @@
       "conference": "MAC"
     },
     "Charlotte 49ers": {
-      "score": -20.5,
+      "score": -20.6,
       "rank": 130,
       "record": "1-11",
       "teamId": "2429",
       "conference": "American"
     },
     "Northern Illinois Huskies": {
-      "score": -20.9,
+      "score": -20.8,
       "rank": 131,
       "record": "1-11",
       "teamId": "2459",
@@ -2081,7 +2081,7 @@
       "conference": "MAC"
     },
     "Sam Houston Bearkats": {
-      "score": -22.3,
+      "score": -22.2,
       "rank": 133,
       "record": "1-11",
       "teamId": "2534",
@@ -2095,7 +2095,7 @@
       "conference": "MAC"
     },
     "UL Monroe Warhawks": {
-      "score": -23.5,
+      "score": -23.6,
       "rank": 135,
       "record": "2-10",
       "teamId": "2433",
