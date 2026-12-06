@@ -11,26 +11,23 @@
     "BYU": 100000,
     "Texas Tech": 100000,
     "Iowa": 100000,
-    "Indiana": 70751,
-    "Liberty": 10636,
-    "Boise State": 87146,
-    "UCLA": 29249,
-    "New Mexico": 2218
+    "Indiana": 100000,
+    "Boise State": 79099,
+    "New Mexico": 20901
   },
   "champ": {
-    "Miami-Florida": 7943,
-    "Notre Dame": 19851,
-    "Texas": 17046,
-    "Georgia": 31449,
-    "Utah": 6835,
-    "Iowa": 2807,
-    "Tennessee": 6022,
-    "BYU": 952,
-    "Wake Forest": 2312,
-    "Texas Tech": 1861,
-    "Indiana": 2803,
-    "UCLA": 106,
-    "Boise State": 13
+    "Notre Dame": 19816,
+    "Georgia": 31554,
+    "Utah": 6815,
+    "Texas": 16683,
+    "Wake Forest": 2187,
+    "Iowa": 2883,
+    "Tennessee": 6070,
+    "Miami-Florida": 7299,
+    "Indiana": 3750,
+    "BYU": 936,
+    "Texas Tech": 2000,
+    "Boise State": 7
   },
   "bcs": {
     "source": [
@@ -65,8 +62,8 @@
     "source": [
       "https://www.espn.com/college-football/fpi/_/view/fpi"
     ],
-    "fetched_at": "2026-12-04T10:04:43.033Z",
-    "signature": "fpi-mx8thiu2",
+    "fetched_at": "2026-12-06T10:04:21.514Z",
+    "signature": "fpi-mxbocrka",
     "top3": [
       {
         "rank": 1,
