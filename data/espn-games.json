@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football",
-  "fetched_at": "2026-12-02T06:25:36.745Z",
+  "fetched_at": "2026-12-06T09:10:41.152Z",
   "season": 2026,
   "teams": [
     {
@@ -18398,189 +18398,209 @@
       "id": "401869535",
       "date": "2026-12-04T23:00Z",
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2335",
       "awayId": "55",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 17,
+      "awayScore": 20
     },
     {
       "id": "401869546",
       "date": "2026-12-05T00:00Z",
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "290",
       "awayId": "2348",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 41,
+      "awayScore": 17
     },
     {
       "id": "401869533",
       "date": "2026-12-05T01:00Z",
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "254",
       "awayId": "2641",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 34,
+      "awayScore": 33
     },
     {
       "id": "401869542",
       "date": "2026-12-05T01:00Z",
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "68",
       "awayId": "21",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 28,
+      "awayScore": 17
     },
     {
       "id": "401874049",
       "date": "2026-12-05T02:00Z",
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "167",
       "awayId": "2449",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 30,
+      "awayScore": 27
     },
     {
       "id": "401858318",
       "date": "2026-12-05T17:00Z",
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "2390",
       "awayId": "154",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 31,
+      "awayScore": 34
     },
     {
       "id": "401869536",
       "date": "2026-12-05T17:00Z",
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "2084",
       "awayId": "2649",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 16,
+      "awayScore": 17
     },
     {
       "id": "401934104",
       "date": "2026-12-05T17:00Z",
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2382",
       "awayId": "155",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 55,
+      "awayScore": 14
     },
     {
       "id": "401934110",
       "date": "2026-12-05T17:00Z",
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2754",
       "awayId": "2635",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 38,
+      "awayScore": 35
     },
     {
       "id": "401872642",
       "date": "2026-12-05T19:00Z",
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2504",
       "awayId": "2010",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 59,
+      "awayScore": 57
     },
     {
       "id": "401934108",
       "date": "2026-12-05T19:00Z",
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2320",
       "awayId": "2046",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 37,
+      "awayScore": 43
     },
     {
       "id": "401934109",
       "date": "2026-12-05T19:00Z",
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2617",
       "awayId": "2329",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 52,
+      "awayScore": 7
     },
     {
       "id": "401934105",
       "date": "2026-12-05T20:00Z",
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "147",
       "awayId": "108",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 48,
+      "awayScore": 19
     },
     {
       "id": "401934107",
       "date": "2026-12-05T20:00Z",
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2571",
       "awayId": "2692",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 62,
+      "awayScore": 27
     },
     {
       "id": "401869545",
       "date": "2026-12-05T21:00Z",
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "61",
       "awayId": "251",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 34,
+      "awayScore": 17
     },
     {
       "id": "401934106",
       "date": "2026-12-05T21:00Z",
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2627",
       "awayId": "149",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 49,
+      "awayScore": 14
     },
     {
       "id": "401869532",
       "date": "2026-12-06T01:00Z",
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2636",
       "awayId": "249",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 39,
+      "awayScore": 38
     },
     {
       "id": "401869534",
       "date": "2026-12-06T01:00Z",
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "84",
       "awayId": "26",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 31,
+      "awayScore": 21
     },
     {
       "id": "401934103",
       "date": "2026-12-06T03:00Z",
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "233",
       "awayId": "2464",
+      "homeScore": 35,
+      "awayScore": 28
+    },
+    {
+      "id": "401934111",
+      "date": "2026-12-12T02:00Z",
+      "neutral": false,
+      "completed": false,
+      "homeId": "147",
+      "awayId": "2382",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "id": "401934112",
+      "date": "2026-12-12T17:00Z",
+      "neutral": false,
+      "completed": false,
+      "homeId": "2571",
+      "awayId": "2754",
       "homeScore": null,
       "awayScore": null
     },
@@ -18591,6 +18611,26 @@
       "completed": false,
       "homeId": "349",
       "awayId": "2426",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "id": "401934114",
+      "date": "2026-12-12T20:00Z",
+      "neutral": false,
+      "completed": false,
+      "homeId": "2617",
+      "awayId": "2046",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "id": "401934113",
+      "date": "2026-12-13T00:45Z",
+      "neutral": false,
+      "completed": false,
+      "homeId": "2627",
+      "awayId": "233",
       "homeScore": null,
       "awayScore": null
     }
@@ -18653,11 +18693,11 @@
       "pa": 28.083
     },
     "21": {
-      "oy": 329.9,
-      "pp": 25.33,
-      "gp": 12,
-      "dy": 420.333,
-      "pa": 30.167
+      "oy": 326.5,
+      "pp": 24.69,
+      "gp": 13,
+      "dy": 415.769,
+      "pa": 30
     },
     "23": {
       "oy": 335.9,
@@ -18758,11 +18798,11 @@
       "pa": 26.583
     },
     "55": {
-      "oy": 385.6,
-      "pp": 28.25,
-      "gp": 12,
-      "dy": 328.5,
-      "pa": 20.083
+      "oy": 381.1,
+      "pp": 27.62,
+      "gp": 13,
+      "dy": 324.231,
+      "pa": 19.846
     },
     "56": {
       "oy": 390,
@@ -18814,11 +18854,11 @@
       "pa": 28.417
     },
     "68": {
-      "oy": 479.7,
-      "pp": 38.83,
-      "gp": 12,
-      "dy": 395.667,
-      "pa": 26.5
+      "oy": 470.5,
+      "pp": 38,
+      "gp": 13,
+      "dy": 387.231,
+      "pa": 25.769
     },
     "70": {
       "oy": 424.4,
@@ -19066,11 +19106,11 @@
       "pa": 29.167
     },
     "167": {
-      "oy": 369.5,
-      "pp": 32.83,
-      "gp": 12,
-      "dy": 256.25,
-      "pa": 12.917
+      "oy": 363.4,
+      "pp": 32.62,
+      "gp": 13,
+      "dy": 265.077,
+      "pa": 14
     },
     "171": {
       "oy": 376,
@@ -19297,11 +19337,11 @@
       "pa": 28.917
     },
     "254": {
-      "oy": 472.1,
-      "pp": 39.08,
-      "gp": 12,
-      "dy": 346,
-      "pa": 19.25
+      "oy": 476,
+      "pp": 38.69,
+      "gp": 13,
+      "dy": 345.923,
+      "pa": 20.308
     },
     "256": {
       "oy": 455.7,
@@ -19388,10 +19428,10 @@
       "pa": 23.583
     },
     "290": {
-      "oy": 412.2,
-      "pp": 29.92,
-      "gp": 12,
-      "dy": 296.667,
+      "oy": 420.3,
+      "pp": 30.77,
+      "gp": 13,
+      "dy": 301.077,
       "pa": 17
     },
     "295": {
@@ -19857,11 +19897,11 @@
       "pa": 19.692
     },
     "2335": {
-      "oy": 446.6,
-      "pp": 35.42,
-      "gp": 12,
-      "dy": 294.5,
-      "pa": 15.667
+      "oy": 433.2,
+      "pp": 34,
+      "gp": 13,
+      "dy": 297.462,
+      "pa": 16
     },
     "2341": {
       "oy": 264.4,
@@ -19871,11 +19911,11 @@
       "pa": 25.769
     },
     "2348": {
-      "oy": 394.6,
-      "pp": 34.67,
-      "gp": 12,
-      "dy": 332.5,
-      "pa": 21.583
+      "oy": 391.5,
+      "pp": 33.31,
+      "gp": 13,
+      "dy": 346.769,
+      "pa": 23.077
     },
     "2368": {
       "oy": 346.5,
@@ -19913,7 +19953,7 @@
       "pa": 19.083
     },
     "2393": {
-      "oy": 373,
+      "oy": 373.5,
       "pp": 28.75,
       "gp": 12,
       "dy": 408.833,
@@ -20011,11 +20051,11 @@
       "pa": 25.417
     },
     "2449": {
-      "oy": 347.7,
-      "pp": 28.58,
-      "gp": 12,
-      "dy": 276.667,
-      "pa": 14.667
+      "oy": 349.5,
+      "pp": 28.46,
+      "gp": 13,
+      "dy": 277.692,
+      "pa": 15.846
     },
     "2450": {
       "oy": 388.8,
@@ -20270,11 +20310,11 @@
       "pa": 39.273
     },
     "2641": {
-      "oy": 445.6,
-      "pp": 38.17,
-      "gp": 12,
-      "dy": 401.333,
-      "pa": 23.417
+      "oy": 437.8,
+      "pp": 37.77,
+      "gp": 13,
+      "dy": 410.692,
+      "pa": 24.231
     },
     "2643": {
       "oy": 319.8,
@@ -20452,5 +20492,5 @@
       "pa": 25.111
     }
   },
-  "signature": "3ad6f802"
+  "signature": "ce014b93"
 }

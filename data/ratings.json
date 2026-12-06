@@ -7016,23 +7016,23 @@
       },
       {
         "num": 3,
-        "favorite": "Utah",
+        "favorite": "C   Utah",
         "underdog": "Texas Tech",
-        "home": "Utah",
+        "home": "Texas Tech",
         "neutral": false,
-        "rating": 4.09,
-        "pred": 3.48,
-        "golden": 3.25,
-        "recent": 5.23,
-        "strong": 7.76,
-        "money": 157,
-        "winPct": 61,
-        "homeScore": 34.75,
-        "awayScore": 27.3,
+        "rating": 0.23,
+        "pred": -0.38,
+        "golden": -0.61,
+        "recent": 1.37,
+        "strong": 3.89,
+        "money": 103,
+        "winPct": 51,
+        "homeScore": 29.24,
+        "awayScore": 32.82,
         "total": 62.05,
-        "hMargin": 7.44,
-        "altWinPct": 69,
-        "altMoney": 224
+        "hMargin": -3.58,
+        "altWinPct": 40,
+        "altMoney": -149
       },
       {
         "num": 4,
@@ -7076,63 +7076,63 @@
       },
       {
         "num": 6,
-        "favorite": "Miami-Florida",
-        "underdog": "Wake Forest",
-        "home": "Miami-Florida",
+        "favorite": "C @ Wake Forest",
+        "underdog": "Miami-Florida",
+        "home": null,
         "neutral": false,
-        "rating": 2.85,
-        "pred": 4.11,
-        "golden": 8.71,
-        "recent": -4.1,
-        "strong": -10.77,
-        "money": 137,
-        "winPct": 58,
-        "homeScore": 32.3,
-        "awayScore": 31.41,
+        "rating": 1.01,
+        "pred": -0.25,
+        "golden": -4.85,
+        "recent": 7.96,
+        "strong": 14.63,
+        "money": 112,
+        "winPct": 53,
+        "homeScore": 33.34,
+        "awayScore": 30.37,
         "total": 63.72,
-        "hMargin": 0.89,
-        "altWinPct": 52,
-        "altMoney": 110
+        "hMargin": 2.97,
+        "altWinPct": 58,
+        "altMoney": 139
       },
       {
         "num": 7,
-        "favorite": "Toledo",
+        "favorite": "C   Toledo",
         "underdog": "Buffalo",
         "home": "Buffalo",
         "neutral": false,
-        "rating": 2.58,
-        "pred": 3.87,
-        "golden": 2.49,
-        "recent": 0.67,
-        "strong": -0.64,
-        "money": 133,
-        "winPct": 57,
-        "homeScore": 23.02,
-        "awayScore": 30.99,
+        "rating": 3.86,
+        "pred": 5.16,
+        "golden": 3.77,
+        "recent": 1.96,
+        "strong": 0.65,
+        "money": 154,
+        "winPct": 61,
+        "homeScore": 22.38,
+        "awayScore": 31.63,
         "total": 54.01,
-        "hMargin": -7.97,
-        "altWinPct": 30,
-        "altMoney": -237
+        "hMargin": -9.25,
+        "altWinPct": 27,
+        "altMoney": -269
       },
       {
         "num": 8,
-        "favorite": "Georgia",
+        "favorite": "C @ Georgia",
         "underdog": "Texas",
-        "home": "Georgia",
+        "home": null,
         "neutral": false,
-        "rating": 8.21,
-        "pred": 6.85,
-        "golden": 6.6,
-        "recent": 11.72,
-        "strong": 15.92,
-        "money": 242,
-        "winPct": 71,
-        "homeScore": 28.43,
-        "awayScore": 21.2,
+        "rating": 6.92,
+        "pred": 5.56,
+        "golden": 5.32,
+        "recent": 10.43,
+        "strong": 14.63,
+        "money": 212,
+        "winPct": 68,
+        "homeScore": 27.78,
+        "awayScore": 21.84,
         "total": 49.63,
-        "hMargin": 7.23,
-        "altWinPct": 69,
-        "altMoney": 219
+        "hMargin": 5.94,
+        "altWinPct": 66,
+        "altMoney": 192
       },
       {
         "num": 9,
@@ -7176,6 +7176,26 @@
       },
       {
         "num": 11,
+        "favorite": "Prairie View A&M",
+        "underdog": "Alabama A&M",
+        "home": "Prairie View A&M",
+        "neutral": false,
+        "rating": 4,
+        "pred": 3.81,
+        "golden": 5.54,
+        "recent": 4.56,
+        "strong": 2.07,
+        "money": 156,
+        "winPct": 61,
+        "homeScore": 28.09,
+        "awayScore": 24.03,
+        "total": 52.12,
+        "hMargin": 4.06,
+        "altWinPct": 61,
+        "altMoney": 157
+      },
+      {
+        "num": 12,
         "favorite": "North Dakota",
         "underdog": "Mercer",
         "home": "Mercer",
@@ -7195,7 +7215,7 @@
         "altMoney": -212
       },
       {
-        "num": 12,
+        "num": 13,
         "favorite": "Youngstown State",
         "underdog": "Tennessee Tech",
         "home": "Youngstown State",
@@ -7215,7 +7235,7 @@
         "altMoney": 421
       },
       {
-        "num": 13,
+        "num": 14,
         "favorite": "Stephen F. Austin",
         "underdog": "Lehigh",
         "home": "Stephen F. Austin",
@@ -7235,7 +7255,7 @@
         "altMoney": 880
       },
       {
-        "num": 14,
+        "num": 15,
         "favorite": "Lamar",
         "underdog": "Austin Peay",
         "home": "Lamar",
@@ -7255,7 +7275,7 @@
         "altMoney": 141
       },
       {
-        "num": 15,
+        "num": 16,
         "favorite": "Montana State",
         "underdog": "Harvard",
         "home": "Montana State",
@@ -7275,7 +7295,7 @@
         "altMoney": 835
       },
       {
-        "num": 16,
+        "num": 17,
         "favorite": "South Dakota State",
         "underdog": "Weber State",
         "home": "South Dakota State",
@@ -7295,7 +7315,7 @@
         "altMoney": 663
       },
       {
-        "num": 17,
+        "num": 18,
         "favorite": "Tarleton State",
         "underdog": "Montana",
         "home": "Tarleton State",
@@ -7315,7 +7335,7 @@
         "altMoney": -109
       },
       {
-        "num": 18,
+        "num": 19,
         "favorite": "South Dakota",
         "underdog": "Northern Arizona",
         "home": "South Dakota",
@@ -7335,7 +7355,7 @@
         "altMoney": 272
       },
       {
-        "num": 19,
+        "num": 20,
         "favorite": "N @ Army West Point",
         "underdog": "Navy",
         "home": null,
@@ -7398,23 +7418,23 @@
       },
       {
         "num": 3,
-        "favorite": "Utah",
+        "favorite": "C   Utah",
         "underdog": "Texas Tech",
-        "home": "Utah",
+        "home": "Texas Tech",
         "neutral": false,
-        "rating": 9.3,
-        "pred": 8.69,
-        "golden": 8.47,
-        "recent": 10.44,
-        "strong": 12.97,
-        "money": 271,
-        "winPct": 73,
-        "homeScore": 37.36,
-        "awayScore": 24.7,
+        "rating": 3.03,
+        "pred": 2.42,
+        "golden": 2.2,
+        "recent": 4.17,
+        "strong": 6.7,
+        "money": 140,
+        "winPct": 58,
+        "homeScore": 27.83,
+        "awayScore": 34.22,
         "total": 62.05,
-        "hMargin": 12.66,
-        "altWinPct": 79,
-        "altMoney": 376
+        "hMargin": -6.39,
+        "altWinPct": 33,
+        "altMoney": -201
       },
       {
         "num": 4,
@@ -7458,63 +7478,63 @@
       },
       {
         "num": 6,
-        "favorite": "Wake Forest",
+        "favorite": "C @ Wake Forest",
         "underdog": "Miami-Florida",
-        "home": "Miami-Florida",
+        "home": null,
         "neutral": false,
-        "rating": 10.21,
-        "pred": 8.95,
-        "golden": 4.35,
-        "recent": 17.16,
-        "strong": 23.83,
-        "money": 296,
-        "winPct": 75,
-        "homeScore": 25.77,
-        "awayScore": 37.94,
+        "rating": 8.4,
+        "pred": 7.13,
+        "golden": 2.53,
+        "recent": 15.34,
+        "strong": 22.01,
+        "money": 247,
+        "winPct": 71,
+        "homeScore": 37.04,
+        "awayScore": 26.68,
         "total": 63.72,
-        "hMargin": -12.17,
-        "altWinPct": 22,
-        "altMoney": -359
+        "hMargin": 10.36,
+        "altWinPct": 75,
+        "altMoney": 300
       },
       {
         "num": 7,
-        "favorite": "Toledo",
+        "favorite": "C   Toledo",
         "underdog": "Buffalo",
         "home": "Buffalo",
         "neutral": false,
-        "rating": 2.52,
-        "pred": 3.81,
-        "golden": 2.43,
-        "recent": 0.62,
-        "strong": -0.7,
-        "money": 133,
+        "rating": 2.65,
+        "pred": 3.94,
+        "golden": 2.56,
+        "recent": 0.75,
+        "strong": -0.57,
+        "money": 134,
         "winPct": 57,
-        "homeScore": 23.05,
-        "awayScore": 30.96,
+        "homeScore": 22.98,
+        "awayScore": 31.02,
         "total": 54.01,
-        "hMargin": -7.91,
+        "hMargin": -8.04,
         "altWinPct": 30,
-        "altMoney": -235
+        "altMoney": -238
       },
       {
         "num": 8,
-        "favorite": "Georgia",
+        "favorite": "C @ Georgia",
         "underdog": "Texas",
-        "home": "Georgia",
+        "home": null,
         "neutral": false,
-        "rating": 14.81,
-        "pred": 13.45,
-        "golden": 13.21,
-        "recent": 18.32,
-        "strong": 22.52,
-        "money": 461,
-        "winPct": 82,
-        "homeScore": 31.73,
-        "awayScore": 17.9,
+        "rating": 16.28,
+        "pred": 14.91,
+        "golden": 14.67,
+        "recent": 19.79,
+        "strong": 23.99,
+        "money": 528,
+        "winPct": 84,
+        "homeScore": 32.46,
+        "awayScore": 17.17,
         "total": 49.63,
-        "hMargin": 13.83,
-        "altWinPct": 81,
-        "altMoney": 420
+        "hMargin": 15.3,
+        "altWinPct": 83,
+        "altMoney": 482
       },
       {
         "num": 9,
@@ -7558,6 +7578,26 @@
       },
       {
         "num": 11,
+        "favorite": "Alabama A&M",
+        "underdog": "Prairie View A&M",
+        "home": "Prairie View A&M",
+        "neutral": false,
+        "rating": 0.47,
+        "pred": 0.65,
+        "golden": -1.08,
+        "recent": -0.1,
+        "strong": 2.4,
+        "money": 105,
+        "winPct": 51,
+        "homeScore": 25.86,
+        "awayScore": 26.26,
+        "total": 52.12,
+        "hMargin": -0.4,
+        "altWinPct": 49,
+        "altMoney": -105
+      },
+      {
+        "num": 12,
         "favorite": "North Dakota",
         "underdog": "Mercer",
         "home": "Mercer",
@@ -7577,7 +7617,7 @@
         "altMoney": -238
       },
       {
-        "num": 12,
+        "num": 13,
         "favorite": "Youngstown State",
         "underdog": "Tennessee Tech",
         "home": "Youngstown State",
@@ -7597,7 +7637,7 @@
         "altMoney": 386
       },
       {
-        "num": 13,
+        "num": 14,
         "favorite": "Stephen F. Austin",
         "underdog": "Lehigh",
         "home": "Stephen F. Austin",
@@ -7617,7 +7657,7 @@
         "altMoney": 1467
       },
       {
-        "num": 14,
+        "num": 15,
         "favorite": "Lamar",
         "underdog": "Austin Peay",
         "home": "Lamar",
@@ -7637,7 +7677,7 @@
         "altMoney": 273
       },
       {
-        "num": 15,
+        "num": 16,
         "favorite": "Montana State",
         "underdog": "Harvard",
         "home": "Montana State",
@@ -7657,7 +7697,7 @@
         "altMoney": 878
       },
       {
-        "num": 16,
+        "num": 17,
         "favorite": "South Dakota State",
         "underdog": "Weber State",
         "home": "South Dakota State",
@@ -7677,7 +7717,7 @@
         "altMoney": 726
       },
       {
-        "num": 17,
+        "num": 18,
         "favorite": "Tarleton State",
         "underdog": "Montana",
         "home": "Tarleton State",
@@ -7697,7 +7737,7 @@
         "altMoney": 160
       },
       {
-        "num": 18,
+        "num": 19,
         "favorite": "South Dakota",
         "underdog": "Northern Arizona",
         "home": "South Dakota",
@@ -7717,7 +7757,7 @@
         "altMoney": 190
       },
       {
-        "num": 19,
+        "num": 20,
         "favorite": "N @ Army West Point",
         "underdog": "Navy",
         "home": null,
@@ -7758,12 +7798,12 @@
       },
       {
         "num": 3,
-        "favorite": "Utah",
+        "favorite": "C  Utah",
         "underdog": "Texas Tech",
-        "home": "Utah",
-        "spread": 9.53,
-        "odds": 277,
-        "pct": 73
+        "home": "Texas Tech",
+        "spread": 5.67,
+        "odds": 186,
+        "pct": 65
       },
       {
         "num": 4,
@@ -7785,30 +7825,30 @@
       },
       {
         "num": 6,
-        "favorite": "Miami-Florida",
+        "favorite": "C  Miami-Florida",
         "underdog": "Wake Forest",
-        "home": "Miami-Florida",
-        "spread": 5.88,
-        "odds": 190,
-        "pct": 66
+        "home": "Wake Forest",
+        "spread": 2.02,
+        "odds": 125,
+        "pct": 56
       },
       {
         "num": 7,
-        "favorite": "Toledo",
+        "favorite": "C  Toledo",
         "underdog": "Buffalo",
         "home": "Buffalo",
-        "spread": 0.5,
-        "odds": 106,
-        "pct": 51
+        "spread": 1.79,
+        "odds": 122,
+        "pct": 55
       },
       {
         "num": 8,
-        "favorite": "Georgia",
+        "favorite": "C@ Georgia",
         "underdog": "Texas",
-        "home": "Georgia",
-        "spread": 5.27,
-        "odds": 178,
-        "pct": 64
+        "home": null,
+        "spread": 3.98,
+        "odds": 155,
+        "pct": 61
       },
       {
         "num": 9,
@@ -7830,6 +7870,15 @@
       },
       {
         "num": 11,
+        "favorite": "Prairie View A&M",
+        "underdog": "Alabama A&M",
+        "home": "Prairie View A&M",
+        "spread": 4.11,
+        "odds": 158,
+        "pct": 61
+      },
+      {
+        "num": 12,
         "favorite": "North Dakota",
         "underdog": "Mercer",
         "home": "Mercer",
@@ -7838,7 +7887,7 @@
         "pct": 58
       },
       {
-        "num": 12,
+        "num": 13,
         "favorite": "Tennessee Tech",
         "underdog": "Youngstown State",
         "home": "Youngstown State",
@@ -7847,7 +7896,7 @@
         "pct": 57
       },
       {
-        "num": 13,
+        "num": 14,
         "favorite": "Lehigh",
         "underdog": "Stephen F. Austin",
         "home": "Stephen F. Austin",
@@ -7856,7 +7905,7 @@
         "pct": 64
       },
       {
-        "num": 14,
+        "num": 15,
         "favorite": "Lamar",
         "underdog": "Austin Peay",
         "home": "Lamar",
@@ -7865,7 +7914,7 @@
         "pct": 59
       },
       {
-        "num": 15,
+        "num": 16,
         "favorite": "Montana State",
         "underdog": "Harvard",
         "home": "Montana State",
@@ -7874,7 +7923,7 @@
         "pct": 75
       },
       {
-        "num": 16,
+        "num": 17,
         "favorite": "South Dakota State",
         "underdog": "Weber State",
         "home": "South Dakota State",
@@ -7883,7 +7932,7 @@
         "pct": 61
       },
       {
-        "num": 17,
+        "num": 18,
         "favorite": "Tarleton State",
         "underdog": "Montana",
         "home": "Tarleton State",
@@ -7892,7 +7941,7 @@
         "pct": 61
       },
       {
-        "num": 18,
+        "num": 19,
         "favorite": "South Dakota",
         "underdog": "Northern Arizona",
         "home": "South Dakota",
@@ -7901,7 +7950,7 @@
         "pct": 51
       },
       {
-        "num": 19,
+        "num": 20,
         "favorite": "N@ Army West Point",
         "underdog": "Navy",
         "home": null,
