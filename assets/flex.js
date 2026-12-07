@@ -24,6 +24,52 @@
     return t.toISOString().slice(0, 10);
   }
 
+  // Conference title games are the same-conference games played on championship
+  // weekend (early December). Only those count as title games. ESPN does not
+  // include a title game in conference W-L, only in overall W-L.
+  function ccgDateInWindow(dateStr) {
+    var d = new Date(dateStr || "");
+    if (isNaN(d.getTime())) return false;
+    return d.getMonth() === 11 && d.getDate() >= 1 && d.getDate() <= 7;
+  }
+
+  // Return the conference title games, completed or not. Each entry has the
+  // conference, both teams, the game itself, and when completed the real score
+  // and winner. Parameters match findFlexGameIds.
+  function findCcgGames(games, idToSag, confOf) {
+    var out = [];
+    if (!games || !idToSag || !confOf) return out;
+    games.forEach(function (g) {
+      if (!ccgDateInWindow(g.date)) return;
+      var h = idToSag[g.homeId];
+      var a = idToSag[g.awayId];
+      if (!h || !a) return;
+      var ch = confOf(h), ca = confOf(a);
+      if (!ch || ch !== ca || ch === "I-A IND.") return;
+      var home = h.team, away = a.team;
+      var completed = !!(g.completed && g.homeScore !== null && g.awayScore !== null);
+      var winner = null, loser = null;
+      if (completed) {
+        if (g.homeScore > g.awayScore) { winner = home; loser = away; }
+        else { winner = away; loser = home; }
+      }
+      out.push({
+        id: g.id, game: g, conf: ch,
+        home: home, away: away, a: home, b: away,
+        completed: completed, homeScore: g.homeScore, awayScore: g.awayScore,
+        winner: winner, loser: loser
+      });
+    });
+    return out;
+  }
+
+  // Return { gameId: true } for conference title games, completed or not.
+  function findCcgGameIds(games, idToSag, confOf) {
+    var ids = {};
+    findCcgGames(games, idToSag, confOf).forEach(function (m) { ids[m.id] = true; });
+    return ids;
+  }
+
   // Return { gameId: true } for the flex week games.
   //
   // games     : ESPN game list
@@ -77,5 +123,9 @@
     return ids;
   }
 
-  return { findFlexGameIds: findFlexGameIds };
+  return {
+    findFlexGameIds: findFlexGameIds,
+    findCcgGames: findCcgGames,
+    findCcgGameIds: findCcgGameIds
+  };
 });

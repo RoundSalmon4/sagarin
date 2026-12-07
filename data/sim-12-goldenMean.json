@@ -12,22 +12,21 @@
     "Texas Tech": 100000,
     "Iowa": 100000,
     "Indiana": 100000,
-    "Boise State": 79099,
-    "New Mexico": 20901
+    "Boise State": 100000
   },
   "champ": {
-    "Notre Dame": 19816,
-    "Georgia": 31554,
-    "Utah": 6815,
-    "Texas": 16683,
-    "Wake Forest": 2187,
-    "Iowa": 2883,
-    "Tennessee": 6070,
-    "Miami-Florida": 7299,
-    "Indiana": 3750,
-    "BYU": 936,
-    "Texas Tech": 2000,
-    "Boise State": 7
+    "Utah": 6760,
+    "Texas Tech": 1926,
+    "Tennessee": 5920,
+    "Notre Dame": 19852,
+    "Georgia": 31316,
+    "Miami-Florida": 7409,
+    "Wake Forest": 2162,
+    "Texas": 16888,
+    "Iowa": 2901,
+    "Indiana": 3959,
+    "BYU": 895,
+    "Boise State": 12
   },
   "bcs": {
     "source": [

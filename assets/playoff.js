@@ -51,9 +51,7 @@
     var flexWeekGameIds = SGFlex
       ? SGFlex.findFlexGameIds(games, SG.state.espnIdToSag, function (t) { return confOf[t.team]; })
       : {};
-    // Conference championship games are folded in separately by finalRecords /
-    // projectedStandings via foldCcg, so exclude them here entirely (both
-    // overall and conference W/L) to avoid double counting.
+    // ESPN counts conference title games in overall W-L but not conference W-L.
     var ccgGameIds = getCcgGameIds();
     games.forEach(function (g) {
       var h = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
@@ -72,18 +70,16 @@
       } else {
         return;
       }
-      // Championship games are folded in by foldCcg; skip here entirely so
-      // overall W/L is not double counted.
-      if (ccgGameIds[g.id]) return;
       var rh = h ? ensure(h.team) : null;
       var ra = a ? ensure(a.team) : null;
+      // Overall W-L counts every game, including flex and title games.
       if (rh) { rh.ow += hWin ? 1 : 0; rh.ol += hWin ? 0 : 1; }
       if (ra) { ra.ow += hWin ? 0 : 1; ra.ol += hWin ? 1 : 0; }
       if (h && a) {
         var ch = confOf[h.team], ca = confOf[a.team];
         if (ch && ca && ch === ca && ch !== "I-A IND.") {
-          // Flex week games count for overall but NOT conference standings
-          if (flexWeekGameIds[g.id]) return;
+          // Flex week and conference title games never count in conference W-L.
+          if (flexWeekGameIds[g.id] || ccgGameIds[g.id]) return;
           rh.cw += hWin ? 1 : 0; rh.cl += hWin ? 0 : 1;
           ra.cw += hWin ? 0 : 1; ra.cl += hWin ? 1 : 0;
         }
@@ -92,13 +88,12 @@
     return rec;
   }
 
-  // Projected title-game outcome for every FBS conference, from the regular
-  // records. Deterministic for the live projection, stochastic for the sim.
-  // The two participants are chosen from the regular-season records alone.
+  // Title-game outcome for every FBS conference. Once the game is played, use
+  // the real winner and score. Before then, project from the regular-season
+  // records (deterministic for the live projection, stochastic for the sim).
   function ccgOutcomes(regRec, method, stochastic) {
     var order = conferenceOrder(method, regRec);
-    var actualCcgs = getActualCcgs();
-    var ccgMap = actualCcgs.matchups;
+    var ccgMap = getActualCcgs().matchups;
     var out = {};
     Object.keys(order).forEach(function (c) {
       if (c === "I-A IND.") return;
@@ -110,48 +105,50 @@
         list = titleTeams(order[c]);
       }
       if (!list[0] || !list[1]) return;
-      var m = ccgResult(c, list[0], list[1], method);
-      var win = (stochastic ? Math.random() : 0.5) < m.p ? m.a : m.b;
-      out[c] = { winner: win, loser: win === m.a ? m.b : m.a, matchup: m };
+      if (ccgMap[c] && ccgMap[c].completed) {
+        var g = ccgMap[c];
+        var winner = order[c].find(function(t) { return t.team === g.winner; }) || list[0];
+        var loser = order[c].find(function(t) { return t.team === g.loser; }) || list[1];
+        out[c] = {
+          winner: winner, loser: loser, completed: true,
+          matchup: {
+            conf: c, a: list[0], b: list[1],
+            neutral: !!g.game.neutral,
+            home: g.home, away: g.away,
+            homeScore: g.homeScore, awayScore: g.awayScore,
+            p: null, winner: winner
+          }
+        };
+      } else {
+        var m = ccgResult(c, list[0], list[1], method);
+        var win = (stochastic ? Math.random() : 0.5) < m.p ? m.a : m.b;
+        out[c] = { winner: win, loser: win === m.a ? m.b : m.a, matchup: m };
+      }
     });
     return out;
   }
 
-  // Find actual CCG matchups from unplayed same-conference games on the schedule.
-  // Uses these instead of projecting top-2 teams, so the CCG shown matches what's
-  // actually scheduled (e.g. SDSU @ Boise State for the PAC-12, NDSU @ New Mexico
-  // for the Mountain West) rather than what the model's tiebreakers project.
-  // Only games in early December (championship weekend) qualify, so season openers
-  // (e.g. Georgetown-Lafayette in August) and post-championship rivalry games
-  // (e.g. Army-Navy in mid-December) are never mistaken for title games.
-  function ccgDateInWindow(dateStr) {
-    var d = new Date(dateStr || "");
-    if (isNaN(d.getTime())) return false;
-    return d.getMonth() === 11 && d.getDate() >= 1 && d.getDate() <= 7;
-  }
-
+  // Find conference title games from the shared schedule helper. Uses the real
+  // scheduled matchup when one exists, completed or not, so the title game shown
+  // matches what was actually played instead of the model's top-2 projection.
   function getActualCcgs() {
+    var confOf = {};
+    SG.state.data.teams.forEach(function (t) { confOf[t.team] = mergeConf(t.conference); });
+    var list = SGFlex
+      ? SGFlex.findCcgGames((SG.state.espn && SG.state.espn.games) || [], SG.state.espnIdToSag, function (t) { return confOf[t.team]; })
+      : [];
     var matchups = {};
     var gameIds = {};
-    var games = (SG.state.espn && SG.state.espn.games) || [];
-    games.forEach(function(g) {
-      if (g.completed) return;
-      if (!ccgDateInWindow(g.date)) return;
-      var h = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
-      var a = SG.state.espnIdToSag && SG.state.espnIdToSag[g.awayId];
-      if (!h || !a) return;
-      var conf = mergeConf(h.conference);
-      if (conf === mergeConf(a.conference) && conf !== "I-A IND.") {
-        matchups[conf] = { a: h.team, b: a.team };
-        gameIds[conf] = g.id;
-      }
+    list.forEach(function (m) {
+      matchups[m.conf] = m;
+      gameIds[m.conf] = m.id;
     });
     return { matchups: matchups, gameIds: gameIds };
   }
 
-  // Return a flat set of game IDs for the actual conference championship games,
-  // so callers can exclude them from projected conference standings (they are
-  // folded in separately by foldCcg to avoid double counting).
+  // Return a flat set of game IDs for conference title games. ESPN counts these
+  // in overall W-L but never in conference W-L, so callers skip them for
+  // conference standings only.
   function getCcgGameIds() {
     var ccgs = getActualCcgs();
     var ids = {};
@@ -159,29 +156,11 @@
     return ids;
   }
 
-  // Projected records with the projected conference title games folded in (the
-  // 24-team field has no title games). The winner gets a conference and overall
-  // win and the loser a loss, so the field table and the resume see a full season.
+  // Records that drive the field table and the resume. Conference title games
+  // are already counted in projectedRecords for overall W-L and excluded from
+  // conference W-L, which is how ESPN reports them. No extra fold is needed.
   function finalRecords(method, format) {
-    var regRec = projectedRecords(method);
-    if (Number(format) !== 12) return regRec;
-    var ccgs = ccgOutcomes(regRec, method, false);
-    var fin = cloneRecords(regRec);
-    foldCcg(fin, ccgs);
-    return fin;
-  }
-
-  function foldCcg(rec, ccgs) {
-    Object.keys(ccgs).forEach(function (c) {
-      recordGame(rec, ccgs[c].winner.team, true);
-      recordGame(rec, ccgs[c].loser.team, false);
-    });
-  }
-
-  function recordGame(std, team, win) {
-    var r = std[team];
-    if (!r) return;
-    if (win) { r.cw += 1; r.ow += 1; } else { r.cl += 1; r.ol += 1; }
+    return projectedRecords(method);
   }
 
   function cloneRecords(rec) {
@@ -264,8 +243,7 @@
 
   function ccgMatchups(method) {
     var order = conferenceOrder(method);
-    var actualCcgs = getActualCcgs();
-    var ccgMap = actualCcgs.matchups;
+    var ccgMap = getActualCcgs().matchups;
     var out = [];
     Object.keys(order).forEach(function (c) {
       if (c === "I-A IND.") return;
@@ -276,7 +254,20 @@
       } else {
         list = titleTeams(order[c]);
       }
-      if (list[0] && list[1]) out.push(ccgResult(c, list[0], list[1], method));
+      if (!list[0] || !list[1]) return;
+      if (ccgMap[c] && ccgMap[c].completed) {
+        var g = ccgMap[c];
+        var winner = order[c].find(function(t) { return t.team === g.winner; }) || list[0];
+        out.push({
+          conf: c, a: list[0], b: list[1],
+          neutral: !!g.game.neutral,
+          home: g.home, away: g.away,
+          homeScore: g.homeScore, awayScore: g.awayScore,
+          p: null, winner: winner
+        });
+      } else {
+        out.push(ccgResult(c, list[0], list[1], method));
+      }
     });
     out.sort(function (x, y) {
       var px = P4.indexOf(x.conf) !== -1 ? 0 : 1, py = P4.indexOf(y.conf) !== -1 ? 0 : 1;
@@ -305,8 +296,9 @@
       });
     }
 
+    // CCG overall W-L is already in regRec, and conference W-L never includes
+    // it, so the resume uses regRec directly with no extra fold.
     var std = regRec;
-    if (is12 && ccgs) { std = cloneRecords(regRec); foldCcg(std, ccgs); }
 
     var seeds = [null];
     var bid = {};
@@ -621,18 +613,18 @@
     SG.fillBody(table, columns, SG.sortRows(rows, columns, view.fieldSort));
   }
 
-  function ccgTeam(t, isWinner, method, showResults, pct) {
+  function ccgTeam(t, isWinner, method, showResults, pct, score) {
     var ratingVal;
     if (method === "fpi") {
       var f = SG.fpiOf && SG.fpiOf(t.team);
       if (!f) return '<div class="ccg-team' + (showResults && isWinner ? " winner" : "") + '">' + SG.teamLogo(t.team) +
-        SG.esc(t.team) + SG.apBadge(t.team) + '<span class="ccg-proj">N/A</span></div>';
+        SG.esc(t.team) + SG.apBadge(t.team) + (score !== null && score !== undefined ? '<span class="ccg-score">' + score + "</span>" : "") + '<span class="ccg-proj">N/A</span></div>';
       ratingVal = f.score;
     } else {
       ratingVal = t[method] || 0;
     }
     return '<div class="ccg-team' + (showResults && isWinner ? " winner" : "") + '">' + SG.teamLogo(t.team) +
-      SG.esc(t.team) + SG.apBadge(t.team) + '<span class="ccg-proj">' + SG.fmt(ratingVal) +
+      SG.esc(t.team) + SG.apBadge(t.team) + (score !== null && score !== undefined ? '<span class="ccg-score">' + score + "</span>" : "") + '<span class="ccg-proj">' + SG.fmt(ratingVal) +
       (showResults && pct !== null && pct !== undefined ? ' <span class="ccg-pct">' + (pct * 100).toFixed(0) + "%</span>" : "") +
       "</span></div>";
   }
@@ -648,10 +640,14 @@
       var away = m.neutral ? m.a : m.b;
       var home = m.neutral ? m.b : m.a;
       var site = m.neutral ? "Neutral site" : ("at " + home.team);
+      // A completed game carries the real score; otherwise show win odds.
+      var done = m.homeScore !== null && m.homeScore !== undefined && m.awayScore !== null && m.awayScore !== undefined;
+      var awayScore = done ? (away.team === m.home ? m.homeScore : m.awayScore) : null;
+      var homeScore = done ? (home.team === m.home ? m.homeScore : m.awayScore) : null;
       return '<div class="ccg-card">' +
-        '<div class="ccg-conf">' + SG.esc(m.conf) + "</div>" +
-        ccgTeam(away, m.winner === away, view.method, showResults, (away === m.a ? m.p : 1 - m.p)) +
-        ccgTeam(home, m.winner === home, view.method, showResults, (home === m.a ? m.p : 1 - m.p)) +
+        '<div class="ccg-conf">' + SG.esc(m.conf) + (done ? " (final)" : "") + "</div>" +
+        ccgTeam(away, m.winner === away, view.method, showResults, (away === m.a ? m.p : 1 - m.p), awayScore) +
+        ccgTeam(home, m.winner === home, view.method, showResults, (home === m.a ? m.p : 1 - m.p), homeScore) +
         '<div class="ccg-site">' + SG.esc(site) + "</div></div>";
     }).join("");
   }
@@ -776,7 +772,7 @@
     var is12 = Number(view.format) === 12;
     var standingsNote = SG.state.espn
       ? (is12
-        ? "Conference champions come from projected final conference records (completed games use the real result, the rest are predicted), then the top two play a projected title game: neutral-site games get no home edge and campus games go to the higher seed. The projected winner is credited with a conference and overall win and the loser with a loss, so the projected records include the title game. Tiebreak for the top two: conference record, then overall record, then rating."
+        ? "Conference champions come from the scheduled title game when it is known or from the projected top two otherwise. Neutral-site games get no home edge and campus games go to the higher seed. Like ESPN, title games count for overall W-L but not conference W-L; once played, the real score is shown. Tiebreak for the top two: conference record, then overall record, then rating."
         : "The 24-team field drops conference title games, so each champion is simply the team with the best projected conference record. Completed games use the real result, the rest are predicted. Tiebreak: conference record, then overall record, then rating.")
       : "ESPN games are not loaded, so conference champions fall back to the highest-rated team in each conference.";
     var methodLabel = SG.methodLabel(view.method);
@@ -933,9 +929,7 @@
     var flexWeekGameIds = SGFlex
       ? SGFlex.findFlexGameIds(SG.state.espn && SG.state.espn.games, SG.state.espnIdToSag, function (t) { return confOf[t.team]; })
       : {};
-    // Conference championship games are folded in by foldCcg in
-    // computeSim/fieldFromRecords, so exclude them here to avoid double
-    // counting overall and conference W/L.
+    // ESPN counts conference title games in overall W-L but not conference W-L.
     var ccgGameIds = getCcgGameIds();
     ((SG.state.espn && SG.state.espn.games) || []).forEach(function (g) {
       var h = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
@@ -944,8 +938,8 @@
         var hWin = g.homeScore > g.awayScore;
         if (h && a) {
           var sameConf = confOf[h.team] && confOf[a.team] && confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND.";
-          if (sameConf && flexWeekGameIds[g.id]) {
-            // Flex week game: count overall W/L but NOT conference W/L
+          if (sameConf && (flexWeekGameIds[g.id] || ccgGameIds[g.id])) {
+            // Flex week and title games count overall W/L but NOT conference
             if (h) { var rh = getRec(base, h.team); rh.ow += hWin ? 1 : 0; rh.ol += hWin ? 0 : 1; }
             if (a) { var ra = getRec(base, a.team); ra.ow += hWin ? 0 : 1; ra.ol += hWin ? 1 : 0; }
             return;
@@ -953,11 +947,8 @@
         }
         applyResult(base, confOf, h, a, hWin);
       } else if (h && a) {
-        // Championship games are folded in by foldCcg; skip here to avoid
-        // double counting overall and conference W/L.
-        if (ccgGameIds[g.id]) return;
         var sameConf = confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND.";
-        if (sameConf && flexWeekGameIds[g.id]) sameConf = false;
+        if (sameConf && (flexWeekGameIds[g.id] || ccgGameIds[g.id])) sameConf = false;
         var p = SG.normCdf((getTeamMethodScore(h, method) - getTeamMethodScore(a, method) + (g.neutral ? 0 : edge)) / SG.SIGMA);
         games.push({ h: h.team, a: a.team, p: p, conf: sameConf });
       } else if (h) {
@@ -1128,9 +1119,9 @@
   SG.projectedStandings = function (method) {
     var reg = projectedRecords(method);
     var ccgs = ccgOutcomes(reg, method, false);
-    var fin = cloneRecords(reg);
-    foldCcg(fin, ccgs);
-    return { reg: reg, final: fin, ccgs: ccgs, order: conferenceOrder(method, reg) };
+    // CCG is already in overall W-L and excluded from conference W-L, matching
+    // ESPN, so final records equal the projected records.
+    return { reg: reg, final: reg, ccgs: ccgs, order: conferenceOrder(method, reg) };
   };
 
   // Division standings for the TV watch-score (same-division CCG/division-race implications)

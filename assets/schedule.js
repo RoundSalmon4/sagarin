@@ -163,8 +163,13 @@
     SG.state.data.teams.forEach(function (t) { confKey[t.team] = SG.mergeConf ? SG.mergeConf(t.conference) : t.conference; });
     var myConf = confKey[name];
     // Flex week games count for overall W-L but not conference W-L.
+    var espgames = (SG.state.espn && SG.state.espn.games) || [];
     var flexWeekGameIds = window.SGFlex
-      ? window.SGFlex.findFlexGameIds((SG.state.espn && SG.state.espn.games) || [], SG.state.espnIdToSag, function (t) { return confKey[t.team]; })
+      ? window.SGFlex.findFlexGameIds(espgames, SG.state.espnIdToSag, function (t) { return confKey[t.team]; })
+      : {};
+    // ESPN counts title games in overall W-L but not conference W-L.
+    var ccgGameIds = window.SGFlex
+      ? window.SGFlex.findCcgGameIds(espgames, SG.state.espnIdToSag, function (t) { return confKey[t.team]; })
       : {};
 
     games.forEach(function (g) {
@@ -174,7 +179,7 @@
       var oppSag = SG.state.espnIdToSag[oppId];
       var neutral = !!g.neutral;
       var oppConf = oppSag ? confKey[oppSag.team] : null;
-      var isConfGame = oppConf && oppConf === myConf && myConf !== "I-A IND." && !flexWeekGameIds[g.id];
+      var isConfGame = oppConf && oppConf === myConf && myConf !== "I-A IND." && !flexWeekGameIds[g.id] && !ccgGameIds[g.id];
 
       var row = {
         date: fmtDate(g.date),

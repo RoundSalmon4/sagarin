@@ -982,6 +982,11 @@ SG.DIVISIONS = window.TeamDivisions || {};
     var flexWeekGameIds = window.SGFlex
       ? window.SGFlex.findFlexGameIds(games, espnIdToSag, function (t) { return confKey[t.team]; })
       : {};
+    // ESPN does not count conference title games in conference W-L, only in
+    // overall W-L. Exclude them from conference records whether played or not.
+    var ccgGameIds = window.SGFlex
+      ? window.SGFlex.findCcgGameIds(games, espnIdToSag, function (t) { return confKey[t.team]; })
+      : {};
     games.forEach(function (g) {
       if (!g.completed || g.homeScore === null || g.awayScore === null) return;
       var h = espnIdToSag[g.homeId];
@@ -989,6 +994,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
       if (!h || !a) return;
       if (confKey[h.team] !== confKey[a.team]) return;
       if (flexWeekGameIds[g.id]) return;
+      if (ccgGameIds[g.id]) return;
       if (g.homeScore > g.awayScore) { ensureConf(h.team).w += 1; ensureConf(a.team).l += 1; }
       else { ensureConf(a.team).w += 1; ensureConf(h.team).l += 1; }
     });
