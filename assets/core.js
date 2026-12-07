@@ -662,12 +662,21 @@ SG.DIVISIONS = window.TeamDivisions || {};
     var rec = {};
     function ensure(n) { return rec[n] || (rec[n] = { w: 0, l: 0 }); }
     var games = (SG.state.espn && SG.state.espn.games) || [];
+    function teamConf(t) { return confKey[t.team]; }
+    // ESPN does not count flex week games or title games in conference W-L.
+    var flexWeekGameIds = window.SGFlex
+      ? window.SGFlex.findFlexGameIds(games, SG.state.espnIdToSag, teamConf)
+      : {};
+    var ccgGameIds = window.SGFlex
+      ? window.SGFlex.findCcgGameIds(games, SG.state.espnIdToSag, teamConf)
+      : {};
     games.forEach(function (g) {
       if (!g.completed || g.homeScore === null || g.awayScore === null) return;
       var h = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
       var a = SG.state.espnIdToSag && SG.state.espnIdToSag[g.awayId];
       if (!h || !a) return;
       if (confKey[h.team] !== confKey[a.team]) return;
+      if (flexWeekGameIds[g.id] || ccgGameIds[g.id]) return;
       if (g.homeScore > g.awayScore) { ensure(h.team).w += 1; ensure(a.team).l += 1; }
       else { ensure(a.team).w += 1; ensure(h.team).l += 1; }
     });
