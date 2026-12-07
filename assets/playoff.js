@@ -644,10 +644,14 @@
       var done = m.homeScore !== null && m.homeScore !== undefined && m.awayScore !== null && m.awayScore !== undefined;
       var awayScore = done ? (away.team === m.home ? m.homeScore : m.awayScore) : null;
       var homeScore = done ? (home.team === m.home ? m.homeScore : m.awayScore) : null;
+      // Completed games have no projected odds. Only compute them when the
+      // game is still unplayed, where m.p is a real probability.
+      var awayPct = done ? null : (away === m.a ? m.p : 1 - m.p);
+      var homePct = done ? null : (home === m.a ? m.p : 1 - m.p);
       return '<div class="ccg-card">' +
         '<div class="ccg-conf">' + SG.esc(m.conf) + (done ? " (final)" : "") + "</div>" +
-        ccgTeam(away, m.winner === away, view.method, showResults, (away === m.a ? m.p : 1 - m.p), awayScore) +
-        ccgTeam(home, m.winner === home, view.method, showResults, (home === m.a ? m.p : 1 - m.p), homeScore) +
+        ccgTeam(away, m.winner === away, view.method, showResults, awayPct, awayScore) +
+        ccgTeam(home, m.winner === home, view.method, showResults, homePct, homeScore) +
         '<div class="ccg-site">' + SG.esc(site) + "</div></div>";
     }).join("");
   }
