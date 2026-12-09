@@ -7,9 +7,9 @@
     "https://masseyratings.com/cf/ratings",
     "https://wolferatings.com/ratings.htm"
   ],
-  "fetched_at": "2026-12-07T13:04:37.221Z",
+  "fetched_at": "2026-12-09T03:18:37.900Z",
   "season": 2026,
-  "through": "NOVEMBER 28 SATURDAY",
+  "through": "DECEMBER 5 SATURDAY",
   "method": "BCS: (AP + Coaches + computer) / 3, Harris replaced by AP. Six computers, high and low dropped, middle four over 100.",
   "inputs": [
     "Sagarin 25",
@@ -19,7 +19,7 @@
     "Massey 25",
     "Wolfe 25"
   ],
-  "signature": "7ead83c3",
+  "signature": "f30dda1d",
   "ranks": [
     {
       "rank": 1,
@@ -48,66 +48,66 @@
     {
       "rank": 4,
       "team": "Wake Forest",
-      "score": 0.8529119769119768,
+      "score": 0.8695786435786436,
       "apRank": 4,
       "coachesRank": 4,
-      "computer": 0.8
+      "computer": 0.85
     },
     {
       "rank": 5,
       "team": "Texas",
-      "score": 0.8008831168831169,
+      "score": 0.7975497835497837,
       "apRank": 5,
       "coachesRank": 8,
-      "computer": 0.86
+      "computer": 0.85
     },
     {
       "rank": 6,
       "team": "Miami-Florida",
-      "score": 0.782998556998557,
+      "score": 0.7696652236652236,
       "apRank": 6,
       "coachesRank": 6,
-      "computer": 0.81
+      "computer": 0.77
     },
     {
       "rank": 7,
       "team": "Tennessee",
-      "score": 0.7648282828282827,
+      "score": 0.7614949494949496,
       "apRank": 7,
       "coachesRank": 5,
-      "computer": 0.75
+      "computer": 0.74
     },
     {
       "rank": 8,
       "team": "Indiana",
-      "score": 0.7344819624819626,
+      "score": 0.7411486291486291,
       "apRank": 8,
       "coachesRank": 7,
-      "computer": 0.72
+      "computer": 0.74
     },
     {
       "rank": 9,
       "team": "Texas Tech",
-      "score": 0.6675786435786436,
+      "score": 0.6642453102453102,
       "apRank": 9,
       "coachesRank": 9,
-      "computer": 0.64
+      "computer": 0.63
     },
     {
       "rank": 10,
       "team": "BYU",
-      "score": 0.6577027417027418,
+      "score": 0.6543694083694084,
       "apRank": 10,
       "coachesRank": 10,
-      "computer": 0.64
+      "computer": 0.63
     },
     {
       "rank": 11,
       "team": "Iowa",
-      "score": 0.6062914862914863,
+      "score": 0.6096248196248196,
       "apRank": 11,
       "coachesRank": 11,
-      "computer": 0.58
+      "computer": 0.59
     },
     {
       "rank": 12,
@@ -120,10 +120,10 @@
     {
       "rank": 13,
       "team": "Southern California",
-      "score": 0.5133795093795094,
+      "score": 0.5100461760461761,
       "apRank": 12,
       "coachesRank": 12,
-      "computer": 0.46
+      "computer": 0.45
     },
     {
       "rank": 14,
@@ -136,34 +136,34 @@
     {
       "rank": 15,
       "team": "Arizona",
-      "score": 0.3578701298701299,
+      "score": 0.35453679653679654,
       "apRank": 14,
       "coachesRank": 15,
-      "computer": 0.2
+      "computer": 0.19
     },
     {
       "rank": 16,
       "team": "Oklahoma",
-      "score": 0.3411746031746032,
+      "score": 0.3445079365079365,
       "apRank": 17,
       "coachesRank": 18,
-      "computer": 0.41
+      "computer": 0.42
     },
     {
       "rank": 17,
       "team": "Houston",
-      "score": 0.31306493506493505,
+      "score": 0.3097316017316017,
       "apRank": 16,
       "coachesRank": 16,
-      "computer": 0.21
+      "computer": 0.2
     },
     {
       "rank": 18,
       "team": "Florida",
-      "score": 0.28874170274170274,
+      "score": 0.2920750360750361,
       "apRank": 18,
       "coachesRank": 19,
-      "computer": 0.35
+      "computer": 0.36
     },
     {
       "rank": 19,
@@ -192,18 +192,18 @@
     {
       "rank": 22,
       "team": "Auburn",
-      "score": 0.16453968253968254,
+      "score": 0.16787301587301587,
       "apRank": 23,
       "coachesRank": 25,
-      "computer": 0.23
+      "computer": 0.24
     },
     {
       "rank": 23,
       "team": "Washington",
-      "score": 0.14729292929292928,
+      "score": 0.1506262626262626,
       "apRank": 19,
       "coachesRank": 21,
-      "computer": 0.03
+      "computer": 0.04
     },
     {
       "rank": 24,
@@ -232,18 +232,18 @@
     {
       "rank": 27,
       "team": "New Mexico",
-      "score": 0.037676767676767677,
+      "score": 0.04767676767676767,
       "apRank": 25,
       "coachesRank": null,
-      "computer": 0.03
+      "computer": 0.06
     },
     {
       "rank": 28,
       "team": "UTSA",
-      "score": 0.03666666666666667,
+      "score": 0.04,
       "apRank": null,
       "coachesRank": null,
-      "computer": 0.11
+      "computer": 0.12
     },
     {
       "rank": 29,
@@ -295,14 +295,6 @@
     },
     {
       "rank": 35,
-      "team": "Penn State",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 36,
       "team": "South Carolina",
       "score": 0,
       "apRank": null,
@@ -310,8 +302,16 @@
       "computer": 0
     },
     {
+      "rank": 36,
+      "team": "Penn State",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 37,
-      "team": "Baylor",
+      "team": "Texas A&M",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -319,7 +319,7 @@
     },
     {
       "rank": 38,
-      "team": "Texas A&M",
+      "team": "Baylor",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -367,14 +367,6 @@
     },
     {
       "rank": 44,
-      "team": "Kansas",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 45,
       "team": "SMU",
       "score": 0,
       "apRank": null,
@@ -382,8 +374,16 @@
       "computer": 0
     },
     {
+      "rank": 45,
+      "team": "Kansas",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 46,
-      "team": "TCU",
+      "team": "Arkansas",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -391,7 +391,7 @@
     },
     {
       "rank": 47,
-      "team": "Michigan",
+      "team": "TCU",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -399,7 +399,7 @@
     },
     {
       "rank": 48,
-      "team": "Arkansas",
+      "team": "Michigan",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -463,7 +463,7 @@
     },
     {
       "rank": 56,
-      "team": "Texas State",
+      "team": "West Virginia",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -471,7 +471,7 @@
     },
     {
       "rank": 57,
-      "team": "Florida State",
+      "team": "Georgia Southern",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -479,7 +479,7 @@
     },
     {
       "rank": 58,
-      "team": "West Virginia",
+      "team": "Florida State",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -503,7 +503,7 @@
     },
     {
       "rank": 61,
-      "team": "James Madison",
+      "team": "Texas State",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -511,22 +511,6 @@
     },
     {
       "rank": 62,
-      "team": "Oregon State",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 63,
-      "team": "Georgia Southern",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 64,
       "team": "Cincinnati",
       "score": 0,
       "apRank": null,
@@ -534,15 +518,23 @@
       "computer": 0
     },
     {
-      "rank": 65,
-      "team": "Liberty",
+      "rank": 63,
+      "team": "James Madison",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
       "computer": 0
     },
     {
-      "rank": 66,
+      "rank": 64,
+      "team": "Oregon State",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 65,
       "team": "South Dakota State",
       "score": 0,
       "apRank": null,
@@ -550,7 +542,7 @@
       "computer": 0
     },
     {
-      "rank": 67,
+      "rank": 66,
       "team": "NC State",
       "score": 0,
       "apRank": null,
@@ -558,7 +550,7 @@
       "computer": 0
     },
     {
-      "rank": 68,
+      "rank": 67,
       "team": "Kansas State",
       "score": 0,
       "apRank": null,
@@ -566,15 +558,7 @@
       "computer": 0
     },
     {
-      "rank": 69,
-      "team": "Pittsburgh",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 70,
+      "rank": 68,
       "team": "Virginia Tech",
       "score": 0,
       "apRank": null,
@@ -582,7 +566,7 @@
       "computer": 0
     },
     {
-      "rank": 71,
+      "rank": 69,
       "team": "Purdue",
       "score": 0,
       "apRank": null,
@@ -590,8 +574,24 @@
       "computer": 0
     },
     {
-      "rank": 72,
+      "rank": 70,
+      "team": "Pittsburgh",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 71,
       "team": "Syracuse",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 72,
+      "team": "Liberty",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -615,14 +615,6 @@
     },
     {
       "rank": 75,
-      "team": "Louisiana Tech",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 76,
       "team": "Montana State",
       "score": 0,
       "apRank": null,
@@ -630,7 +622,7 @@
       "computer": 0
     },
     {
-      "rank": 77,
+      "rank": 76,
       "team": "North Texas",
       "score": 0,
       "apRank": null,
@@ -638,15 +630,7 @@
       "computer": 0
     },
     {
-      "rank": 78,
-      "team": "Rutgers",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 79,
+      "rank": 77,
       "team": "North Dakota State",
       "score": 0,
       "apRank": null,
@@ -654,23 +638,7 @@
       "computer": 0
     },
     {
-      "rank": 80,
-      "team": "Florida Atlantic",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 81,
-      "team": "Memphis",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 82,
+      "rank": 78,
       "team": "Georgia Tech",
       "score": 0,
       "apRank": null,
@@ -678,8 +646,40 @@
       "computer": 0
     },
     {
-      "rank": 83,
+      "rank": 79,
+      "team": "Rutgers",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 80,
+      "team": "Louisiana Tech",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 81,
       "team": "Boston College",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 82,
+      "team": "Florida Atlantic",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 83,
+      "team": "Memphis",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -703,7 +703,7 @@
     },
     {
       "rank": 86,
-      "team": "Fresno State",
+      "team": "Stephen F. Austin",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -711,7 +711,7 @@
     },
     {
       "rank": 87,
-      "team": "Army West Point",
+      "team": "Fresno State",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -719,7 +719,7 @@
     },
     {
       "rank": 88,
-      "team": "UNLV",
+      "team": "Army West Point",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -727,7 +727,7 @@
     },
     {
       "rank": 89,
-      "team": "Louisiana-Lafayette",
+      "team": "UNLV",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -735,7 +735,7 @@
     },
     {
       "rank": 90,
-      "team": "Utah State",
+      "team": "Jacksonville State",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -759,7 +759,7 @@
     },
     {
       "rank": 93,
-      "team": "Toledo",
+      "team": "Louisiana-Lafayette",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -767,7 +767,7 @@
     },
     {
       "rank": 94,
-      "team": "Navy",
+      "team": "Utah State",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -775,7 +775,7 @@
     },
     {
       "rank": 95,
-      "team": "Washington State",
+      "team": "Navy",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -783,7 +783,7 @@
     },
     {
       "rank": 96,
-      "team": "Stephen F. Austin",
+      "team": "Washington State",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -791,7 +791,7 @@
     },
     {
       "rank": 97,
-      "team": "Jacksonville State",
+      "team": "Toledo",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -807,14 +807,6 @@
     },
     {
       "rank": 99,
-      "team": "Youngstown State",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 100,
       "team": "South Florida",
       "score": 0,
       "apRank": null,
@@ -822,7 +814,7 @@
       "computer": 0
     },
     {
-      "rank": 101,
+      "rank": 100,
       "team": "South Dakota",
       "score": 0,
       "apRank": null,
@@ -830,8 +822,16 @@
       "computer": 0
     },
     {
+      "rank": 101,
+      "team": "Tarleton State",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 102,
-      "team": "North Dakota",
+      "team": "Youngstown State",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -855,7 +855,7 @@
     },
     {
       "rank": 105,
-      "team": "South Alabama",
+      "team": "Tulane",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -863,7 +863,7 @@
     },
     {
       "rank": 106,
-      "team": "Montana",
+      "team": "South Alabama",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -871,7 +871,7 @@
     },
     {
       "rank": 107,
-      "team": "Tulane",
+      "team": "Buffalo",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -887,7 +887,7 @@
     },
     {
       "rank": 109,
-      "team": "Buffalo",
+      "team": "UAB",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -903,7 +903,7 @@
     },
     {
       "rank": 111,
-      "team": "UAB",
+      "team": "Mercer",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -935,22 +935,6 @@
     },
     {
       "rank": 115,
-      "team": "Tarleton State",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 116,
-      "team": "Northern Arizona",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 117,
       "team": "Ohio",
       "score": 0,
       "apRank": null,
@@ -958,15 +942,23 @@
       "computer": 0
     },
     {
-      "rank": 118,
-      "team": "Weber State",
+      "rank": 116,
+      "team": "North Dakota",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
       "computer": 0
     },
     {
-      "rank": 119,
+      "rank": 117,
+      "team": "Northern Arizona",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 118,
       "team": "Appalachian State",
       "score": 0,
       "apRank": null,
@@ -974,7 +966,7 @@
       "computer": 0
     },
     {
-      "rank": 120,
+      "rank": 119,
       "team": "Central Michigan",
       "score": 0,
       "apRank": null,
@@ -982,23 +974,15 @@
       "computer": 0
     },
     {
+      "rank": 120,
+      "team": "Montana",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 121,
-      "team": "Idaho State",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 122,
-      "team": "Incarnate Word",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 123,
       "team": "San Jose State",
       "score": 0,
       "apRank": null,
@@ -1006,23 +990,7 @@
       "computer": 0
     },
     {
-      "rank": 124,
-      "team": "Hawai'i",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 125,
-      "team": "Middle Tennessee",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 126,
+      "rank": 122,
       "team": "Marshall",
       "score": 0,
       "apRank": null,
@@ -1030,39 +998,31 @@
       "computer": 0
     },
     {
-      "rank": 127,
-      "team": "Illinois State",
+      "rank": 123,
+      "team": "Hawai'i",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
       "computer": 0
     },
     {
-      "rank": 128,
-      "team": "Temple",
+      "rank": 124,
+      "team": "Middle Tennessee",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
       "computer": 0
     },
     {
-      "rank": 129,
-      "team": "Arkansas State",
+      "rank": 125,
+      "team": "Incarnate Word",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
       "computer": 0
     },
     {
-      "rank": 130,
-      "team": "Mercer",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 131,
+      "rank": 126,
       "team": "Tennessee Tech",
       "score": 0,
       "apRank": null,
@@ -1070,8 +1030,48 @@
       "computer": 0
     },
     {
+      "rank": 127,
+      "team": "Austin Peay",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 128,
+      "team": "Idaho State",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 129,
+      "team": "Temple",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 130,
+      "team": "Arkansas State",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 131,
+      "team": "Weber State",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 132,
-      "team": "Fla. International",
+      "team": "Illinois State",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1079,7 +1079,7 @@
     },
     {
       "rank": 133,
-      "team": "Western Kentucky",
+      "team": "Fla. International",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1095,7 +1095,7 @@
     },
     {
       "rank": 135,
-      "team": "Harvard",
+      "team": "Western Kentucky",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1103,22 +1103,6 @@
     },
     {
       "rank": 136,
-      "team": "Austin Peay",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 137,
-      "team": "Lamar",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 138,
       "team": "Coastal Carolina",
       "score": 0,
       "apRank": null,
@@ -1126,23 +1110,7 @@
       "computer": 0
     },
     {
-      "rank": 139,
-      "team": "Idaho",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 140,
-      "team": "Southern Miss",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 141,
+      "rank": 137,
       "team": "Old Dominion",
       "score": 0,
       "apRank": null,
@@ -1150,7 +1118,23 @@
       "computer": 0
     },
     {
-      "rank": 142,
+      "rank": 138,
+      "team": "Lamar",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 139,
+      "team": "Southern Miss",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 140,
       "team": "Missouri State",
       "score": 0,
       "apRank": null,
@@ -1158,7 +1142,7 @@
       "computer": 0
     },
     {
-      "rank": 143,
+      "rank": 141,
       "team": "Rice",
       "score": 0,
       "apRank": null,
@@ -1166,8 +1150,24 @@
       "computer": 0
     },
     {
+      "rank": 142,
+      "team": "Abilene Christian",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 143,
+      "team": "Harvard",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 144,
-      "team": "Southern Utah",
+      "team": "Idaho",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1191,7 +1191,7 @@
     },
     {
       "rank": 147,
-      "team": "Abilene Christian",
+      "team": "Southern Utah",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1207,22 +1207,6 @@
     },
     {
       "rank": 149,
-      "team": "Western Illinois",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 150,
-      "team": "Bowling Green",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 151,
       "team": "Chattanooga",
       "score": 0,
       "apRank": null,
@@ -1230,23 +1214,23 @@
       "computer": 0
     },
     {
+      "rank": 150,
+      "team": "Western Illinois",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 151,
+      "team": "Bowling Green",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 152,
-      "team": "New Mexico State",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 153,
-      "team": "Massachusetts",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 154,
       "team": "East Tennessee State",
       "score": 0,
       "apRank": null,
@@ -1254,31 +1238,23 @@
       "computer": 0
     },
     {
+      "rank": 153,
+      "team": "New Mexico State",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 154,
+      "team": "Massachusetts",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 155,
-      "team": "Lehigh",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 156,
-      "team": "Yale",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 157,
-      "team": "UC Davis",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 158,
       "team": "Western Carolina",
       "score": 0,
       "apRank": null,
@@ -1286,7 +1262,7 @@
       "computer": 0
     },
     {
-      "rank": 159,
+      "rank": 156,
       "team": "North Alabama",
       "score": 0,
       "apRank": null,
@@ -1294,7 +1270,7 @@
       "computer": 0
     },
     {
-      "rank": 160,
+      "rank": 157,
       "team": "Charlotte",
       "score": 0,
       "apRank": null,
@@ -1302,7 +1278,23 @@
       "computer": 0
     },
     {
-      "rank": 161,
+      "rank": 158,
+      "team": "Yale",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 159,
+      "team": "UC Davis",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 160,
       "team": "Ball State",
       "score": 0,
       "apRank": null,
@@ -1310,8 +1302,16 @@
       "computer": 0
     },
     {
+      "rank": 161,
+      "team": "Northern Illinois",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 162,
-      "team": "Villanova",
+      "team": "LouisianaMonroe(ULM)",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1327,7 +1327,7 @@
     },
     {
       "rank": 164,
-      "team": "Northern Illinois",
+      "team": "Villanova",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1343,7 +1343,7 @@
     },
     {
       "rank": 166,
-      "team": "LouisianaMonroe(ULM)",
+      "team": "Lehigh",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1375,7 +1375,7 @@
     },
     {
       "rank": 170,
-      "team": "Campbell",
+      "team": "Central Arkansas",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1391,7 +1391,7 @@
     },
     {
       "rank": 172,
-      "team": "SC State",
+      "team": "Campbell",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1399,14 +1399,6 @@
     },
     {
       "rank": 173,
-      "team": "Dartmouth",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 174,
       "team": "Sam Houston State",
       "score": 0,
       "apRank": null,
@@ -1414,23 +1406,7 @@
       "computer": 0
     },
     {
-      "rank": 175,
-      "team": "Northern Colorado",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 176,
-      "team": "Central Arkansas",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 177,
+      "rank": 174,
       "team": "SE Louisiana",
       "score": 0,
       "apRank": null,
@@ -1438,7 +1414,23 @@
       "computer": 0
     },
     {
-      "rank": 178,
+      "rank": 175,
+      "team": "SC State",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 176,
+      "team": "Dartmouth",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 177,
       "team": "Prairie View A&M",
       "score": 0,
       "apRank": null,
@@ -1446,8 +1438,16 @@
       "computer": 0
     },
     {
+      "rank": 178,
+      "team": "Samford",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 179,
-      "team": "Brown",
+      "team": "Eastern Kentucky",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1463,7 +1463,7 @@
     },
     {
       "rank": 181,
-      "team": "Furman",
+      "team": "Northern Colorado",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1471,7 +1471,7 @@
     },
     {
       "rank": 182,
-      "team": "Samford",
+      "team": "Furman",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1479,7 +1479,7 @@
     },
     {
       "rank": 183,
-      "team": "Butler",
+      "team": "Brown",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1487,14 +1487,6 @@
     },
     {
       "rank": 184,
-      "team": "Eastern Kentucky",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 185,
       "team": "UTEP",
       "score": 0,
       "apRank": null,
@@ -1502,23 +1494,7 @@
       "computer": 0
     },
     {
-      "rank": 186,
-      "team": "Holy Cross",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 187,
-      "team": "Alabama A&M",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 188,
+      "rank": 185,
       "team": "Sacramento State",
       "score": 0,
       "apRank": null,
@@ -1526,8 +1502,32 @@
       "computer": 0
     },
     {
+      "rank": 186,
+      "team": "Butler",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 187,
+      "team": "Tennessee-Martin",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 188,
+      "team": "Alabama A&M",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 189,
-      "team": "Eastern Washington",
+      "team": "UTRGV",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1535,7 +1535,7 @@
     },
     {
       "rank": 190,
-      "team": "Cornell",
+      "team": "Holy Cross",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1551,7 +1551,7 @@
     },
     {
       "rank": 192,
-      "team": "Tennessee-Martin",
+      "team": "West Florida",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1559,7 +1559,7 @@
     },
     {
       "rank": 193,
-      "team": "Colgate",
+      "team": "Eastern Washington",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1567,7 +1567,7 @@
     },
     {
       "rank": 194,
-      "team": "Princeton",
+      "team": "Cornell",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1575,7 +1575,7 @@
     },
     {
       "rank": 195,
-      "team": "UTRGV",
+      "team": "Princeton",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1591,7 +1591,7 @@
     },
     {
       "rank": 197,
-      "team": "Central Connecticut",
+      "team": "Colgate",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1599,7 +1599,7 @@
     },
     {
       "rank": 198,
-      "team": "Ark.-Pine Bluff",
+      "team": "Central Connecticut",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1607,7 +1607,7 @@
     },
     {
       "rank": 199,
-      "team": "Pennsylvania",
+      "team": "Ark.-Pine Bluff",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1615,22 +1615,6 @@
     },
     {
       "rank": 200,
-      "team": "West Florida",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 201,
-      "team": "Jackson State",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 202,
       "team": "McNeese State",
       "score": 0,
       "apRank": null,
@@ -1638,15 +1622,23 @@
       "computer": 0
     },
     {
-      "rank": 203,
-      "team": "Portland State",
+      "rank": 201,
+      "team": "Pennsylvania",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
       "computer": 0
     },
     {
-      "rank": 204,
+      "rank": 202,
+      "team": "Jackson State",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 203,
       "team": "Duquesne",
       "score": 0,
       "apRank": null,
@@ -1654,15 +1646,7 @@
       "computer": 0
     },
     {
-      "rank": 205,
-      "team": "Utah Tech",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 206,
+      "rank": 204,
       "team": "Lindenwood",
       "score": 0,
       "apRank": null,
@@ -1670,15 +1654,15 @@
       "computer": 0
     },
     {
-      "rank": 207,
-      "team": "Towson",
+      "rank": 205,
+      "team": "Portland State",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
       "computer": 0
     },
     {
-      "rank": 208,
+      "rank": 206,
       "team": "Gardner-Webb",
       "score": 0,
       "apRank": null,
@@ -1686,8 +1670,24 @@
       "computer": 0
     },
     {
+      "rank": 207,
+      "team": "Eastern Illinois",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 208,
+      "team": "Towson",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 209,
-      "team": "Cal Poly-SLO",
+      "team": "Utah Tech",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1695,7 +1695,7 @@
     },
     {
       "rank": 210,
-      "team": "Eastern Illinois",
+      "team": "Dayton",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1719,7 +1719,7 @@
     },
     {
       "rank": 213,
-      "team": "Dayton",
+      "team": "Cal Poly-SLO",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1727,7 +1727,7 @@
     },
     {
       "rank": 214,
-      "team": "St. Thomas-Mn.",
+      "team": "Charleston Southern",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1735,7 +1735,7 @@
     },
     {
       "rank": 215,
-      "team": "Charleston Southern",
+      "team": "Rhode Island",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1751,7 +1751,7 @@
     },
     {
       "rank": 217,
-      "team": "Rhode Island",
+      "team": "St. Thomas-Mn.",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1775,54 +1775,6 @@
     },
     {
       "rank": 220,
-      "team": "Indiana State",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 221,
-      "team": "San Diego",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 222,
-      "team": "Sacred Heart",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 223,
-      "team": "Lafayette",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 224,
-      "team": "New Hampshire",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 225,
-      "team": "Alabama State",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 226,
       "team": "The Citadel",
       "score": 0,
       "apRank": null,
@@ -1830,8 +1782,56 @@
       "computer": 0
     },
     {
+      "rank": 221,
+      "team": "Indiana State",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 222,
+      "team": "San Diego",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 223,
+      "team": "Sacred Heart",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 224,
+      "team": "Alabama State",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 225,
+      "team": "New Hampshire",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 226,
+      "team": "Lafayette",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 227,
-      "team": "Fordham",
+      "team": "Columbia",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1847,22 +1847,6 @@
     },
     {
       "rank": 229,
-      "team": "Columbia",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 230,
-      "team": "Norfolk State",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 231,
       "team": "NC A&T",
       "score": 0,
       "apRank": null,
@@ -1870,8 +1854,24 @@
       "computer": 0
     },
     {
-      "rank": 232,
+      "rank": 230,
+      "team": "Fordham",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 231,
       "team": "Houston Christian",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 232,
+      "team": "Norfolk State",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1895,7 +1895,7 @@
     },
     {
       "rank": 235,
-      "team": "Robert Morris",
+      "team": "Tennessee State",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1903,7 +1903,7 @@
     },
     {
       "rank": 236,
-      "team": "Tennessee State",
+      "team": "Robert Morris",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1919,14 +1919,6 @@
     },
     {
       "rank": 238,
-      "team": "William & Mary",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 239,
       "team": "Morgan State",
       "score": 0,
       "apRank": null,
@@ -1934,8 +1926,16 @@
       "computer": 0
     },
     {
-      "rank": 240,
+      "rank": 239,
       "team": "Merrimack",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 240,
+      "team": "William & Mary",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -1959,14 +1959,6 @@
     },
     {
       "rank": 243,
-      "team": "Georgetown",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 244,
       "team": "Stonehill College",
       "score": 0,
       "apRank": null,
@@ -1974,23 +1966,15 @@
       "computer": 0
     },
     {
+      "rank": 244,
+      "team": "Georgetown",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 245,
-      "team": "Maine",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 246,
-      "team": "Mercyhurst",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 247,
       "team": "West Georgia",
       "score": 0,
       "apRank": null,
@@ -1998,7 +1982,15 @@
       "computer": 0
     },
     {
-      "rank": 248,
+      "rank": 246,
+      "team": "Maine",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 247,
       "team": "Nicholls State",
       "score": 0,
       "apRank": null,
@@ -2006,8 +1998,16 @@
       "computer": 0
     },
     {
+      "rank": 248,
+      "team": "Mercyhurst",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 249,
-      "team": "Marist",
+      "team": "Florida A&M",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -2015,7 +2015,7 @@
     },
     {
       "rank": 250,
-      "team": "Valparaiso",
+      "team": "Marist",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -2023,7 +2023,7 @@
     },
     {
       "rank": 251,
-      "team": "Florida A&M",
+      "team": "Valparaiso",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -2055,14 +2055,6 @@
     },
     {
       "rank": 255,
-      "team": "Bucknell",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 256,
       "team": "Texas Southern",
       "score": 0,
       "apRank": null,
@@ -2070,8 +2062,16 @@
       "computer": 0
     },
     {
-      "rank": 257,
+      "rank": 256,
       "team": "Bethune-Cookman",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
+      "rank": 257,
+      "team": "Bucknell",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -2087,14 +2087,6 @@
     },
     {
       "rank": 259,
-      "team": "Hampton",
-      "score": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computer": 0
-    },
-    {
-      "rank": 260,
       "team": "Chicago State",
       "score": 0,
       "apRank": null,
@@ -2102,8 +2094,16 @@
       "computer": 0
     },
     {
+      "rank": 260,
+      "team": "Hampton",
+      "score": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computer": 0
+    },
+    {
       "rank": 261,
-      "team": "Morehead State",
+      "team": "VMI",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -2111,7 +2111,7 @@
     },
     {
       "rank": 262,
-      "team": "VMI",
+      "team": "Morehead State",
       "score": 0,
       "apRank": null,
       "coachesRank": null,
@@ -2186,16 +2186,16 @@
       "rank": 3
     },
     "Texas": {
-      "score": 0.8008831168831169,
+      "score": 0.7975497835497837,
       "ap": 0.7963636363636364,
       "coaches": 0.7462857142857143,
-      "computer": 0.86,
+      "computer": 0.85,
       "apRank": 5,
       "coachesRank": 8,
       "computerRanks": {
         "sagarin": 3,
         "colley": 4,
-        "billingsley": 5,
+        "billingsley": 6,
         "anderson": 5,
         "massey": 4,
         "wolfe": 6
@@ -2219,16 +2219,16 @@
       "rank": 20
     },
     "Tennessee": {
-      "score": 0.7648282828282827,
+      "score": 0.7614949494949496,
       "ap": 0.7684848484848484,
       "coaches": 0.776,
-      "computer": 0.75,
+      "computer": 0.74,
       "apRank": 7,
       "coachesRank": 5,
       "computerRanks": {
         "sagarin": 5,
         "colley": 9,
-        "billingsley": 6,
+        "billingsley": 7,
         "anderson": 6,
         "massey": 8,
         "wolfe": 9
@@ -2236,36 +2236,38 @@
       "rank": 7
     },
     "Miami-Florida": {
-      "score": 0.782998556998557,
+      "score": 0.7696652236652236,
       "ap": 0.7824242424242425,
       "coaches": 0.7565714285714286,
-      "computer": 0.81,
+      "computer": 0.77,
       "apRank": 6,
       "coachesRank": 6,
       "computerRanks": {
         "sagarin": 6,
         "colley": 6,
-        "billingsley": 4,
+        "billingsley": 8,
         "anderson": 7,
         "massey": 11,
         "wolfe": 4
       },
       "rank": 6
     },
-    "Oregon": {
-      "score": 0.19718614718614716,
-      "ap": 0.18727272727272729,
-      "coaches": 0.19428571428571428,
-      "computer": 0.21,
-      "apRank": 20,
-      "coachesRank": 20,
+    "Wake Forest": {
+      "score": 0.8695786435786436,
+      "ap": 0.8878787878787879,
+      "coaches": 0.8708571428571429,
+      "computer": 0.85,
+      "apRank": 4,
+      "coachesRank": 4,
       "computerRanks": {
         "sagarin": 7,
-        "colley": 21,
-        "anderson": 21,
-        "massey": 15
+        "colley": 5,
+        "billingsley": 4,
+        "anderson": 4,
+        "massey": 6,
+        "wolfe": 3
       },
-      "rank": 21
+      "rank": 4
     },
     "Alabama": {
       "score": 0.5430966810966811,
@@ -2277,41 +2279,39 @@
       "computerRanks": {
         "sagarin": 8,
         "colley": 13,
-        "billingsley": 14,
+        "billingsley": 13,
         "anderson": 12,
         "massey": 9,
         "wolfe": 11
       },
       "rank": 12
     },
-    "Wake Forest": {
-      "score": 0.8529119769119768,
-      "ap": 0.8878787878787879,
-      "coaches": 0.8708571428571429,
-      "computer": 0.8,
-      "apRank": 4,
-      "coachesRank": 4,
+    "Oregon": {
+      "score": 0.19718614718614716,
+      "ap": 0.18727272727272729,
+      "coaches": 0.19428571428571428,
+      "computer": 0.21,
+      "apRank": 20,
+      "coachesRank": 20,
       "computerRanks": {
         "sagarin": 9,
-        "colley": 5,
-        "billingsley": 9,
-        "anderson": 4,
-        "massey": 6,
-        "wolfe": 3
+        "colley": 21,
+        "anderson": 21,
+        "massey": 15
       },
-      "rank": 4
+      "rank": 21
     },
     "Iowa": {
-      "score": 0.6062914862914863,
+      "score": 0.6096248196248196,
       "ap": 0.6103030303030303,
       "coaches": 0.6285714285714286,
-      "computer": 0.58,
+      "computer": 0.59,
       "apRank": 11,
       "coachesRank": 11,
       "computerRanks": {
         "sagarin": 10,
         "colley": 12,
-        "billingsley": 13,
+        "billingsley": 12,
         "anderson": 11,
         "massey": 10,
         "wolfe": 13
@@ -2335,6 +2335,23 @@
       },
       "rank": 2
     },
+    "Indiana": {
+      "score": 0.7411486291486291,
+      "ap": 0.7303030303030303,
+      "coaches": 0.7531428571428571,
+      "computer": 0.74,
+      "apRank": 8,
+      "coachesRank": 7,
+      "computerRanks": {
+        "sagarin": 12,
+        "colley": 7,
+        "billingsley": 5,
+        "anderson": 8,
+        "massey": 5,
+        "wolfe": 10
+      },
+      "rank": 8
+    },
     "LSU": {
       "score": 0.049999999999999996,
       "ap": 0,
@@ -2343,41 +2360,24 @@
       "apRank": null,
       "coachesRank": null,
       "computerRanks": {
-        "sagarin": 12,
+        "sagarin": 13,
         "billingsley": 20,
         "anderson": 24,
         "massey": 19
       },
       "rank": 26
     },
-    "Indiana": {
-      "score": 0.7344819624819626,
-      "ap": 0.7303030303030303,
-      "coaches": 0.7531428571428571,
-      "computer": 0.72,
-      "apRank": 8,
-      "coachesRank": 7,
-      "computerRanks": {
-        "sagarin": 13,
-        "colley": 7,
-        "billingsley": 7,
-        "anderson": 8,
-        "massey": 5,
-        "wolfe": 10
-      },
-      "rank": 8
-    },
     "Texas Tech": {
-      "score": 0.6675786435786436,
+      "score": 0.6642453102453102,
       "ap": 0.6878787878787879,
       "coaches": 0.6748571428571428,
-      "computer": 0.64,
+      "computer": 0.63,
       "apRank": 9,
       "coachesRank": 9,
       "computerRanks": {
         "sagarin": 14,
         "colley": 8,
-        "billingsley": 10,
+        "billingsley": 11,
         "anderson": 10,
         "massey": 12,
         "wolfe": 7
@@ -2401,32 +2401,15 @@
       },
       "rank": 19
     },
-    "Southern California": {
-      "score": 0.5133795093795094,
-      "ap": 0.5424242424242425,
-      "coaches": 0.5377142857142857,
-      "computer": 0.46,
-      "apRank": 12,
-      "coachesRank": 12,
-      "computerRanks": {
-        "sagarin": 16,
-        "colley": 11,
-        "billingsley": 11,
-        "anderson": 15,
-        "massey": 16,
-        "wolfe": 20
-      },
-      "rank": 13
-    },
     "Oklahoma": {
-      "score": 0.3411746031746032,
+      "score": 0.3445079365079365,
       "ap": 0.3466666666666667,
       "coaches": 0.26685714285714285,
-      "computer": 0.41,
+      "computer": 0.42,
       "apRank": 17,
       "coachesRank": 18,
       "computerRanks": {
-        "sagarin": 17,
+        "sagarin": 16,
         "colley": 19,
         "billingsley": 15,
         "anderson": 13,
@@ -2435,44 +2418,49 @@
       },
       "rank": 16
     },
+    "Southern California": {
+      "score": 0.5100461760461761,
+      "ap": 0.5424242424242425,
+      "coaches": 0.5377142857142857,
+      "computer": 0.45,
+      "apRank": 12,
+      "coachesRank": 12,
+      "computerRanks": {
+        "sagarin": 17,
+        "colley": 11,
+        "billingsley": 10,
+        "anderson": 15,
+        "massey": 16,
+        "wolfe": 20
+      },
+      "rank": 13
+    },
     "BYU": {
-      "score": 0.6577027417027418,
+      "score": 0.6543694083694084,
       "ap": 0.6593939393939394,
       "coaches": 0.6737142857142857,
-      "computer": 0.64,
+      "computer": 0.63,
       "apRank": 10,
       "coachesRank": 10,
       "computerRanks": {
         "sagarin": 18,
         "colley": 10,
-        "billingsley": 8,
+        "billingsley": 9,
         "anderson": 9,
         "massey": 13,
         "wolfe": 8
       },
       "rank": 10
     },
-    "Louisville": {
-      "score": 0,
-      "ap": 0,
-      "coaches": 0,
-      "computer": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computerRanks": {
-        "sagarin": 19
-      },
-      "rank": 29
-    },
     "Florida": {
-      "score": 0.28874170274170274,
+      "score": 0.2920750360750361,
       "ap": 0.2739393939393939,
       "coaches": 0.2422857142857143,
-      "computer": 0.35,
+      "computer": 0.36,
       "apRank": 18,
       "coachesRank": 19,
       "computerRanks": {
-        "sagarin": 20,
+        "sagarin": 19,
         "colley": 18,
         "billingsley": 17,
         "anderson": 14,
@@ -2482,20 +2470,32 @@
       "rank": 18
     },
     "Auburn": {
-      "score": 0.16453968253968254,
+      "score": 0.16787301587301587,
       "ap": 0.15333333333333332,
       "coaches": 0.11028571428571429,
-      "computer": 0.23,
+      "computer": 0.24,
       "apRank": 23,
       "coachesRank": 25,
       "computerRanks": {
-        "sagarin": 21,
+        "sagarin": 20,
         "billingsley": 18,
         "anderson": 20,
         "massey": 21,
         "wolfe": 19
       },
       "rank": 22
+    },
+    "Louisville": {
+      "score": 0,
+      "ap": 0,
+      "coaches": 0,
+      "computer": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computerRanks": {
+        "sagarin": 21
+      },
+      "rank": 29
     },
     "Wisconsin": {
       "score": 0,
@@ -2521,15 +2521,29 @@
       },
       "rank": 31
     },
+    "Washington": {
+      "score": 0.1506262626262626,
+      "ap": 0.22787878787878788,
+      "coaches": 0.184,
+      "computer": 0.04,
+      "apRank": 19,
+      "coachesRank": 21,
+      "computerRanks": {
+        "sagarin": 24,
+        "billingsley": 23,
+        "massey": 24
+      },
+      "rank": 23
+    },
     "Arizona": {
-      "score": 0.3578701298701299,
+      "score": 0.35453679653679654,
       "ap": 0.4581818181818182,
       "coaches": 0.4154285714285714,
-      "computer": 0.2,
+      "computer": 0.19,
       "apRank": 14,
       "coachesRank": 15,
       "computerRanks": {
-        "sagarin": 24,
+        "sagarin": 25,
         "colley": 23,
         "billingsley": 19,
         "anderson": 25,
@@ -2537,20 +2551,6 @@
         "wolfe": 17
       },
       "rank": 15
-    },
-    "Washington": {
-      "score": 0.14729292929292928,
-      "ap": 0.22787878787878788,
-      "coaches": 0.184,
-      "computer": 0.03,
-      "apRank": 19,
-      "coachesRank": 21,
-      "computerRanks": {
-        "sagarin": 25,
-        "billingsley": 22,
-        "massey": 24
-      },
-      "rank": 23
     },
     "Nebraska": {
       "score": 0,
@@ -2571,7 +2571,7 @@
       "coachesRank": 14,
       "computerRanks": {
         "colley": 15,
-        "billingsley": 12,
+        "billingsley": 14,
         "anderson": 16,
         "massey": 22,
         "wolfe": 22
@@ -2587,16 +2587,6 @@
       "coachesRank": null,
       "computerRanks": {},
       "rank": 33
-    },
-    "Oklahoma State": {
-      "score": 0,
-      "ap": 0,
-      "coaches": 0,
-      "computer": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computerRanks": {},
-      "rank": 34
     },
     "Kentucky": {
       "score": 0.10523809523809524,
@@ -2614,23 +2604,7 @@
       },
       "rank": 25
     },
-    "Houston": {
-      "score": 0.31306493506493505,
-      "ap": 0.3709090909090909,
-      "coaches": 0.35828571428571426,
-      "computer": 0.21,
-      "apRank": 16,
-      "coachesRank": 16,
-      "computerRanks": {
-        "colley": 16,
-        "billingsley": 23,
-        "anderson": 19,
-        "massey": 25,
-        "wolfe": 15
-      },
-      "rank": 17
-    },
-    "Penn State": {
+    "Oklahoma State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -2638,7 +2612,23 @@
       "apRank": null,
       "coachesRank": null,
       "computerRanks": {},
-      "rank": 35
+      "rank": 34
+    },
+    "Houston": {
+      "score": 0.3097316017316017,
+      "ap": 0.3709090909090909,
+      "coaches": 0.35828571428571426,
+      "computer": 0.2,
+      "apRank": 16,
+      "coachesRank": 16,
+      "computerRanks": {
+        "colley": 16,
+        "billingsley": 24,
+        "anderson": 19,
+        "massey": 25,
+        "wolfe": 15
+      },
+      "rank": 17
     },
     "South Carolina": {
       "score": 0,
@@ -2648,9 +2638,19 @@
       "apRank": null,
       "coachesRank": null,
       "computerRanks": {},
+      "rank": 35
+    },
+    "Penn State": {
+      "score": 0,
+      "ap": 0,
+      "coaches": 0,
+      "computer": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computerRanks": {},
       "rank": 36
     },
-    "Baylor": {
+    "Texas A&M": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -2660,7 +2660,7 @@
       "computerRanks": {},
       "rank": 37
     },
-    "Texas A&M": {
+    "Baylor": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -2720,7 +2720,7 @@
       "computerRanks": {},
       "rank": 43
     },
-    "Kansas": {
+    "SMU": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -2730,7 +2730,7 @@
       "computerRanks": {},
       "rank": 44
     },
-    "SMU": {
+    "Kansas": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -2739,6 +2739,36 @@
       "coachesRank": null,
       "computerRanks": {},
       "rank": 45
+    },
+    "Arkansas": {
+      "score": 0,
+      "ap": 0,
+      "coaches": 0,
+      "computer": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computerRanks": {},
+      "rank": 46
+    },
+    "TCU": {
+      "score": 0,
+      "ap": 0,
+      "coaches": 0,
+      "computer": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computerRanks": {},
+      "rank": 47
+    },
+    "Michigan": {
+      "score": 0,
+      "ap": 0,
+      "coaches": 0,
+      "computer": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computerRanks": {},
+      "rank": 48
     },
     "Boise State": {
       "score": 0.11907359307359307,
@@ -2752,36 +2782,6 @@
         "wolfe": 25
       },
       "rank": 24
-    },
-    "TCU": {
-      "score": 0,
-      "ap": 0,
-      "coaches": 0,
-      "computer": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computerRanks": {},
-      "rank": 46
-    },
-    "Michigan": {
-      "score": 0,
-      "ap": 0,
-      "coaches": 0,
-      "computer": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computerRanks": {},
-      "rank": 47
-    },
-    "Arkansas": {
-      "score": 0,
-      "ap": 0,
-      "coaches": 0,
-      "computer": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computerRanks": {},
-      "rank": 48
     },
     "Arizona State": {
       "score": 0,
@@ -2843,20 +2843,6 @@
       "computerRanks": {},
       "rank": 54
     },
-    "New Mexico": {
-      "score": 0.037676767676767677,
-      "ap": 0.08303030303030302,
-      "coaches": 0,
-      "computer": 0.03,
-      "apRank": 25,
-      "coachesRank": null,
-      "computerRanks": {
-        "colley": 22,
-        "billingsley": 25,
-        "wolfe": 24
-      },
-      "rank": 27
-    },
     "Mississippi State": {
       "score": 0,
       "ap": 0,
@@ -2867,7 +2853,7 @@
       "computerRanks": {},
       "rank": 55
     },
-    "Texas State": {
+    "West Virginia": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -2877,7 +2863,7 @@
       "computerRanks": {},
       "rank": 56
     },
-    "Florida State": {
+    "Georgia Southern": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -2887,7 +2873,7 @@
       "computerRanks": {},
       "rank": 57
     },
-    "West Virginia": {
+    "Florida State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -2896,6 +2882,20 @@
       "coachesRank": null,
       "computerRanks": {},
       "rank": 58
+    },
+    "New Mexico": {
+      "score": 0.04767676767676767,
+      "ap": 0.08303030303030302,
+      "coaches": 0,
+      "computer": 0.06,
+      "apRank": 25,
+      "coachesRank": null,
+      "computerRanks": {
+        "colley": 22,
+        "billingsley": 22,
+        "wolfe": 24
+      },
+      "rank": 27
     },
     "Maryland": {
       "score": 0,
@@ -2917,7 +2917,7 @@
       "computerRanks": {},
       "rank": 60
     },
-    "James Madison": {
+    "Texas State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -2927,7 +2927,7 @@
       "computerRanks": {},
       "rank": 61
     },
-    "Oregon State": {
+    "Cincinnati": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -2937,7 +2937,7 @@
       "computerRanks": {},
       "rank": 62
     },
-    "Georgia Southern": {
+    "James Madison": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -2947,7 +2947,7 @@
       "computerRanks": {},
       "rank": 63
     },
-    "Cincinnati": {
+    "Oregon State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -2957,18 +2957,6 @@
       "computerRanks": {},
       "rank": 64
     },
-    "Liberty": {
-      "score": 0,
-      "ap": 0,
-      "coaches": 0,
-      "computer": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computerRanks": {
-        "billingsley": 24
-      },
-      "rank": 65
-    },
     "South Dakota State": {
       "score": 0,
       "ap": 0,
@@ -2977,7 +2965,7 @@
       "apRank": null,
       "coachesRank": null,
       "computerRanks": {},
-      "rank": 66
+      "rank": 65
     },
     "NC State": {
       "score": 0,
@@ -2987,7 +2975,7 @@
       "apRank": null,
       "coachesRank": null,
       "computerRanks": {},
-      "rank": 67
+      "rank": 66
     },
     "Kansas State": {
       "score": 0,
@@ -2997,17 +2985,7 @@
       "apRank": null,
       "coachesRank": null,
       "computerRanks": {},
-      "rank": 68
-    },
-    "Pittsburgh": {
-      "score": 0,
-      "ap": 0,
-      "coaches": 0,
-      "computer": 0,
-      "apRank": null,
-      "coachesRank": null,
-      "computerRanks": {},
-      "rank": 69
+      "rank": 67
     },
     "Virginia Tech": {
       "score": 0,
@@ -3017,7 +2995,7 @@
       "apRank": null,
       "coachesRank": null,
       "computerRanks": {},
-      "rank": 70
+      "rank": 68
     },
     "Purdue": {
       "score": 0,
@@ -3027,9 +3005,29 @@
       "apRank": null,
       "coachesRank": null,
       "computerRanks": {},
-      "rank": 71
+      "rank": 69
+    },
+    "Pittsburgh": {
+      "score": 0,
+      "ap": 0,
+      "coaches": 0,
+      "computer": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computerRanks": {},
+      "rank": 70
     },
     "Syracuse": {
+      "score": 0,
+      "ap": 0,
+      "coaches": 0,
+      "computer": 0,
+      "apRank": null,
+      "coachesRank": null,
+      "computerRanks": {},
+      "rank": 71
+    },
+    "Liberty": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3049,6 +3047,21 @@
       "computerRanks": {},
       "rank": 73
     },
+    "UTSA": {
+      "score": 0.04,
+      "ap": 0,
+      "coaches": 0,
+      "computer": 0.12,
+      "apRank": null,
+      "coachesRank": null,
+      "computerRanks": {
+        "colley": 14,
+        "billingsley": 25,
+        "anderson": 23,
+        "wolfe": 18
+      },
+      "rank": 28
+    },
     "Tulsa": {
       "score": 0,
       "ap": 0,
@@ -3059,21 +3072,7 @@
       "computerRanks": {},
       "rank": 74
     },
-    "UTSA": {
-      "score": 0.03666666666666667,
-      "ap": 0,
-      "coaches": 0,
-      "computer": 0.11,
-      "apRank": null,
-      "coachesRank": null,
-      "computerRanks": {
-        "colley": 14,
-        "anderson": 23,
-        "wolfe": 18
-      },
-      "rank": 28
-    },
-    "Louisiana Tech": {
+    "Montana State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3083,7 +3082,7 @@
       "computerRanks": {},
       "rank": 75
     },
-    "Montana State": {
+    "North Texas": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3093,7 +3092,7 @@
       "computerRanks": {},
       "rank": 76
     },
-    "North Texas": {
+    "North Dakota State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3103,7 +3102,7 @@
       "computerRanks": {},
       "rank": 77
     },
-    "Rutgers": {
+    "Georgia Tech": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3113,7 +3112,7 @@
       "computerRanks": {},
       "rank": 78
     },
-    "North Dakota State": {
+    "Rutgers": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3123,7 +3122,7 @@
       "computerRanks": {},
       "rank": 79
     },
-    "Florida Atlantic": {
+    "Louisiana Tech": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3133,7 +3132,7 @@
       "computerRanks": {},
       "rank": 80
     },
-    "Memphis": {
+    "Boston College": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3143,7 +3142,7 @@
       "computerRanks": {},
       "rank": 81
     },
-    "Georgia Tech": {
+    "Florida Atlantic": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3153,7 +3152,7 @@
       "computerRanks": {},
       "rank": 82
     },
-    "Boston College": {
+    "Memphis": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3183,7 +3182,7 @@
       "computerRanks": {},
       "rank": 85
     },
-    "Fresno State": {
+    "Stephen F. Austin": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3193,7 +3192,7 @@
       "computerRanks": {},
       "rank": 86
     },
-    "Army West Point": {
+    "Fresno State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3203,7 +3202,7 @@
       "computerRanks": {},
       "rank": 87
     },
-    "UNLV": {
+    "Army West Point": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3213,7 +3212,7 @@
       "computerRanks": {},
       "rank": 88
     },
-    "Louisiana-Lafayette": {
+    "UNLV": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3223,7 +3222,7 @@
       "computerRanks": {},
       "rank": 89
     },
-    "Utah State": {
+    "Jacksonville State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3253,7 +3252,7 @@
       "computerRanks": {},
       "rank": 92
     },
-    "Toledo": {
+    "Louisiana-Lafayette": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3263,7 +3262,7 @@
       "computerRanks": {},
       "rank": 93
     },
-    "Navy": {
+    "Utah State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3273,7 +3272,7 @@
       "computerRanks": {},
       "rank": 94
     },
-    "Washington State": {
+    "Navy": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3283,7 +3282,7 @@
       "computerRanks": {},
       "rank": 95
     },
-    "Stephen F. Austin": {
+    "Washington State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3293,7 +3292,7 @@
       "computerRanks": {},
       "rank": 96
     },
-    "Jacksonville State": {
+    "Toledo": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3313,7 +3312,7 @@
       "computerRanks": {},
       "rank": 98
     },
-    "Youngstown State": {
+    "South Florida": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3323,7 +3322,7 @@
       "computerRanks": {},
       "rank": 99
     },
-    "South Florida": {
+    "South Dakota": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3333,7 +3332,7 @@
       "computerRanks": {},
       "rank": 100
     },
-    "South Dakota": {
+    "Tarleton State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3343,7 +3342,7 @@
       "computerRanks": {},
       "rank": 101
     },
-    "North Dakota": {
+    "Youngstown State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3373,7 +3372,7 @@
       "computerRanks": {},
       "rank": 104
     },
-    "South Alabama": {
+    "Tulane": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3383,7 +3382,7 @@
       "computerRanks": {},
       "rank": 105
     },
-    "Montana": {
+    "South Alabama": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3393,7 +3392,7 @@
       "computerRanks": {},
       "rank": 106
     },
-    "Tulane": {
+    "Buffalo": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3413,7 +3412,7 @@
       "computerRanks": {},
       "rank": 108
     },
-    "Buffalo": {
+    "UAB": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3433,7 +3432,7 @@
       "computerRanks": {},
       "rank": 110
     },
-    "UAB": {
+    "Mercer": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3473,7 +3472,7 @@
       "computerRanks": {},
       "rank": 114
     },
-    "Tarleton State": {
+    "Ohio": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3483,7 +3482,7 @@
       "computerRanks": {},
       "rank": 115
     },
-    "Northern Arizona": {
+    "North Dakota": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3493,7 +3492,7 @@
       "computerRanks": {},
       "rank": 116
     },
-    "Ohio": {
+    "Northern Arizona": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3503,7 +3502,7 @@
       "computerRanks": {},
       "rank": 117
     },
-    "Weber State": {
+    "Appalachian State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3513,7 +3512,7 @@
       "computerRanks": {},
       "rank": 118
     },
-    "Appalachian State": {
+    "Central Michigan": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3523,7 +3522,7 @@
       "computerRanks": {},
       "rank": 119
     },
-    "Central Michigan": {
+    "Montana": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3533,7 +3532,7 @@
       "computerRanks": {},
       "rank": 120
     },
-    "Idaho State": {
+    "San Jose State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3543,7 +3542,7 @@
       "computerRanks": {},
       "rank": 121
     },
-    "Incarnate Word": {
+    "Marshall": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3553,7 +3552,7 @@
       "computerRanks": {},
       "rank": 122
     },
-    "San Jose State": {
+    "Hawai'i": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3563,7 +3562,7 @@
       "computerRanks": {},
       "rank": 123
     },
-    "Hawai'i": {
+    "Middle Tennessee": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3573,7 +3572,7 @@
       "computerRanks": {},
       "rank": 124
     },
-    "Middle Tennessee": {
+    "Incarnate Word": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3583,7 +3582,7 @@
       "computerRanks": {},
       "rank": 125
     },
-    "Marshall": {
+    "Tennessee Tech": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3593,7 +3592,7 @@
       "computerRanks": {},
       "rank": 126
     },
-    "Illinois State": {
+    "Austin Peay": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3603,7 +3602,7 @@
       "computerRanks": {},
       "rank": 127
     },
-    "Temple": {
+    "Idaho State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3613,7 +3612,7 @@
       "computerRanks": {},
       "rank": 128
     },
-    "Arkansas State": {
+    "Temple": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3623,7 +3622,7 @@
       "computerRanks": {},
       "rank": 129
     },
-    "Mercer": {
+    "Arkansas State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3633,7 +3632,7 @@
       "computerRanks": {},
       "rank": 130
     },
-    "Tennessee Tech": {
+    "Weber State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3643,7 +3642,7 @@
       "computerRanks": {},
       "rank": 131
     },
-    "Fla. International": {
+    "Illinois State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3653,7 +3652,7 @@
       "computerRanks": {},
       "rank": 132
     },
-    "Western Kentucky": {
+    "Fla. International": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3673,7 +3672,7 @@
       "computerRanks": {},
       "rank": 134
     },
-    "Harvard": {
+    "Western Kentucky": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3683,7 +3682,7 @@
       "computerRanks": {},
       "rank": 135
     },
-    "Austin Peay": {
+    "Coastal Carolina": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3693,7 +3692,7 @@
       "computerRanks": {},
       "rank": 136
     },
-    "Lamar": {
+    "Old Dominion": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3703,7 +3702,7 @@
       "computerRanks": {},
       "rank": 137
     },
-    "Coastal Carolina": {
+    "Lamar": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3713,7 +3712,7 @@
       "computerRanks": {},
       "rank": 138
     },
-    "Idaho": {
+    "Southern Miss": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3723,7 +3722,7 @@
       "computerRanks": {},
       "rank": 139
     },
-    "Southern Miss": {
+    "Missouri State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3733,7 +3732,7 @@
       "computerRanks": {},
       "rank": 140
     },
-    "Old Dominion": {
+    "Rice": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3743,7 +3742,7 @@
       "computerRanks": {},
       "rank": 141
     },
-    "Missouri State": {
+    "Abilene Christian": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3753,7 +3752,7 @@
       "computerRanks": {},
       "rank": 142
     },
-    "Rice": {
+    "Harvard": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3763,7 +3762,7 @@
       "computerRanks": {},
       "rank": 143
     },
-    "Southern Utah": {
+    "Idaho": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3793,7 +3792,7 @@
       "computerRanks": {},
       "rank": 146
     },
-    "Abilene Christian": {
+    "Southern Utah": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3813,7 +3812,7 @@
       "computerRanks": {},
       "rank": 148
     },
-    "Western Illinois": {
+    "Chattanooga": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3823,7 +3822,7 @@
       "computerRanks": {},
       "rank": 149
     },
-    "Bowling Green": {
+    "Western Illinois": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3833,7 +3832,7 @@
       "computerRanks": {},
       "rank": 150
     },
-    "Chattanooga": {
+    "Bowling Green": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3843,7 +3842,7 @@
       "computerRanks": {},
       "rank": 151
     },
-    "New Mexico State": {
+    "East Tennessee State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3853,7 +3852,7 @@
       "computerRanks": {},
       "rank": 152
     },
-    "Massachusetts": {
+    "New Mexico State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3863,7 +3862,7 @@
       "computerRanks": {},
       "rank": 153
     },
-    "East Tennessee State": {
+    "Massachusetts": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3873,7 +3872,7 @@
       "computerRanks": {},
       "rank": 154
     },
-    "Lehigh": {
+    "Western Carolina": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3883,7 +3882,7 @@
       "computerRanks": {},
       "rank": 155
     },
-    "Yale": {
+    "North Alabama": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3893,7 +3892,7 @@
       "computerRanks": {},
       "rank": 156
     },
-    "UC Davis": {
+    "Charlotte": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3903,7 +3902,7 @@
       "computerRanks": {},
       "rank": 157
     },
-    "Western Carolina": {
+    "Yale": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3913,7 +3912,7 @@
       "computerRanks": {},
       "rank": 158
     },
-    "North Alabama": {
+    "UC Davis": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3923,7 +3922,7 @@
       "computerRanks": {},
       "rank": 159
     },
-    "Charlotte": {
+    "Ball State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3933,7 +3932,7 @@
       "computerRanks": {},
       "rank": 160
     },
-    "Ball State": {
+    "Northern Illinois": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3943,7 +3942,7 @@
       "computerRanks": {},
       "rank": 161
     },
-    "Villanova": {
+    "LouisianaMonroe(ULM)": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3963,7 +3962,7 @@
       "computerRanks": {},
       "rank": 163
     },
-    "Northern Illinois": {
+    "Villanova": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -3983,7 +3982,7 @@
       "computerRanks": {},
       "rank": 165
     },
-    "LouisianaMonroe(ULM)": {
+    "Lehigh": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4023,7 +4022,7 @@
       "computerRanks": {},
       "rank": 169
     },
-    "Campbell": {
+    "Central Arkansas": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4043,7 +4042,7 @@
       "computerRanks": {},
       "rank": 171
     },
-    "SC State": {
+    "Campbell": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4053,7 +4052,7 @@
       "computerRanks": {},
       "rank": 172
     },
-    "Dartmouth": {
+    "Sam Houston State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4063,7 +4062,7 @@
       "computerRanks": {},
       "rank": 173
     },
-    "Sam Houston State": {
+    "SE Louisiana": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4073,7 +4072,7 @@
       "computerRanks": {},
       "rank": 174
     },
-    "Northern Colorado": {
+    "SC State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4083,7 +4082,7 @@
       "computerRanks": {},
       "rank": 175
     },
-    "Central Arkansas": {
+    "Dartmouth": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4093,7 +4092,7 @@
       "computerRanks": {},
       "rank": 176
     },
-    "SE Louisiana": {
+    "Prairie View A&M": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4103,7 +4102,7 @@
       "computerRanks": {},
       "rank": 177
     },
-    "Prairie View A&M": {
+    "Samford": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4113,7 +4112,7 @@
       "computerRanks": {},
       "rank": 178
     },
-    "Brown": {
+    "Eastern Kentucky": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4133,7 +4132,7 @@
       "computerRanks": {},
       "rank": 180
     },
-    "Furman": {
+    "Northern Colorado": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4143,7 +4142,7 @@
       "computerRanks": {},
       "rank": 181
     },
-    "Samford": {
+    "Furman": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4153,7 +4152,7 @@
       "computerRanks": {},
       "rank": 182
     },
-    "Butler": {
+    "Brown": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4163,7 +4162,7 @@
       "computerRanks": {},
       "rank": 183
     },
-    "Eastern Kentucky": {
+    "UTEP": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4173,7 +4172,7 @@
       "computerRanks": {},
       "rank": 184
     },
-    "UTEP": {
+    "Sacramento State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4183,7 +4182,7 @@
       "computerRanks": {},
       "rank": 185
     },
-    "Holy Cross": {
+    "Butler": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4193,7 +4192,7 @@
       "computerRanks": {},
       "rank": 186
     },
-    "Alabama A&M": {
+    "Tennessee-Martin": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4203,7 +4202,7 @@
       "computerRanks": {},
       "rank": 187
     },
-    "Sacramento State": {
+    "Alabama A&M": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4213,7 +4212,7 @@
       "computerRanks": {},
       "rank": 188
     },
-    "Eastern Washington": {
+    "UTRGV": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4223,7 +4222,7 @@
       "computerRanks": {},
       "rank": 189
     },
-    "Cornell": {
+    "Holy Cross": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4243,7 +4242,7 @@
       "computerRanks": {},
       "rank": 191
     },
-    "Tennessee-Martin": {
+    "West Florida": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4253,7 +4252,7 @@
       "computerRanks": {},
       "rank": 192
     },
-    "Colgate": {
+    "Eastern Washington": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4263,7 +4262,7 @@
       "computerRanks": {},
       "rank": 193
     },
-    "Princeton": {
+    "Cornell": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4273,7 +4272,7 @@
       "computerRanks": {},
       "rank": 194
     },
-    "UTRGV": {
+    "Princeton": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4293,7 +4292,7 @@
       "computerRanks": {},
       "rank": 196
     },
-    "Central Connecticut": {
+    "Colgate": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4303,7 +4302,7 @@
       "computerRanks": {},
       "rank": 197
     },
-    "Ark.-Pine Bluff": {
+    "Central Connecticut": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4313,7 +4312,7 @@
       "computerRanks": {},
       "rank": 198
     },
-    "Pennsylvania": {
+    "Ark.-Pine Bluff": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4323,7 +4322,7 @@
       "computerRanks": {},
       "rank": 199
     },
-    "West Florida": {
+    "McNeese State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4333,7 +4332,7 @@
       "computerRanks": {},
       "rank": 200
     },
-    "Jackson State": {
+    "Pennsylvania": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4343,7 +4342,7 @@
       "computerRanks": {},
       "rank": 201
     },
-    "McNeese State": {
+    "Jackson State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4353,7 +4352,7 @@
       "computerRanks": {},
       "rank": 202
     },
-    "Portland State": {
+    "Duquesne": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4363,7 +4362,7 @@
       "computerRanks": {},
       "rank": 203
     },
-    "Duquesne": {
+    "Lindenwood": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4373,7 +4372,7 @@
       "computerRanks": {},
       "rank": 204
     },
-    "Utah Tech": {
+    "Portland State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4383,7 +4382,7 @@
       "computerRanks": {},
       "rank": 205
     },
-    "Lindenwood": {
+    "Gardner-Webb": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4393,7 +4392,7 @@
       "computerRanks": {},
       "rank": 206
     },
-    "Towson": {
+    "Eastern Illinois": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4403,7 +4402,7 @@
       "computerRanks": {},
       "rank": 207
     },
-    "Gardner-Webb": {
+    "Towson": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4413,7 +4412,7 @@
       "computerRanks": {},
       "rank": 208
     },
-    "Cal Poly-SLO": {
+    "Utah Tech": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4423,7 +4422,7 @@
       "computerRanks": {},
       "rank": 209
     },
-    "Eastern Illinois": {
+    "Dayton": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4453,7 +4452,7 @@
       "computerRanks": {},
       "rank": 212
     },
-    "Dayton": {
+    "Cal Poly-SLO": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4463,7 +4462,7 @@
       "computerRanks": {},
       "rank": 213
     },
-    "St. Thomas-Mn.": {
+    "Charleston Southern": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4473,7 +4472,7 @@
       "computerRanks": {},
       "rank": 214
     },
-    "Charleston Southern": {
+    "Rhode Island": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4493,7 +4492,7 @@
       "computerRanks": {},
       "rank": 216
     },
-    "Rhode Island": {
+    "St. Thomas-Mn.": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4523,7 +4522,7 @@
       "computerRanks": {},
       "rank": 219
     },
-    "Indiana State": {
+    "The Citadel": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4533,7 +4532,7 @@
       "computerRanks": {},
       "rank": 220
     },
-    "San Diego": {
+    "Indiana State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4543,7 +4542,7 @@
       "computerRanks": {},
       "rank": 221
     },
-    "Sacred Heart": {
+    "San Diego": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4553,7 +4552,7 @@
       "computerRanks": {},
       "rank": 222
     },
-    "Lafayette": {
+    "Sacred Heart": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4563,7 +4562,7 @@
       "computerRanks": {},
       "rank": 223
     },
-    "New Hampshire": {
+    "Alabama State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4573,7 +4572,7 @@
       "computerRanks": {},
       "rank": 224
     },
-    "Alabama State": {
+    "New Hampshire": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4583,7 +4582,7 @@
       "computerRanks": {},
       "rank": 225
     },
-    "The Citadel": {
+    "Lafayette": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4593,7 +4592,7 @@
       "computerRanks": {},
       "rank": 226
     },
-    "Fordham": {
+    "Columbia": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4613,7 +4612,7 @@
       "computerRanks": {},
       "rank": 228
     },
-    "Columbia": {
+    "NC A&T": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4623,7 +4622,7 @@
       "computerRanks": {},
       "rank": 229
     },
-    "Norfolk State": {
+    "Fordham": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4633,7 +4632,7 @@
       "computerRanks": {},
       "rank": 230
     },
-    "NC A&T": {
+    "Houston Christian": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4643,7 +4642,7 @@
       "computerRanks": {},
       "rank": 231
     },
-    "Houston Christian": {
+    "Norfolk State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4673,7 +4672,7 @@
       "computerRanks": {},
       "rank": 234
     },
-    "Robert Morris": {
+    "Tennessee State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4683,7 +4682,7 @@
       "computerRanks": {},
       "rank": 235
     },
-    "Tennessee State": {
+    "Robert Morris": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4703,7 +4702,7 @@
       "computerRanks": {},
       "rank": 237
     },
-    "William & Mary": {
+    "Morgan State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4713,7 +4712,7 @@
       "computerRanks": {},
       "rank": 238
     },
-    "Morgan State": {
+    "Merrimack": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4723,7 +4722,7 @@
       "computerRanks": {},
       "rank": 239
     },
-    "Merrimack": {
+    "William & Mary": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4753,7 +4752,7 @@
       "computerRanks": {},
       "rank": 242
     },
-    "Georgetown": {
+    "Stonehill College": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4763,7 +4762,7 @@
       "computerRanks": {},
       "rank": 243
     },
-    "Stonehill College": {
+    "Georgetown": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4773,7 +4772,7 @@
       "computerRanks": {},
       "rank": 244
     },
-    "Maine": {
+    "West Georgia": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4783,7 +4782,7 @@
       "computerRanks": {},
       "rank": 245
     },
-    "Mercyhurst": {
+    "Maine": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4793,7 +4792,7 @@
       "computerRanks": {},
       "rank": 246
     },
-    "West Georgia": {
+    "Nicholls State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4803,7 +4802,7 @@
       "computerRanks": {},
       "rank": 247
     },
-    "Nicholls State": {
+    "Mercyhurst": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4813,7 +4812,7 @@
       "computerRanks": {},
       "rank": 248
     },
-    "Marist": {
+    "Florida A&M": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4823,7 +4822,7 @@
       "computerRanks": {},
       "rank": 249
     },
-    "Valparaiso": {
+    "Marist": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4833,7 +4832,7 @@
       "computerRanks": {},
       "rank": 250
     },
-    "Florida A&M": {
+    "Valparaiso": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4873,7 +4872,7 @@
       "computerRanks": {},
       "rank": 254
     },
-    "Bucknell": {
+    "Texas Southern": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4883,7 +4882,7 @@
       "computerRanks": {},
       "rank": 255
     },
-    "Texas Southern": {
+    "Bethune-Cookman": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4893,7 +4892,7 @@
       "computerRanks": {},
       "rank": 256
     },
-    "Bethune-Cookman": {
+    "Bucknell": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4913,7 +4912,7 @@
       "computerRanks": {},
       "rank": 258
     },
-    "Hampton": {
+    "Chicago State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4923,7 +4922,7 @@
       "computerRanks": {},
       "rank": 259
     },
-    "Chicago State": {
+    "Hampton": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4933,7 +4932,7 @@
       "computerRanks": {},
       "rank": 260
     },
-    "Morehead State": {
+    "VMI": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
@@ -4943,7 +4942,7 @@
       "computerRanks": {},
       "rank": 261
     },
-    "VMI": {
+    "Morehead State": {
       "score": 0,
       "ap": 0,
       "coaches": 0,
