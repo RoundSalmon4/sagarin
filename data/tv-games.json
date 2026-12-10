@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
-  "fetched_at": "2026-12-09T06:23:01.372Z",
+  "fetched_at": "2026-12-10T06:21:31.074Z",
   "season": 2026,
   "startWeek": 15,
   "games": [
@@ -19,9 +19,9 @@
       "tv": "ESPN",
       "venue": "Bobcat Stadium (MT)",
       "city": "Bozeman, MT",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -15.5,
+      "details": "MTST -15.5",
+      "overUnder": 53.5
     },
     {
       "id": "401934112",
@@ -38,9 +38,9 @@
       "tv": "ESPN",
       "venue": "Dana J. Dykhouse Stadium",
       "city": "Brookings, SD",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -13.5,
+      "details": "SDST -13.5",
+      "overUnder": 63.5
     },
     {
       "id": "401862844",
@@ -76,9 +76,9 @@
       "tv": "ESPN+",
       "venue": "Homer Bryce Stadium",
       "city": "Nacogdoches, TX",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -9.5,
+      "details": "SFA -9.5",
+      "overUnder": 59.5
     },
     {
       "id": "401934113",
@@ -95,10 +95,10 @@
       "tv": "ESPN",
       "venue": "Tarleton Memorial Stadium",
       "city": "Stephenville, TX",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -7.5,
+      "details": "TAR -7.5",
+      "overUnder": 61.5
     }
   ],
-  "signature": "d4412faf"
+  "signature": "3e04e13b"
 }
