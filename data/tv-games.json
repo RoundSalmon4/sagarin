@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
-  "fetched_at": "2026-12-11T06:04:29.236Z",
+  "fetched_at": "2026-12-13T09:13:44.548Z",
   "season": 2026,
   "startWeek": 15,
   "games": [
@@ -9,7 +9,7 @@
       "date": "2026-12-12T02:00Z",
       "week": 15,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "147",
       "awayId": "2382",
       "homeName": "Montana St",
@@ -19,16 +19,16 @@
       "tv": "ESPN",
       "venue": "Bobcat Stadium (MT)",
       "city": "Bozeman, MT",
-      "spread": -16.5,
-      "details": "MTST -16.5",
-      "overUnder": 53.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401934112",
       "date": "2026-12-12T17:00Z",
       "week": 15,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2571",
       "awayId": "2754",
       "homeName": "S Dakota St",
@@ -38,16 +38,16 @@
       "tv": "ESPN",
       "venue": "Dana J. Dykhouse Stadium",
       "city": "Brookings, SD",
-      "spread": -13.5,
-      "details": "SDST -13.5",
-      "overUnder": 61.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401862844",
       "date": "2026-12-12T20:00Z",
       "week": 15,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "349",
       "awayId": "2426",
       "homeName": "Army",
@@ -57,16 +57,16 @@
       "tv": "CBS",
       "venue": "MetLife Stadium",
       "city": "East Rutherford, NJ",
-      "spread": 3,
-      "details": "NAVY -3",
-      "overUnder": 36.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401934114",
       "date": "2026-12-12T20:00Z",
       "week": 15,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2617",
       "awayId": "2046",
       "homeName": "SF Austin",
@@ -76,16 +76,16 @@
       "tv": "ESPN+",
       "venue": "Homer Bryce Stadium",
       "city": "Nacogdoches, TX",
-      "spread": -10,
-      "details": "SFA -10",
-      "overUnder": 60.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401934113",
       "date": "2026-12-13T00:45Z",
       "week": 15,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2627",
       "awayId": "233",
       "homeName": "Tarleton St",
@@ -95,10 +95,10 @@
       "tv": "ESPN",
       "venue": "Tarleton Memorial Stadium",
       "city": "Stephenville, TX",
-      "spread": -7,
-      "details": "TAR -7",
-      "overUnder": 60.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     }
   ],
-  "signature": "7e2037a8"
+  "signature": "49a6c60c"
 }
