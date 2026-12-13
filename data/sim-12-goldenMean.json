@@ -3,30 +3,75 @@
   "field": {
     "Georgia": 100000,
     "Utah": 100000,
-    "Texas": 100000,
     "Notre Dame": 100000,
+    "Wake Forest": 100000,
+    "Texas": 100000,
     "Tennessee": 100000,
     "Miami-Florida": 100000,
-    "Wake Forest": 100000,
-    "BYU": 100000,
-    "Texas Tech": 100000,
-    "Iowa": 100000,
-    "Indiana": 100000,
-    "Boise State": 100000
+    "BYU": 99968,
+    "Indiana": 97947,
+    "Texas Tech": 93186,
+    "Oregon": 34839,
+    "UTSA": 34984,
+    "Iowa": 37211,
+    "Boise State": 37749,
+    "New Mexico": 16077,
+    "Arizona": 7140,
+    "Texas State": 11190,
+    "Southern California": 9619,
+    "Louisville": 4239,
+    "SMU": 582,
+    "Washington": 6708,
+    "Houston": 793,
+    "Clemson": 1806,
+    "UCLA": 2008,
+    "Stanford": 138,
+    "Alabama": 640,
+    "Wisconsin": 493,
+    "Oklahoma State": 831,
+    "Duke": 378,
+    "Northwestern": 415,
+    "Nebraska": 111,
+    "Central Florida(UCF)": 66,
+    "Baylor": 186,
+    "Virginia": 105,
+    "LSU": 19,
+    "Pittsburgh": 27,
+    "Virginia Tech": 17,
+    "Arizona State": 71,
+    "North Carolina": 251,
+    "Illinois": 55,
+    "Penn State": 70,
+    "Ohio State": 4,
+    "Cincinnati": 17,
+    "Mississippi": 19,
+    "Minnesota": 17,
+    "Iowa State": 24
   },
   "champ": {
-    "Utah": 6760,
-    "Texas Tech": 1926,
-    "Tennessee": 5920,
-    "Notre Dame": 19852,
-    "Georgia": 31316,
-    "Miami-Florida": 7409,
-    "Wake Forest": 2162,
-    "Texas": 16888,
-    "Iowa": 2901,
-    "Indiana": 3959,
-    "BYU": 895,
-    "Boise State": 12
+    "Texas": 11774,
+    "Georgia": 36000,
+    "Notre Dame": 20948,
+    "Tennessee": 4692,
+    "Utah": 7791,
+    "Miami-Florida": 8385,
+    "Indiana": 4157,
+    "Wake Forest": 3258,
+    "BYU": 732,
+    "Texas Tech": 1164,
+    "Iowa": 421,
+    "Oregon": 532,
+    "Southern California": 100,
+    "Louisville": 5,
+    "Alabama": 13,
+    "Arizona": 7,
+    "Washington": 12,
+    "Mississippi": 1,
+    "Boise State": 3,
+    "UCLA": 2,
+    "Clemson": 1,
+    "Ohio State": 1,
+    "Wisconsin": 1
   },
   "bcs": {
     "source": [
@@ -37,23 +82,23 @@
       "https://masseyratings.com/cf/ratings",
       "https://wolferatings.com/ratings.htm"
     ],
-    "fetched_at": "2026-12-02T03:19:57.797Z",
-    "signature": "5b8105c9",
+    "fetched_at": "2026-12-09T03:18:37.900Z",
+    "signature": "f30dda1d",
     "top3": [
       {
         "rank": 1,
         "team": "Georgia",
-        "score": 0.9854920634920635
+        "score": 0.9896103896103896
       },
       {
         "rank": 2,
         "team": "Utah",
-        "score": 0.9679947089947091
+        "score": 0.9688427128427128
       },
       {
         "rank": 3,
         "team": "Notre Dame",
-        "score": 0.9092698412698413
+        "score": 0.9152784992784992
       }
     ]
   },
@@ -61,23 +106,23 @@
     "source": [
       "https://www.espn.com/college-football/fpi/_/view/fpi"
     ],
-    "fetched_at": "2026-12-06T10:04:21.514Z",
-    "signature": "fpi-mxbocrka",
+    "fetched_at": "2026-12-10T10:05:44.012Z",
+    "signature": "fpi-mxhe5xvw",
     "top3": [
       {
         "rank": 1,
         "team": "Georgia Bulldogs",
-        "score": 30
+        "score": 30.8
       },
       {
         "rank": 2,
         "team": "Notre Dame Fighting Irish",
-        "score": 28.1
+        "score": 28
       },
       {
         "rank": 3,
-        "team": "Texas Longhorns",
-        "score": 25.1
+        "team": "Ohio State Buckeyes",
+        "score": 24.5
       }
     ]
   }

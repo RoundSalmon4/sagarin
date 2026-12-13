@@ -2,55 +2,77 @@
   "n": 100000,
   "field": {
     "Georgia": 100000,
-    "Utah": 100000,
     "Wake Forest": 100000,
-    "Notre Dame": 100000,
-    "Tennessee": 100000,
-    "Iowa": 100000,
+    "Utah": 100000,
     "Texas": 100000,
-    "Miami-Florida": 100000,
-    "Texas Tech": 100000,
-    "BYU": 100000,
-    "Indiana": 100000,
-    "Alabama": 100000,
-    "Arizona": 100000,
-    "Ohio State": 100000,
-    "Southern California": 100000,
+    "Tennessee": 100000,
+    "Notre Dame": 100000,
     "Oregon": 100000,
-    "Boise State": 100000,
-    "Oklahoma": 100000,
-    "Mississippi": 100000,
-    "Houston": 100000,
+    "Ohio State": 100000,
     "LSU": 100000,
-    "Auburn": 100000,
-    "Wisconsin": 100000,
-    "Liberty": 100000
+    "Texas Tech": 100000,
+    "Iowa": 100000,
+    "BYU": 100000,
+    "Alabama": 100000,
+    "Arizona": 92226,
+    "Auburn": 46796,
+    "Southern California": 47119,
+    "Wisconsin": 46367,
+    "Florida": 50825,
+    "Oklahoma State": 72291,
+    "Oklahoma": 100000,
+    "Miami-Florida": 100000,
+    "Mississippi": 99023,
+    "Washington": 63021,
+    "Georgia Southern": 93008,
+    "Louisville": 55622,
+    "Northwestern": 46681,
+    "Nebraska": 37530,
+    "Missouri": 52533,
+    "Baylor": 18334,
+    "Indiana": 45824,
+    "Kansas": 1500,
+    "Kentucky": 23446,
+    "Oregon State": 5805,
+    "Texas State": 1169,
+    "Houston": 656,
+    "Boise State": 18,
+    "UCLA": 162,
+    "Penn State": 23,
+    "Minnesota": 11,
+    "Illinois": 10
   },
   "champ": {
-    "Texas": 5023,
-    "Wake Forest": 18830,
-    "Ohio State": 369,
-    "Georgia": 53026,
-    "Iowa": 3919,
-    "Tennessee": 3833,
-    "Notre Dame": 5311,
-    "Utah": 6112,
-    "Texas Tech": 805,
-    "LSU": 247,
-    "Oregon": 237,
-    "BYU": 455,
-    "Alabama": 347,
-    "Miami-Florida": 739,
-    "Arizona": 265,
-    "Oklahoma": 123,
-    "Mississippi": 28,
-    "Wisconsin": 69,
-    "Indiana": 98,
-    "Auburn": 46,
-    "Houston": 16,
-    "Southern California": 89,
-    "Liberty": 10,
-    "Boise State": 3
+    "Georgia": 65899,
+    "Tennessee": 3823,
+    "Wake Forest": 12396,
+    "Iowa": 2219,
+    "Notre Dame": 5397,
+    "Texas": 2490,
+    "Utah": 4650,
+    "Ohio State": 707,
+    "Mississippi": 38,
+    "Texas Tech": 422,
+    "Oklahoma": 85,
+    "Miami-Florida": 270,
+    "Oregon": 246,
+    "Alabama": 421,
+    "BYU": 302,
+    "Arizona": 108,
+    "Oklahoma State": 17,
+    "LSU": 366,
+    "Northwestern": 3,
+    "Indiana": 31,
+    "Georgia Southern": 38,
+    "Missouri": 4,
+    "Washington": 7,
+    "Wisconsin": 16,
+    "Auburn": 4,
+    "Louisville": 27,
+    "Florida": 3,
+    "Southern California": 9,
+    "Kentucky": 1,
+    "Oregon State": 1
   },
   "bcs": {
     "source": [
@@ -61,23 +83,23 @@
       "https://masseyratings.com/cf/ratings",
       "https://wolferatings.com/ratings.htm"
     ],
-    "fetched_at": "2026-12-02T03:19:57.797Z",
-    "signature": "5b8105c9",
+    "fetched_at": "2026-12-09T03:18:37.900Z",
+    "signature": "f30dda1d",
     "top3": [
       {
         "rank": 1,
         "team": "Georgia",
-        "score": 0.9854920634920635
+        "score": 0.9896103896103896
       },
       {
         "rank": 2,
         "team": "Utah",
-        "score": 0.9679947089947091
+        "score": 0.9688427128427128
       },
       {
         "rank": 3,
         "team": "Notre Dame",
-        "score": 0.9092698412698413
+        "score": 0.9152784992784992
       }
     ]
   },
@@ -85,23 +107,23 @@
     "source": [
       "https://www.espn.com/college-football/fpi/_/view/fpi"
     ],
-    "fetched_at": "2026-12-06T10:04:21.514Z",
-    "signature": "fpi-mxbocrka",
+    "fetched_at": "2026-12-10T10:05:44.012Z",
+    "signature": "fpi-mxhe5xvw",
     "top3": [
       {
         "rank": 1,
         "team": "Georgia Bulldogs",
-        "score": 30
+        "score": 30.8
       },
       {
         "rank": 2,
         "team": "Notre Dame Fighting Irish",
-        "score": 28.1
+        "score": 28
       },
       {
         "rank": 3,
-        "team": "Texas Longhorns",
-        "score": 25.1
+        "team": "Ohio State Buckeyes",
+        "score": 24.5
       }
     ]
   }
