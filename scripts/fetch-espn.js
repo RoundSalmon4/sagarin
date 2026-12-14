@@ -157,6 +157,7 @@ async function main() {
           games[ev.id] = {
             id: ev.id,
             date: ev.date,
+            seasonType: (ev.seasonType && ev.seasonType.type) || st,
             neutral: !!c.neutralSite,
             completed: !!(c.status && c.status.type && c.status.type.completed),
             homeId: home.team.id,
@@ -198,7 +199,7 @@ async function main() {
   // the file alone and the Action skips the commit.
   const signature = Sagarin.hash(
     out.teams.map((t) => t.id).join(",") + "|" +
-    out.games.map((g) => g.id + ":" + g.homeScore + ":" + g.awayScore + ":" + g.completed).join("|") + "|" +
+    out.games.map((g) => g.id + ":" + g.seasonType + ":" + g.homeScore + ":" + g.awayScore + ":" + g.completed).join("|") + "|" +
     Object.keys(out.stats).sort().map((id) => id + ":" + out.stats[id].oy + ":" + out.stats[id].pp + ":" +
       out.stats[id].gp + ":" + out.stats[id].dy + ":" + out.stats[id].pa).join("|")
   );

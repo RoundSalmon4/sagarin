@@ -54,6 +54,9 @@
     // ESPN counts conference title games in overall W-L but not conference W-L.
     var ccgGameIds = getCcgGameIds();
     games.forEach(function (g) {
+      // Projected records stop at the end of the regular season. Bowl and other
+      // postseason games are not projected; once played they count for real.
+      if (!g.completed && g.seasonType === 3) return;
       var h = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
       var a = SG.state.espnIdToSag && SG.state.espnIdToSag[g.awayId];
       var hWin;

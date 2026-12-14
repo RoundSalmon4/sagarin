@@ -204,7 +204,9 @@
         var won = mine > theirs;
         row.result = '<span class="' + (won ? "win" : "loss") + '">' + (won ? "W" : "L") + " " + mine + "-" + theirs + "</span>";
         row.resultText = (won ? "W " : "L ") + mine + "-" + theirs;
-      } else if (oppSag && teamSag) {
+      } else if (oppSag && teamSag && g.seasonType !== 3) {
+        // Projected records stop at the end of the regular season. Postseason
+        // games with no result yet are not projected.
         var teamVal = methodValue(name, method);
         var oppVal = methodValue(oppSag.team, method);
         if (teamVal === null || oppVal === null) {
