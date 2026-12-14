@@ -14,6 +14,7 @@
   SG.FPI_URL = "data/fpi.json";
   SG.TV_URL = "data/tv-games.json";
   SG.RESUME_URL = "data/resume-weights.json";
+  SG.CFP_FIELDS_URL = "data/cfp-fields.json";
   SG.SIM12_URL = "data/sim-12.json";
   SG.SIM24_URL = "data/sim-24.json";
   SG.POLL_MS = 10 * 60 * 1000;
@@ -32,6 +33,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
     fpiSig: null,
     tv: null,
     resume: null,
+    cfpFields: null,
     sagToEspn: null,
     espnIdToSag: null,
     teamSort: { key: "rank", dir: 1 },
@@ -1058,12 +1060,13 @@ SG.DIVISIONS = window.TeamDivisions || {};
       loadJson(SG.FPI_URL).catch(function () { return null; }),
       loadJson(SG.TV_URL).catch(function () { return null; }),
       loadJson(SG.RESUME_URL).catch(function () { return null; }),
+      loadJson(SG.CFP_FIELDS_URL).catch(function () { return null; }),
       loadJson(SG.SIM12_URL).catch(function () { return null; }),
       loadJson(SG.SIM24_URL).catch(function () { return null; }),
       loadJson("data/sim-12-" + (document.getElementById("playoffMethod") ? document.getElementById("playoffMethod").value : "predictor") + ".json").catch(function () { return null; }),
       loadJson("data/sim-24-" + (document.getElementById("playoffMethod") ? document.getElementById("playoffMethod").value : "predictor") + ".json").catch(function () { return null; })
     ]).then(function (res) {
-      return { data: res[0], espn: res[1], logos: res[2], ap: res[3], bcs: res[4], fpi: res[5], tv: res[6], resume: res[7], sim12: res[8], sim24: res[9], sim12Method: res[10], sim24Method: res[11] };
+      return { data: res[0], espn: res[1], logos: res[2], ap: res[3], bcs: res[4], fpi: res[5], tv: res[6], resume: res[7], cfpFields: res[8], sim12: res[9], sim24: res[10], sim12Method: res[11], sim24Method: res[12] };
     });
   }
 
@@ -1101,6 +1104,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
       var sim12Changed = JSON.stringify(res.sim12) !== JSON.stringify(SG.state.sim12);
       var sim24Changed = JSON.stringify(res.sim24) !== JSON.stringify(SG.state.sim24);
       SG.state.resume = res.resume || null;
+      SG.state.cfpFields = res.cfpFields || null;
       SG.state.sim12 = res.sim12 || null;
       SG.state.sim24 = res.sim24 || null;
       SG.state.sim12Method = res.sim12Method || null;
@@ -1183,6 +1187,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
       SG.state.tv = res.tv;
       SG.state.tvSig = res.tv && res.tv.signature;
       SG.state.resume = res.resume || null;
+      SG.state.cfpFields = res.cfpFields || null;
       SG.state.sim12 = res.sim12 || null;
       SG.state.sim24 = res.sim24 || null;
       SG.state.sim12Method = res.sim12Method || null;

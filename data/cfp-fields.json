@@ -531,7 +531,85 @@
     "Tulane",
     "James Madison"
    ]
+  },
+  "2026": {
+   "format": 12,
+   "field": [
+    {
+     "seed": 1,
+     "team": "Georgia",
+     "conference": null,
+     "bid": null
+    },
+    {
+     "seed": 2,
+     "team": "Utah",
+     "conference": null,
+     "bid": null
+    },
+    {
+     "seed": 3,
+     "team": "Notre Dame",
+     "conference": "I-A IND.",
+     "bid": "At-large"
+    },
+    {
+     "seed": 4,
+     "team": "Wake Forest",
+     "conference": null,
+     "bid": null
+    },
+    {
+     "seed": 5,
+     "team": "Texas",
+     "conference": "SEC",
+     "bid": "At-large"
+    },
+    {
+     "seed": 6,
+     "team": "Tennessee",
+     "conference": "SEC",
+     "bid": "At-large"
+    },
+    {
+     "seed": 7,
+     "team": "Miami-Florida",
+     "conference": "ACC",
+     "bid": "At-large"
+    },
+    {
+     "seed": 8,
+     "team": "BYU",
+     "conference": "BIG 12",
+     "bid": "At-large"
+    },
+    {
+     "seed": 9,
+     "team": "Indiana",
+     "conference": null,
+     "bid": null
+    },
+    {
+     "seed": 10,
+     "team": "Texas Tech",
+     "conference": "BIG 12",
+     "bid": "At-large"
+    },
+    {
+     "seed": 11,
+     "team": "Iowa",
+     "conference": "BIG TEN",
+     "bid": "At-large"
+    },
+    {
+     "seed": 12,
+     "team": "Boise State",
+     "conference": null,
+     "bid": null
+    }
+   ],
+   "champions": []
   }
  },
- "updated": "2026-11-29"
+ "updated": "2026-12-14"
 }

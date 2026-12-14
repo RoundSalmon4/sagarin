@@ -393,7 +393,47 @@
     return { seeds: seeds, bid: bid, atLarge: challengers };
   }
 
+  // The committee's actual field, once published, should drive the 12-team
+  // bracket instead of a projection. Map the stored seed order to the current
+  // team objects so ratings, logos and records stay live. Returns null until
+  // the field for the current season exists.
+  function actualField(format) {
+    if (Number(format) !== 12) return null;
+    var raw = SG.state.cfpFields;
+    if (!raw || !raw.seasons) return null;
+    var season = SG.state.data && SG.state.data.meta && SG.state.data.meta.season;
+    var entry = raw.seasons[String(season)];
+    if (!entry || !entry.field || entry.field.length !== 12) return null;
+    var seeds = [null];
+    var bid = {};
+    var byName = {};
+    SG.state.data.teams.forEach(function (t) { byName[t.team] = t; });
+    // The stored field has the seed order but some bid types are missing. A
+    // conference champion in the field gets the auto bid for that conference.
+    var ccgWinners = {};
+    var ccgMap = getActualCcgs().matchups;
+    Object.keys(ccgMap).forEach(function (c) {
+      if (ccgMap[c].completed) ccgWinners[ccgMap[c].winner] = c;
+    });
+    for (var i = 0; i < entry.field.length; i++) {
+      var f = entry.field[i];
+      var team = byName[f.team];
+      if (!team) return null;
+      seeds.push(team);
+      if (f.bid) {
+        bid[team.team] = f.bid;
+      } else if (ccgWinners[team.team] && P4.indexOf(ccgWinners[team.team]) !== -1) {
+        bid[team.team] = "P4 champ (" + ccgWinners[team.team] + ")";
+      } else if (ccgWinners[team.team] && G6.indexOf(ccgWinners[team.team]) !== -1) {
+        bid[team.team] = "G6 bid (" + ccgWinners[team.team] + ")";
+      }
+    }
+    return { seeds: seeds, bid: bid, atLarge: [], actual: true };
+  }
+
   function buildField(format, method) {
+    var known = actualField(format);
+    if (known) return known;
     var regRec = projectedRecords(method);
     var ccgs = Number(format) === 12 ? ccgOutcomes(regRec, method, false) : null;
     return fieldFromRecords(format, method, regRec, ccgs);
