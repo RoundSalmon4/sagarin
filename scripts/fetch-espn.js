@@ -130,36 +130,44 @@ async function main() {
 
   const games = {};
   let done = 0;
+  // ESPN's default team schedule now returns only one upcoming game once the
+  // season ends. Ask for each season type explicitly so the completed regular
+  // season and conference title games (type 2) and the bowl games (type 3) all
+  // stay in the file. Games are keyed by id, so overlaps are harmless.
+  const seasonTypes = [2, 3];
   await pool(targets, concurrency, async (t) => {
-    try {
-      const j = await fetchJson(ESPN_BASE + "/teams/" + t.id + "/schedule", 3);
-      (j.events || []).forEach((ev) => {
-        const c = (ev.competitions || [])[0];
-        if (!c) return;
-        const competitors = c.competitors || [];
-        if (competitors.length !== 2) return;
-        const bySide = {};
-        competitors.forEach((comp) => {
-          if (!comp.team) return;
-          bySide[comp.homeAway] = comp;
-          teams[comp.team.id] = teams[comp.team.id] || trimTeam(comp.team);
+    for (const st of seasonTypes) {
+      try {
+        const url = ESPN_BASE + "/teams/" + t.id + "/schedule?season=" + season + "&seasontype=" + st + "&limit=1000";
+        const j = await fetchJson(url, 3);
+        (j.events || []).forEach((ev) => {
+          const c = (ev.competitions || [])[0];
+          if (!c) return;
+          const competitors = c.competitors || [];
+          if (competitors.length !== 2) return;
+          const bySide = {};
+          competitors.forEach((comp) => {
+            if (!comp.team) return;
+            bySide[comp.homeAway] = comp;
+            teams[comp.team.id] = teams[comp.team.id] || trimTeam(comp.team);
+          });
+          const home = bySide.home;
+          const away = bySide.away;
+          if (!home || !away) return;
+          games[ev.id] = {
+            id: ev.id,
+            date: ev.date,
+            neutral: !!c.neutralSite,
+            completed: !!(c.status && c.status.type && c.status.type.completed),
+            homeId: home.team.id,
+            awayId: away.team.id,
+            homeScore: home.score ? Number(home.score.value) : null,
+            awayScore: away.score ? Number(away.score.value) : null
+          };
         });
-        const home = bySide.home;
-        const away = bySide.away;
-        if (!home || !away) return;
-        games[ev.id] = {
-          id: ev.id,
-          date: ev.date,
-          neutral: !!c.neutralSite,
-          completed: !!(c.status && c.status.type && c.status.type.completed),
-          homeId: home.team.id,
-          awayId: away.team.id,
-          homeScore: home.score ? Number(home.score.value) : null,
-          awayScore: away.score ? Number(away.score.value) : null
-        };
-      });
-    } catch (err) {
-      console.error("  schedule failed for " + t.sagarin + ": " + err.message);
+      } catch (err) {
+        console.error("  schedule failed for " + t.sagarin + " season type " + st + ": " + err.message);
+      }
     }
     done++;
     if (done % 25 === 0) console.log("  " + done + "/" + targets.length);
