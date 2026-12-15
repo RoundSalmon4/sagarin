@@ -152,6 +152,19 @@
         }
       });
     }
+    // Once the committee's field is published, record which teams are in it and
+    // the top four. Postseason tags should come from this, not from the stale
+    // simulation field.
+    ctx.actualField = null;
+    var fields = SG.state.cfpFields;
+    var season = SG.state.data && SG.state.data.meta && SG.state.data.meta.season;
+    if (fields && fields.seasons && fields.seasons[String(season)]) {
+      var entry = fields.seasons[String(season)];
+      if (entry.field && entry.field.length === 12) {
+        ctx.actualField = {};
+        entry.field.forEach(function (f) { ctx.actualField[f.team] = true; });
+      }
+    }
     ctx.ccgMatchups = ccgSet;
     ctx.ccgTop2 = ccgTop2;
     ctx.playoffMatchups = playoffSet;
@@ -205,8 +218,15 @@
     var avg = (a && b) ? (a[METHOD] + b[METHOD]) / 2 : null;
     var quality = avg === null ? 0.3 : clamp((avg - 55) / 40, 0, 1);
 
-    var inA = !!ctx.field[na], inB = !!ctx.field[nb];
-    var bubA = !!ctx.bubble[na], bubB = !!ctx.bubble[nb];
+    // Once the committee has published the field, the simulated field is stale.
+    // Use the real field for membership so a bowl team that was merely projected
+    // into the field does not get an elimination or bubble tag.
+    var isPost = g.seasonType === 3;
+    var useActual = isPost && !!ctx.actualField;
+    var inA = useActual ? !!ctx.actualField[na] : !!ctx.field[na];
+    var inB = useActual ? !!ctx.actualField[nb] : !!ctx.field[nb];
+    var bubA = useActual ? false : !!ctx.bubble[na];
+    var bubB = useActual ? false : !!ctx.bubble[nb];
     var inFieldA = inA, inFieldB = inB;
     var stakes = 0;
 
@@ -293,8 +313,9 @@
           }
         });
       }
-      // Playoff first-round matchups only in playoff weeks
-      if (ctx.playoffMatchups && ctx.playoffMatchups[gKey] && g.week >= 15) isPlayoffGame = true;
+      // Playoff first-round matchups. In the postseason ESPN restarts weeks at
+      // 1, so use seasonType as well as the week guard.
+      if (ctx.playoffMatchups && ctx.playoffMatchups[gKey] && (g.week >= 15 || isPost)) isPlayoffGame = true;
     }
 
     // Conference championship games between two playoff locks still carry
@@ -321,12 +342,18 @@
       value = Math.round(100 * (0.35 * closeness + 0.25 * stakes + 0.15 * quality + 0.10 * rival) / 0.85);
     }
 
-    var apA = a ? SG.apRank(na) : null;
-    var apB = b ? SG.apRank(nb) : null;
+    // Postseason bowl games have no playoff stakes to watch: the field is set.
+    // Keep their labels to matchup quality, closeness and rivalry.
     var reason;
     if (isPlayoffGame) reason = "Playoff Game";
     else if (isCCGGame) reason = "Conference Championship";
-    else if (ccgImplications > 0 && rival) reason = "Rivalry, CCG implications";
+    else if (isPost) {
+      if (rival) reason = "Rivalry";
+      else if (closeness > 0.6) reason = "Toss-up";
+      else if (a && b && SG.apRank(na) && SG.apRank(nb)) reason = "Ranked matchup";
+      else if (quality > 0.8) reason = "Quality teams";
+      else reason = "";
+    } else if (ccgImplications > 0 && rival) reason = "Rivalry, CCG implications";
     else if (ccgImplications > 0) reason = "CCG implications";
     else if (inFieldA && inFieldB && rival) reason = "Rivalry, playoff stakes";
     else if (inFieldA && inFieldB) reason = "Playoff clash";

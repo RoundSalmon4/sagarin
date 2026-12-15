@@ -64,6 +64,7 @@ function gameFromEvent(ev) {
     id: ev.id,
     date: ev.date,
     week: ev.week ? ev.week.number : null,
+    seasonType: (ev.season && ev.season.type) || (ev.seasonType && ev.seasonType.type) || null,
     neutral: !!c.neutralSite,
     completed: !!status.completed,
     homeId: home.team.id,
@@ -128,7 +129,7 @@ async function main() {
 
   const list = Object.keys(games).map((id) => games[id]).sort((a, b) => (a.date < b.date ? -1 : 1));
 
-  const signature = Sagarin.hash(list.map((g) => g.id + ":" + g.tv + ":" + g.spread + ":" + g.completed).join("|"));
+  const signature = Sagarin.hash(list.map((g) => g.id + ":" + g.seasonType + ":" + g.tv + ":" + g.spread + ":" + g.completed).join("|"));
   let existing = null;
   try { existing = JSON.parse(fs.readFileSync(outPath, "utf8")); } catch (e) { existing = null; }
 
