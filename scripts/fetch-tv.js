@@ -106,6 +106,26 @@ async function main() {
     console.log("  week " + w + ": " + got + " games");
   }
 
+  // Once the regular season ends, the upcoming games are bowls and playoff
+  // games. ESPN files those under season type 3 with week numbers restarting
+  // at 1, so the regular-season weeks above come back empty. Fall back to the
+  // postseason scoreboard so the TV tab keeps working after the season.
+  let postSeason = 0;
+  if (!Object.keys(games).length) {
+    for (const group of ["80", "81"]) {
+      try {
+        const j = await fetchJson(ESPN_BASE + "/scoreboard?week=1&seasontype=3&groups=" + group + "&limit=500", 3);
+        (j.events || []).forEach((ev) => {
+          const g = gameFromEvent(ev);
+          if (g) { games[g.id] = g; postSeason++; }
+        });
+      } catch (err) {
+        console.error("  postseason group " + group + " failed: " + err.message);
+      }
+    }
+    console.log("  postseason: " + postSeason + " games");
+  }
+
   const list = Object.keys(games).map((id) => games[id]).sort((a, b) => (a.date < b.date ? -1 : 1));
 
   const signature = Sagarin.hash(list.map((g) => g.id + ":" + g.tv + ":" + g.spread + ":" + g.completed).join("|"));
