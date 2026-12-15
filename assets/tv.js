@@ -515,6 +515,15 @@
     return SG.teamLogo(name) + SG.esc(name) + SG.apBadge(name);
   }
 
+  // A link that opens the matchup in the head-to-head tab. Only offered when
+  // both teams are rated, since the head-to-head needs both.
+  function h2hCell(g) {
+    var away = teamName(g.awayId, g.awayName);
+    var home = teamName(g.homeId, g.homeName);
+    if (!SG.teamByName(away) || !SG.teamByName(home)) return '<span class="dim">-</span>';
+    return '<button type="button" class="h2h-link" data-away="' + SG.esc(away) + '" data-home="' + SG.esc(home) + '">H2H</button>';
+  }
+
   function watchCell(g) {
     var s = score(g, curCtx);
     return (s.reason ? '<span class="watch-tag">' + SG.esc(s.reason) + "</span> " : "") +
@@ -534,8 +543,15 @@
     } },
     { key: "line", label: "Line", cls: "left", type: "str", cell: function (g) { return g.details || (g.spread !== null && g.spread !== undefined ? SG.esc(String(g.spread)) : '<span class="dim">-</span>'); } },
     { key: "watchReason", label: "Vibe", cls: "left", type: "str", value: function (g) { return score(g, curCtx).reason || ""; }, cell: function (g) { var s = score(g, curCtx); return s.reason ? '<span class="watch-tag">' + SG.esc(s.reason) + "</span>" : '<span class="dim">-</span>'; } },
-    { key: "watch", label: "Watch", cls: "watch-col", value: function (g) { return score(g, curCtx).value; }, cell: function (g) { var s = score(g, curCtx); return '<span class="watch-score">' + s.value + "</span>"; } }
+    { key: "watch", label: "Watch", cls: "watch-col", value: function (g) { return score(g, curCtx).value; }, cell: function (g) { var s = score(g, curCtx); return '<span class="watch-score">' + s.value + "</span>"; } },
+    { key: "h2h", label: "H2H", cls: "left", type: "str", value: function (g) { return h2hEnabled(g) ? 1 : 0; }, cell: function (g) { return h2hCell(g); } }
   ];
+
+  function h2hEnabled(g) {
+    var away = teamName(g.awayId, g.awayName);
+    var home = teamName(g.homeId, g.homeName);
+    return !!(SG.teamByName(away) && SG.teamByName(home));
+  }
 
   function localTime(iso) {
     var d = iso instanceof Date ? iso : new Date(iso);
@@ -635,7 +651,8 @@
         return '<div class="watch-card">' +
           '<div class="watch-head"><span class="watch-score">' + s.value + "</span>" +
           '<span class="watch-tier">' + SG.esc(s.tier) + "</span>" +
-          (s.reason ? '<span class="watch-tag">' + SG.esc(s.reason) + "</span>" : "") + "</div>" +
+          (s.reason ? '<span class="watch-tag">' + SG.esc(s.reason) + "</span>" : "") +
+          (h2hEnabled(g) ? '<button type="button" class="h2h-link" data-away="' + SG.esc(away) + '" data-home="' + SG.esc(home) + '">H2H</button>' : "") + "</div>" +
           '<div class="watch-match">' + SG.teamLogo(away) + SG.esc(away) + SG.apBadge(away) +
           ' <span class="dim">' + (g.neutral ? "vs" : "at") + '</span> ' + SG.teamLogo(home) + SG.esc(home) + SG.apBadge(home) + "</div>" +
           '<div class="watch-meta">' + SG.esc(fmtWhen(g.date)) + (g.tv ? " - " + SG.esc(g.tv) : "") +
@@ -677,7 +694,8 @@
           return '<div class="watch-card">' +
             '<div class="watch-head"><span class="watch-score">' + s.value + "</span>" +
             '<span class="watch-tier">' + SG.esc(s.tier) + "</span>" +
-            (s.reason ? '<span class="watch-tag">' + SG.esc(s.reason) + "</span>" : "") + "</div>" +
+            (s.reason ? '<span class="watch-tag">' + SG.esc(s.reason) + "</span>" : "") +
+            (h2hEnabled(g) ? '<button type="button" class="h2h-link" data-away="' + SG.esc(away) + '" data-home="' + SG.esc(home) + '">H2H</button>' : "") + "</div>" +
             '<div class="watch-match">' + SG.teamLogo(away) + SG.esc(away) + SG.apBadge(away) +
             ' <span class="dim">' + (g.neutral ? "vs" : "at") + '</span> ' + SG.teamLogo(home) + SG.esc(home) + SG.apBadge(home) + "</div>" +
             '<div class="watch-meta">' + SG.esc(fmtWhen(g.date)) + (g.tv ? " - " + SG.esc(g.tv) : "") +
@@ -756,6 +774,20 @@
       render();
     });
     document.getElementById("tvTz").addEventListener("change", function (e) { tz = e.target.value; render(); });
+
+    // H2H buttons in the schedule table and watch cards open the matchup tab.
+    // Delegate once so repeated renders do not stack handlers.
+    ["tvTable", "tvWatch"].forEach(function (id) {
+      var box = document.getElementById(id);
+      if (!box) return;
+      box.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest(".h2h-link") : null;
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        SG.openMatchup(btn.getAttribute("data-away"), btn.getAttribute("data-home"));
+      }, true);
+    });
     render();
   }
 

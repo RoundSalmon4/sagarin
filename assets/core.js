@@ -948,6 +948,19 @@ SG.DIVISIONS = window.TeamDivisions || {};
     SG.ensureModule(name);
   };
 
+  // Set the head-to-head matchup and open that tab. Used by the TV schedule and
+  // games-to-watch cards so a game can be examined in detail in one click.
+  SG.openMatchup = function (awayName, homeName) {
+    var a = document.getElementById("teamA");
+    var b = document.getElementById("teamB");
+    if (!a || !b) return;
+    if (awayName && SG.teamByName(awayName) && a.querySelector('option[value="' + awayName + '"]')) a.value = awayName;
+    if (homeName && SG.teamByName(homeName) && b.querySelector('option[value="' + homeName + '"]')) b.value = homeName;
+    SG.switchTab("matchup");
+    SG.renderMatchup();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   // -------------------------------------------------------------- ESPN mapping
 
   SG.buildMapping = function () {
