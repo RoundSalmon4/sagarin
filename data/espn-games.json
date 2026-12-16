@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football",
-  "fetched_at": "2026-12-14T18:59:33.981Z",
+  "fetched_at": "2026-12-16T06:16:47.893Z",
   "season": 2026,
   "teams": [
     {
@@ -20301,22 +20301,22 @@
       "date": "2026-12-15T22:30Z",
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "202",
       "awayId": "338",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 29,
+      "awayScore": 23
     },
     {
       "id": "401874404",
       "date": "2026-12-16T02:00Z",
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "249",
       "awayId": "2084",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 44,
+      "awayScore": 35
     },
     {
       "id": "401932016",
@@ -22660,5 +22660,5 @@
       "pa": 25.111
     }
   },
-  "signature": "01a8e612"
+  "signature": "2b0f78ec"
 }

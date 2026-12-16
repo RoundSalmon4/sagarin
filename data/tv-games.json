@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
-  "fetched_at": "2026-12-15T00:39:12.893Z",
+  "fetched_at": "2026-12-16T06:16:48.114Z",
   "season": 2026,
   "startWeek": 16,
   "games": [
@@ -30,7 +30,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "202",
       "awayId": "338",
       "homeName": "Tulsa",
@@ -40,9 +40,9 @@
       "tv": "ESPN",
       "venue": "Cramton Bowl",
       "city": "Montgomery, AL",
-      "spread": -4.5,
-      "details": "TLSA -4.5",
-      "overUnder": 53.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874404",
@@ -50,7 +50,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "249",
       "awayId": "2084",
       "homeName": "North Texas",
@@ -60,9 +60,9 @@
       "tv": "ESPN",
       "venue": "Ford Center At The Star",
       "city": "Frisco, TX",
-      "spread": -12.5,
-      "details": "UNT -12.5",
-      "overUnder": 57.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401932016",
@@ -80,8 +80,8 @@
       "tv": "CBSSN",
       "venue": "Hiram Bithorn Stadium",
       "city": "San Juan",
-      "spread": -4.5,
-      "details": "FRES -4.5",
+      "spread": -4,
+      "details": "FRES -4",
       "overUnder": 55.5
     },
     {
@@ -102,7 +102,7 @@
       "city": "Boca Raton, FL",
       "spread": 2.5,
       "details": "CONN -2.5",
-      "overUnder": 65.5
+      "overUnder": 67.5
     },
     {
       "id": "401874406",
@@ -140,8 +140,8 @@
       "tv": "ESPN",
       "venue": "LaVell Edwards Stadium",
       "city": "Provo, UT",
-      "spread": -1.5,
-      "details": "BYU -1.5",
+      "spread": 1.5,
+      "details": "IU -1.5",
       "overUnder": 44.5
     },
     {
@@ -200,9 +200,9 @@
       "tv": "ABC",
       "venue": "Dana J. Dykhouse Stadium",
       "city": "Brookings, SD",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -11.5,
+      "details": "SDST -11.5",
+      "overUnder": 55.5
     },
     {
       "id": "401874298",
@@ -220,9 +220,9 @@
       "tv": "TNT",
       "venue": "Hard Rock Stadium",
       "city": "Miami Gardens, FL",
-      "spread": -7,
-      "details": "MIA -7",
-      "overUnder": 64.5
+      "spread": -7.5,
+      "details": "MIA -7.5",
+      "overUnder": 62.5
     },
     {
       "id": "401935635",
@@ -240,9 +240,9 @@
       "tv": "ESPN2",
       "venue": "Bobcat Stadium (MT)",
       "city": "Bozeman, MT",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -7.5,
+      "details": "MTST -7.5",
+      "overUnder": 58.5
     },
     {
       "id": "401874407",
@@ -342,7 +342,7 @@
       "city": "Shreveport, LA",
       "spread": -6,
       "details": "WASH -6",
-      "overUnder": 49.5
+      "overUnder": 50.5
     },
     {
       "id": "401874412",
@@ -422,7 +422,7 @@
       "city": "Frisco, TX",
       "spread": 3,
       "details": "LIB -3",
-      "overUnder": 41.5
+      "overUnder": 43.5
     },
     {
       "id": "401874415",
@@ -680,8 +680,8 @@
       "tv": "ESPN",
       "venue": "EverBank Stadium",
       "city": "Jacksonville, FL",
-      "spread": -7.5,
-      "details": "AUB -7.5",
+      "spread": -7,
+      "details": "AUB -7",
       "overUnder": 49.5
     },
     {
@@ -700,8 +700,8 @@
       "tv": "ESPN",
       "venue": "Nissan Stadium",
       "city": "Nashville, TN",
-      "spread": -3,
-      "details": "UK -3",
+      "spread": -2.5,
+      "details": "UK -2.5",
       "overUnder": 46.5
     },
     {
@@ -740,8 +740,8 @@
       "tv": "ESPN",
       "venue": "Raymond James Stadium",
       "city": "Tampa, FL",
-      "spread": 3,
-      "details": "FLA -3",
+      "spread": 2.5,
+      "details": "FLA -2.5",
       "overUnder": 46.5
     },
     {
@@ -900,9 +900,9 @@
       "tv": "ABC",
       "venue": "Gerald J. Ford Stadium",
       "city": "Dallas, TX",
-      "spread": 4,
-      "details": "MEM -4",
-      "overUnder": 56.5
+      "spread": 7,
+      "details": "MEM -7",
+      "overUnder": 55.5
     },
     {
       "id": "401923399",
@@ -1025,5 +1025,5 @@
       "overUnder": null
     }
   ],
-  "signature": "455850e1"
+  "signature": "3fffb774"
 }
