@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
-  "fetched_at": "2026-12-16T06:16:48.114Z",
+  "fetched_at": "2026-12-17T06:15:24.602Z",
   "season": 2026,
   "startWeek": 16,
   "games": [
@@ -70,7 +70,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "278",
       "awayId": "6",
       "homeName": "Fresno St",
@@ -80,9 +80,9 @@
       "tv": "CBSSN",
       "venue": "Hiram Bithorn Stadium",
       "city": "San Juan",
-      "spread": -4,
-      "details": "FRES -4",
-      "overUnder": 55.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874405",
@@ -102,7 +102,7 @@
       "city": "Boca Raton, FL",
       "spread": 2.5,
       "details": "CONN -2.5",
-      "overUnder": 67.5
+      "overUnder": 68.5
     },
     {
       "id": "401874406",
@@ -120,8 +120,8 @@
       "tv": "ESPN",
       "venue": "Raymond James Stadium",
       "city": "Tampa, FL",
-      "spread": -14,
-      "details": "ALA -14",
+      "spread": -16.5,
+      "details": "ALA -16.5",
       "overUnder": 54.5
     },
     {
@@ -142,7 +142,7 @@
       "city": "Provo, UT",
       "spread": 1.5,
       "details": "IU -1.5",
-      "overUnder": 44.5
+      "overUnder": 43.5
     },
     {
       "id": "401874296",
@@ -220,8 +220,8 @@
       "tv": "TNT",
       "venue": "Hard Rock Stadium",
       "city": "Miami Gardens, FL",
-      "spread": -7.5,
-      "details": "MIA -7.5",
+      "spread": -8.5,
+      "details": "MIA -8.5",
       "overUnder": 62.5
     },
     {
@@ -242,7 +242,7 @@
       "city": "Bozeman, MT",
       "spread": -7.5,
       "details": "MTST -7.5",
-      "overUnder": 58.5
+      "overUnder": 59.5
     },
     {
       "id": "401874407",
@@ -282,7 +282,7 @@
       "city": "Boise, ID",
       "spread": -13.5,
       "details": "TXST -13.5",
-      "overUnder": 55.5
+      "overUnder": 56.5
     },
     {
       "id": "401874409",
@@ -320,9 +320,9 @@
       "tv": "ESPN",
       "venue": "Acrisure Bounce House",
       "city": "Orlando, FL",
-      "spread": -7.5,
-      "details": "GASO -7.5",
-      "overUnder": 53.5
+      "spread": -10.5,
+      "details": "GASO -10.5",
+      "overUnder": 52.5
     },
     {
       "id": "401874411",
@@ -360,8 +360,8 @@
       "tv": "ESPN",
       "venue": "Caesars Superdome",
       "city": "New Orleans, LA",
-      "spread": 2.5,
-      "details": "UL -2.5",
+      "spread": 3,
+      "details": "UL -3",
       "overUnder": 50.5
     },
     {
@@ -422,7 +422,7 @@
       "city": "Frisco, TX",
       "spread": 3,
       "details": "LIB -3",
-      "overUnder": 43.5
+      "overUnder": 44.5
     },
     {
       "id": "401874415",
@@ -540,8 +540,8 @@
       "tv": "ESPN",
       "venue": "Hancock Whitney Stadium",
       "city": "Mobile, AL",
-      "spread": 3,
-      "details": "MRSH -3",
+      "spread": 3.5,
+      "details": "MRSH -3.5",
       "overUnder": 48.5
     },
     {
@@ -662,7 +662,7 @@
       "city": "San Antonio, TX",
       "spread": -3.5,
       "details": "ORE -3.5",
-      "overUnder": 55.5
+      "overUnder": 56.5
     },
     {
       "id": "401874427",
@@ -880,8 +880,8 @@
       "tv": "ABC",
       "venue": "Camping World Stadium",
       "city": "Orlando, FL",
-      "spread": 4,
-      "details": "OU -4",
+      "spread": 3.5,
+      "details": "OU -3.5",
       "overUnder": 37.5
     },
     {
@@ -900,8 +900,8 @@
       "tv": "ABC",
       "venue": "Gerald J. Ford Stadium",
       "city": "Dallas, TX",
-      "spread": 7,
-      "details": "MEM -7",
+      "spread": 7.5,
+      "details": "MEM -7.5",
       "overUnder": 55.5
     },
     {
@@ -920,8 +920,8 @@
       "tv": "CW",
       "venue": "Casino Del Sol Stadium",
       "city": "Tucson, AZ",
-      "spread": -10,
-      "details": "NDSU -10",
+      "spread": -10.5,
+      "details": "NDSU -10.5",
       "overUnder": 44.5
     },
     {
@@ -1025,5 +1025,5 @@
       "overUnder": null
     }
   ],
-  "signature": "3fffb774"
+  "signature": "f1e7acb6"
 }
