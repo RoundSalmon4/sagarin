@@ -657,7 +657,7 @@
     var columns = [
       { key: "seed", label: "#", cls: "left seed-col" },
       { key: "team", label: "Team", cls: "left team-col", type: "str",
-        cell: function (r) { return SG.teamLink(r.team, SG.teamLogo(r.team) + SG.esc(SG.teamFull(r.team)) + SG.apBadge(r.team)); } },
+        cell: function (r) { return SG.teamLink(r.team, SG.apBadge(r.team) + SG.teamLogo(r.team) + SG.esc(SG.teamFull(r.team))); } },
       { key: "conf", label: "Conference", cls: "left conf-col", type: "str" },
       { key: "now", label: "Now", cls: "left now-col", cell: function (r) { return SG.esc(r.now); }, value: function (r) { return r.nowV; } },
       { key: "proj", label: "Projected", cls: "left proj-col", cell: function (r) { return SG.esc(r.proj); }, value: function (r) { return r.projV; } },
@@ -706,7 +706,7 @@
 
   function ccgTeam(t, isWinner, method, showResults, pct, score) {
     var ratingVal;
-    var who = SG.teamLink(t.team, SG.teamLogo(t.team) + SG.esc(SG.teamFull(t.team)) + SG.apBadge(t.team));
+    var who = SG.teamLink(t.team, SG.apBadge(t.team) + SG.teamLogo(t.team) + SG.esc(SG.teamFull(t.team)));
     if (method === "fpi") {
       var f = SG.fpiOf && SG.fpiOf(t.team);
       if (!f) return '<div class="ccg-team' + (showResults && isWinner ? " winner" : "") + '">' + who +
@@ -976,7 +976,7 @@
       var nowW = team ? SG.espnW(team) : 0, nowL = team ? SG.espnL(team) : 0;
       var nowCW = team ? SG.espnConfW(team) : 0, nowCL = team ? SG.espnConfL(team) : 0;
       var now = SG.rec(nowW, nowL) + (nowCW > 0 || nowCL > 0 ? " (" + SG.rec(nowCW, nowCL) + ")" : "");
-      return '<tr><td class="left seed-col">' + (idx + 1) + '</td><td class="left team-col">' + SG.teamLink(r.name, SG.teamLogo(r.name) + SG.esc(SG.teamFull(r.name)) + SG.apBadge(r.name)) + '</td><td class="left conf-col">' + SG.esc(conf) + '</td><td class="left now-col">' + SG.esc(now) + '</td><td class="left proj-col">' + (r.pct * 100).toFixed(1) + '%</td><td class="rating-col">' + SG.esc(String(rating)) + '</td><td class="left bid-col">' + r.c.toLocaleString() + '</td></tr>';
+      return '<tr><td class="left seed-col">' + (idx + 1) + '</td><td class="left team-col">' + SG.teamLink(r.name, SG.apBadge(r.name) + SG.teamLogo(r.name) + SG.esc(SG.teamFull(r.name))) + '</td><td class="left conf-col">' + SG.esc(conf) + '</td><td class="left now-col">' + SG.esc(now) + '</td><td class="left proj-col">' + (r.pct * 100).toFixed(1) + '%</td><td class="rating-col">' + SG.esc(String(rating)) + '</td><td class="left bid-col">' + r.c.toLocaleString() + '</td></tr>';
     }).join("");
     var moreHtml = '';
     if (remaining.length > 0) {
@@ -988,7 +988,7 @@
           var nowW = team ? SG.espnW(team) : 0, nowL = team ? SG.espnL(team) : 0;
           var nowCW = team ? SG.espnConfW(team) : 0, nowCL = team ? SG.espnConfL(team) : 0;
           var now = SG.rec(nowW, nowL) + (nowCW > 0 || nowCL > 0 ? " (" + SG.rec(nowCW, nowCL) + ")" : "");
-          return '<tr><td class="left seed-col">' + (idx + DEFAULT_SHOW + 1) + '</td><td class="left team-col">' + SG.teamLink(r.name, SG.teamLogo(r.name) + SG.esc(SG.teamFull(r.name)) + SG.apBadge(r.name)) + '</td><td class="left conf-col">' + SG.esc(conf) + '</td><td class="left now-col">' + SG.esc(now) + '</td><td class="left proj-col">' + (r.pct * 100).toFixed(1) + '%</td><td class="rating-col">' + SG.esc(String(rating)) + '</td><td class="left bid-col">' + r.c.toLocaleString() + '</td></tr>';
+          return '<tr><td class="left seed-col">' + (idx + DEFAULT_SHOW + 1) + '</td><td class="left team-col">' + SG.teamLink(r.name, SG.apBadge(r.name) + SG.teamLogo(r.name) + SG.esc(SG.teamFull(r.name))) + '</td><td class="left conf-col">' + SG.esc(conf) + '</td><td class="left now-col">' + SG.esc(now) + '</td><td class="left proj-col">' + (r.pct * 100).toFixed(1) + '%</td><td class="rating-col">' + SG.esc(String(rating)) + '</td><td class="left bid-col">' + r.c.toLocaleString() + '</td></tr>';
         }).join("") + '</tbody>' +
         '<div class="bubble-more-wrap"><button type="button" class="bubble-more-btn" data-target="bubble-more-' + fmt + '" data-expanded="false">Show more</button></div>';
     }

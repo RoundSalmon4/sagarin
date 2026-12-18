@@ -147,7 +147,7 @@
       { key: "site", label: "Site", cls: "left", type: "str", cell: function (r) { return SG.esc(r.site); } },
       { key: "opp", label: "Opponent", cls: "left", type: "str", cell: function (r) {
         var label = r.oppName ? SG.teamFull(r.oppName) : r.opp;
-        var inner = (r.oppName ? SG.teamLogo(r.oppName) : "") + SG.esc(label) + (r.oppName ? SG.apBadge(r.oppName) : "");
+        var inner = (r.oppName ? SG.apBadge(r.oppName) : "") + (r.oppName ? SG.teamLogo(r.oppName) : "") + SG.esc(label);
         return r.oppName ? SG.teamLink(r.oppName, inner) : inner;
       }, value: function (r) { return r.oppName || r.opp; } },
       { key: "result", label: "Result", cls: "left", type: "str", cell: function (r) { return r.result; }, value: function (r) { return r.resultText; } },
@@ -341,7 +341,7 @@
 
     var columns = [
       { key: "pos", label: "#", cls: "seed-col", cell: function (r) { return String(r.pos); }, value: function (r) { return r.pos; } },
-      { key: "team", label: "Team", cls: "left team-col", type: "str", cell: function (r) { return SG.teamLink(r.team, SG.teamLogo(r.team) + SG.esc(SG.teamFull(r.team)) + SG.apBadge(r.team)); }, value: function (r) { return r.team; } }
+      { key: "team", label: "Team", cls: "left team-col", type: "str", cell: function (r) { return SG.teamLink(r.team, SG.apBadge(r.team) + SG.teamLogo(r.team) + SG.esc(SG.teamFull(r.team))); }, value: function (r) { return r.team; } }
     ];
     if (hasDivisions) {
       columns.push({ key: "division", label: "Division", cls: "left", type: "str", cell: function (r) { return SG.esc(SG.DIVISIONS[r.team] || ""); }, value: function (r) { return SG.DIVISIONS[r.team] || ""; } });

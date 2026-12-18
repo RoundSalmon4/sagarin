@@ -407,8 +407,6 @@ SG.DIVISIONS = window.TeamDivisions || {};
   var TEAM_COLUMNS = [
     { key: "rank", label: "#", cls: "left", index: true },
     { key: "team", label: "Team", cls: "left", type: "str", cell: teamCell },
-    { key: "ap", label: "AP", cls: "left", type: "str", value: function (t) { return apSortKey(t.team); },
-      cell: function (t) { var r = SG.apRank(t.team); return r ? '<span class="ap-rank">' + r + "</span>" : '<span class="dim">-</span>'; } },
     { key: "conference", label: "Conference", cls: "left", type: "str" },
     { key: "w", label: "W", value: function (t) { return SG.espnW(t); } },
     { key: "l", label: "L", value: function (t) { return SG.espnL(t); } },
@@ -432,14 +430,8 @@ SG.DIVISIONS = window.TeamDivisions || {};
 
   function teamCell(t) {
     var badge = t.level === "AA" ? '<span class="level-badge aa">AA</span>' : '<span class="level-badge">A</span>';
-    var inner = SG.teamLogo(t.team) + '<span class="team-name">' + SG.esc(SG.teamFull(t.team)) + "</span>" + badge;
+    var inner = SG.apBadge(t.team) + SG.teamLogo(t.team) + '<span class="team-name">' + SG.esc(SG.teamFull(t.team)) + "</span>" + badge;
     return '<span class="team-cell">' + SG.teamLink(t.team, inner) + "</span>";
-  }
-
-  function apSortKey(name) {
-    var r = SG.apRank(name);
-    if (!r) return "\uffff";
-    return (r < 10 ? "00" : r < 100 ? "0" : "") + r;
   }
 
   // Keep the poll wording in step with whichever poll drives the site. The AP
@@ -862,7 +854,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
         var mark = null;
         marks.forEach(function (m) { if (m.team === r.team) mark = m.role; });
         html += '<tr' + (mark ? ' class="h2h-me"' : "") + '><td class="num">' + (i + 1) + '</td><td class="left">' +
-          SG.teamLink(r.team, SG.teamLogo(r.team) + SG.esc(SG.teamFull(r.team)) + SG.apBadge(r.team)) +
+          SG.teamLink(r.team, SG.apBadge(r.team) + SG.teamLogo(r.team) + SG.esc(SG.teamFull(r.team))) +
           (mark ? ' <span class="h2h-tag">' + SG.esc(mark) + "</span>" : "") +
           '</td><td class="num">' + SG.esc(SG.rec(r.ow, r.ol)) +
           '</td><td class="num">' + SG.esc(SG.rec(r.w, r.l)) + "</td></tr>";
@@ -920,7 +912,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
       }
     });
     var last = done.slice(-5).reverse();
-    var html = '<div class="h2h-last"><div class="h2h-last-title">' + SG.teamLogo(t.team) +
+    var html = '<div class="h2h-last"><div class="h2h-last-title">' + SG.apBadge(t.team) + SG.teamLogo(t.team) +
       SG.esc(SG.teamFull(t.team)) + " last 5</div>";
     if (!last.length) {
       html += '<p class="note">No completed games on file.</p>';
@@ -977,7 +969,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
   // Header cell for the comparison table: role, logo, name and rank badge.
   function teamHead(t, role) {
     return '<div class="h2h-head-role">' + SG.esc(role) + "</div>" +
-      '<div class="h2h-head-name">' + SG.teamLink(t.team, SG.teamLogo(t.team) + SG.esc(SG.teamFull(t.team)) + SG.apBadge(t.team)) + "</div>";
+      '<div class="h2h-head-name">' + SG.teamLink(t.team, SG.apBadge(t.team) + SG.teamLogo(t.team) + SG.esc(SG.teamFull(t.team))) + "</div>";
   }
 
   // Poll tables beside the projection: the committee rankings once the CFP

@@ -556,7 +556,7 @@
   // Team name with logo and poll badge, no link. Used by the schedule table.
   function teamPlain(name) {
     if (!name) return "";
-    return SG.teamLogo(name) + '<span class="team-name">' + SG.esc(SG.teamFull(name)) + "</span>" + SG.apBadge(name);
+    return SG.apBadge(name) + SG.teamLogo(name) + '<span class="team-name">' + SG.esc(SG.teamFull(name)) + "</span>";
   }
 
   // Card team: ranking badge, then the logo, then the short name, so the badge
