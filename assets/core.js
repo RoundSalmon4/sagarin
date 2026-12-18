@@ -318,7 +318,9 @@ SG.DIVISIONS = window.TeamDivisions || {};
       sort.dir = -sort.dir;
     } else {
       sort.key = key;
-      sort.dir = (col.type === "str") ? 1 : -1;
+      // A column can ask for a first-click direction. Rankings start at 1, so
+      // they sort ascending on the first click.
+      sort.dir = (col.defaultDir !== undefined) ? col.defaultDir : ((col.type === "str") ? 1 : -1);
     }
   };
 
@@ -414,6 +416,12 @@ SG.DIVISIONS = window.TeamDivisions || {};
 
   var TEAM_COLUMNS = [
     { key: "rank", label: "#", cls: "left", index: true },
+    { key: "poll", label: "AP", cls: "left poll-col", type: "num", defaultDir: 1,
+      value: function (t) { var r = SG.apRank(t.team); return (r === null || r === undefined) ? Infinity : r; },
+      cell: function (t) {
+        var r = SG.apRank(t.team);
+        return r ? '<span class="ap-badge">' + SG.esc(SG.rankLabel()) + " " + r + "</span>" : '<span class="dim">-</span>';
+      } },
     { key: "team", label: "Team", cls: "left", type: "str", cell: teamCell },
     { key: "conference", label: "Conference", cls: "left", type: "str" },
     { key: "w", label: "W", value: function (t) { return SG.espnW(t); } },
@@ -438,7 +446,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
 
   function teamCell(t) {
     var badge = t.level === "AA" ? '<span class="level-badge aa">AA</span>' : '<span class="level-badge">A</span>';
-    var inner = SG.apBadge(t.team) + SG.teamLogo(t.team) + '<span class="team-name">' + SG.esc(SG.teamFull(t.team)) + "</span>" + badge;
+    var inner = SG.teamLogo(t.team) + '<span class="team-name">' + SG.esc(SG.teamFull(t.team)) + "</span>" + badge;
     return '<span class="team-cell">' + SG.teamLink(t.team, inner) + "</span>";
   }
 
@@ -446,11 +454,9 @@ SG.DIVISIONS = window.TeamDivisions || {};
   // label becomes CFP once the committee rankings are posted.
   SG.syncRankLabels = function () {
     var label = SG.rankLabel();
-    TEAM_COLUMNS.forEach(function (c) { if (c.key === "ap") c.label = label; });
+    TEAM_COLUMNS.forEach(function (c) { if (c.key === "poll") c.label = label; });
     var scope = document.querySelector('.seg[data-scope="ap"]');
     if (scope) scope.textContent = label === "CFP" ? "CFP teams" : label + " Top 25";
-    var rankSel = document.getElementById("teamRankBy");
-    if (rankSel && rankSel.options.length > 1) rankSel.options[1].textContent = label + " rank";
   };
 
   SG.renderTeams = function () {
@@ -469,13 +475,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
     var cols = SG.rankLabel() === "CFP"
       ? TEAM_COLUMNS
       : TEAM_COLUMNS.filter(function (c) { return c.key !== "bcs"; });
-    // Extra sort key for the poll ranking, so the table can order by the
-    // AP/CFP rank without a duplicate column. Unranked teams sort last.
-    var sortCols = cols.concat([{
-      key: "poll",
-      value: function (t) { var r = SG.apRank(t.team); return (r === null || r === undefined) ? Infinity : r; }
-    }]);
-    var sorted = SG.sortRows(filtered, sortCols, SG.state.teamSort);
+    var sorted = SG.sortRows(filtered, cols, SG.state.teamSort);
     SG.buildHead(table, cols, SG.state.teamSort, function (key) {
       SG.toggleSort(SG.state.teamSort, key, cols);
       SG.renderTeams();
@@ -1385,10 +1385,6 @@ SG.DIVISIONS = window.TeamDivisions || {};
     });
     document.getElementById("teamGroup").addEventListener("change", function (e) {
       SG.state.teamGroup = e.target.value;
-      SG.renderTeams();
-    });
-    document.getElementById("teamRankBy").addEventListener("change", function (e) {
-      SG.state.teamSort = e.target.value === "poll" ? { key: "poll", dir: 1 } : { key: "rank", dir: 1 };
       SG.renderTeams();
     });
     document.getElementById("confLevel").addEventListener("change", function (e) {
