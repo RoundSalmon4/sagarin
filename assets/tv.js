@@ -560,11 +560,15 @@
     return SG.apBadge(name) + SG.teamLogo(name) + '<span class="team-name">' + SG.esc(SG.teamFull(name)) + "</span>";
   }
 
-  // Card team: ranking badge, then the logo, then the short name, so the badge
-  // is not wedged between the logo and the name.
+  // Card team: ranking badge, then the logo, then the short name. The badge is
+  // omitted entirely for unranked teams so no empty slot is left on the line.
   function teamCard(name) {
     if (!name) return "";
-    return SG.apBadge(name) + SG.teamLogo(name) + '<span class="team-name">' + SG.esc(SG.teamShort(name)) + "</span>";
+    var rank = SG.apRank ? SG.apRank(name) : null;
+    var badge = rank
+      ? '<span class="ap-badge">' + SG.esc(SG.rankLabel()) + " " + rank + "</span>"
+      : "";
+    return badge + SG.teamLogo(name) + '<span class="team-name">' + SG.esc(SG.teamShort(name)) + "</span>";
   }
 
   // Watch score colour, cold to hot. Stops are anchored so the common 35-75
