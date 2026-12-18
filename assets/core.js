@@ -15,12 +15,23 @@
   SG.TV_URL = "data/tv-games.json";
   SG.RESUME_URL = "data/resume-weights.json";
   SG.CFP_FIELDS_URL = "data/cfp-fields.json";
-  SG.SIM12_URL = "data/sim-12.json";
-  SG.SIM24_URL = "data/sim-24.json";
+  // [12-TEAM ONLY] The 12-team simulation file is loaded from
+  // "data/sim-12-<method>.json" in loadAll(). When the format is removed, drop
+  // that load and the sim12 fields in SG.state.
   SG.POLL_MS = 10 * 60 * 1000;
   SG.SIGMA = 15.5;
   SG.ALIAS = window.TeamAlias || {};
 SG.DIVISIONS = window.TeamDivisions || {};
+
+  // Playoff format catalog (assets/formats.js). Everything that branches on the
+  // 12- vs 24-team field reads the format from here so a format can be removed
+  // in one place.
+  SG.FORMATS = window.PlayoffFormats || null;
+  SG.DEFAULT_FORMAT = SG.FORMATS ? SG.FORMATS.default : "12";
+  SG.formatLabel = function (id) {
+    var f = SG.FORMATS && SG.FORMATS.get(id);
+    return f ? f.label : (id + " team");
+  };
 
   SG.state = {
     data: null,
@@ -185,6 +196,40 @@ SG.DIVISIONS = window.TeamDivisions || {};
   // Inline logo for a Sagarin team name.
   SG.teamLogo = function (name) {
     return SG.logoById(SG.logoId(name));
+  };
+
+  // Split a Sagarin name like "Central Florida(UCF)" into its full and short
+  // forms. Most names have no parenthetical, so both forms are the same.
+  function splitTeamName(name) {
+    var s = String(name || "");
+    var m = s.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+    return m ? { full: m[1].trim(), short: m[2].trim() } : { full: s, short: "" };
+  }
+
+  // Full display name with any parenthetical alias removed.
+  SG.teamFull = function (name) { return splitTeamName(name).full; };
+
+  // Short display name for tight spaces (cards): the parenthetical alias, else
+  // the ESPN location, else the full name.
+  SG.teamShort = function (name) {
+    var parts = splitTeamName(name);
+    if (parts.short) return parts.short;
+    var full = parts.full;
+    var et = SG.state.sagToEspn && SG.state.sagToEspn[name];
+    if (et) {
+      var loc = String(et.location || "").trim();
+      if (loc && loc.length <= full.length) return loc;
+      var abbr = String(et.abbreviation || "").trim();
+      if (abbr && abbr.length < full.length) return abbr;
+    }
+    return full;
+  };
+
+  // Wrap team content in a link that opens that team in the Record Predictor.
+  // Returns "" when there is no team name so callers can pass an empty string.
+  SG.teamLink = function (name, inner) {
+    if (!name) return inner || "";
+    return '<a class="team-link" href="#" data-team="' + SG.esc(name) + '">' + (inner === undefined ? SG.esc(name) : inner) + "</a>";
   };
 
   SG.rankLabel = function () {
@@ -387,7 +432,8 @@ SG.DIVISIONS = window.TeamDivisions || {};
 
   function teamCell(t) {
     var badge = t.level === "AA" ? '<span class="level-badge aa">AA</span>' : '<span class="level-badge">A</span>';
-    return '<span class="team-cell">' + SG.teamLogo(t.team) + '<span class="team-name">' + SG.esc(t.team) + "</span>" + badge + "</span>";
+    var inner = SG.teamLogo(t.team) + '<span class="team-name">' + SG.esc(SG.teamFull(t.team)) + "</span>" + badge;
+    return '<span class="team-cell">' + SG.teamLink(t.team, inner) + "</span>";
   }
 
   function apSortKey(name) {
@@ -539,7 +585,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
         ratingVal = t[method];
       }
       var displayRating = (ratingVal !== null && ratingVal !== undefined) ? SG.fmt(ratingVal) : "N/A";
-      return '<option value="' + SG.esc(t.team) + '">' + SG.esc(t.team) + " (" + displayRating + ")</option>";
+      return '<option value="' + SG.esc(t.team) + '">' + SG.esc(SG.teamFull(t.team)) + " (" + displayRating + ")</option>";
     }).join("");
     var a = document.getElementById("teamA");
     var b = document.getElementById("teamB");
@@ -662,7 +708,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
         }
         html += '<div class="h2h-proj-card">' +
           '<div class="h2h-proj-site">' + SG.esc(siteLabel) + "</div>" +
-          '<div class="h2h-proj-fav">' + SG.teamLogo(fav.team) + SG.esc(fav.team) + "</div>" +
+          '<div class="h2h-proj-fav">' + SG.teamLink(fav.team, SG.teamLogo(fav.team) + SG.esc(SG.teamFull(fav.team))) + "</div>" +
           '<div class="h2h-proj-margin">by ' + SG.fmt(Math.abs(s.spread), 1) +
           '<span class="h2h-proj-label">points</span></div>' +
           '<div class="h2h-proj-bar">' +
@@ -684,7 +730,8 @@ SG.DIVISIONS = window.TeamDivisions || {};
     if (methodNote) {
       methodNote.textContent =
         "Method: " + SG.methodLabel(method) + ". The home edge for this rating is " + SG.fmt(edge) +
-        " points, taken from the source page. Win chances come from a normal model with a standard deviation of " +
+        " points" + (method === "fpi" ? " (FPI's fixed edge)" : ", taken from the source page") +
+        ". Win chances come from a normal model with a standard deviation of " +
         SG.SIGMA + " points, so a bigger rating gap means a bigger spread of win chances.";
     }
 
@@ -700,8 +747,9 @@ SG.DIVISIONS = window.TeamDivisions || {};
         "and keeps the middle four. "
       : "";
     document.getElementById("matchupNote").textContent =
-      "Conference standings and last five from ESPN schedule data (real results). Overall record from Sagarin. " +
-      "Offense/defense = yards per game; points per game = scoring; bracket = national rank. " +
+      "Conference standings and last five from ESPN schedule data (real results). Overall record from the ESPN " +
+      "game data when available, otherwise Sagarin. " +
+      "Offense/defense = yards per game; points per game = scoring; the number in parentheses is the national rank. " +
       bcsNote + SG.methodLabel(method) + " rating shown above.";
   };
 
@@ -814,7 +862,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
         var mark = null;
         marks.forEach(function (m) { if (m.team === r.team) mark = m.role; });
         html += '<tr' + (mark ? ' class="h2h-me"' : "") + '><td class="num">' + (i + 1) + '</td><td class="left">' +
-          SG.teamLogo(r.team) + SG.esc(r.team) + SG.apBadge(r.team) +
+          SG.teamLink(r.team, SG.teamLogo(r.team) + SG.esc(SG.teamFull(r.team)) + SG.apBadge(r.team)) +
           (mark ? ' <span class="h2h-tag">' + SG.esc(mark) + "</span>" : "") +
           '</td><td class="num">' + SG.esc(SG.rec(r.ow, r.ol)) +
           '</td><td class="num">' + SG.esc(SG.rec(r.w, r.l)) + "</td></tr>";
@@ -873,7 +921,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
     });
     var last = done.slice(-5).reverse();
     var html = '<div class="h2h-last"><div class="h2h-last-title">' + SG.teamLogo(t.team) +
-      SG.esc(t.team) + " last 5</div>";
+      SG.esc(SG.teamFull(t.team)) + " last 5</div>";
     if (!last.length) {
       html += '<p class="note">No completed games on file.</p>';
     } else {
@@ -929,7 +977,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
   // Header cell for the comparison table: role, logo, name and rank badge.
   function teamHead(t, role) {
     return '<div class="h2h-head-role">' + SG.esc(role) + "</div>" +
-      '<div class="h2h-head-name">' + SG.teamLogo(t.team) + SG.esc(t.team) + SG.apBadge(t.team) + "</div>";
+      '<div class="h2h-head-name">' + SG.teamLink(t.team, SG.teamLogo(t.team) + SG.esc(SG.teamFull(t.team)) + SG.apBadge(t.team)) + "</div>";
   }
 
   // Poll tables beside the projection: the committee rankings once the CFP
@@ -1047,9 +1095,13 @@ SG.DIVISIONS = window.TeamDivisions || {};
       if (!g.completed || g.homeScore === null || g.awayScore === null) return;
       var h = espnIdToSag[g.homeId];
       var a = espnIdToSag[g.awayId];
-      if (!h || !a) return;
-      if (g.homeScore > g.awayScore) { ensure(h.team).w += 1; ensure(a.team).l += 1; }
-      else { ensure(a.team).w += 1; ensure(h.team).l += 1; }
+      // Count the game for whichever side is a rated team, even when the other
+      // side is not rated (FCS or non-D-I opponents). Dropping those games would
+      // understate the rated team's record.
+      if (!h && !a) return;
+      var hWin = g.homeScore > g.awayScore;
+      if (h) { if (hWin) ensure(h.team).w += 1; else ensure(h.team).l += 1; }
+      if (a) { if (hWin) ensure(a.team).l += 1; else ensure(a.team).w += 1; }
     });
     SG.state.espnRecord = rec;
 
@@ -1120,22 +1172,33 @@ SG.DIVISIONS = window.TeamDivisions || {};
   }
 
   function loadAll() {
+    // Optional files resolve to null when missing so one gap does not stop the
+    // page from loading.
+    function optional(url) { return loadJson(url).catch(function () { return null; }); }
+    var method = document.getElementById("playoffMethod")
+      ? document.getElementById("playoffMethod").value
+      : "predictor";
     return Promise.all([
       loadJson(SG.DATA_URL),
-      loadJson(SG.ESPN_DATA_URL).catch(function () { return null; }),
-      loadJson(SG.LOGOS_URL).catch(function () { return null; }),
-      loadJson(SG.AP_URL).catch(function () { return null; }),
-      loadJson(SG.BCS_URL).catch(function () { return null; }),
-      loadJson(SG.FPI_URL).catch(function () { return null; }),
-      loadJson(SG.TV_URL).catch(function () { return null; }),
-      loadJson(SG.RESUME_URL).catch(function () { return null; }),
-      loadJson(SG.CFP_FIELDS_URL).catch(function () { return null; }),
-      loadJson(SG.SIM12_URL).catch(function () { return null; }),
-      loadJson(SG.SIM24_URL).catch(function () { return null; }),
-      loadJson("data/sim-12-" + (document.getElementById("playoffMethod") ? document.getElementById("playoffMethod").value : "predictor") + ".json").catch(function () { return null; }),
-      loadJson("data/sim-24-" + (document.getElementById("playoffMethod") ? document.getElementById("playoffMethod").value : "predictor") + ".json").catch(function () { return null; })
+      optional(SG.ESPN_DATA_URL),
+      optional(SG.LOGOS_URL),
+      optional(SG.AP_URL),
+      optional(SG.BCS_URL),
+      optional(SG.FPI_URL),
+      optional(SG.TV_URL),
+      optional(SG.RESUME_URL),
+      optional(SG.CFP_FIELDS_URL),
+      optional("data/sim-12-" + method + ".json"),
+      optional("data/sim-24-" + method + ".json")
     ]).then(function (res) {
-      return { data: res[0], espn: res[1], logos: res[2], ap: res[3], bcs: res[4], fpi: res[5], tv: res[6], resume: res[7], cfpFields: res[8], sim12: res[9], sim24: res[10], sim12Method: res[11], sim24Method: res[12] };
+      return {
+        data: res[0], espn: res[1], logos: res[2], ap: res[3], bcs: res[4],
+        fpi: res[5], tv: res[6], resume: res[7], cfpFields: res[8],
+        // sim12/sim24 are the legacy monolithic files and are no longer
+        // fetched; keep the keys so existing readers do not break.
+        sim12: null, sim24: null,
+        sim12Method: res[9], sim24Method: res[10]
+      };
     });
   }
 
@@ -1287,6 +1350,18 @@ SG.DIVISIONS = window.TeamDivisions || {};
     SG.$$(".tab").forEach(function (t) {
       t.addEventListener("click", function () { SG.switchTab(t.dataset.tab); });
     });
+
+    // Any clickable team name opens that team in the Record Predictor. Use
+    // capture so it wins over the surrounding card or row handlers.
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest ? e.target.closest(".team-link") : null;
+      if (!el) return;
+      var name = el.getAttribute("data-team");
+      if (!name) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (SG.openRecordPredictor) SG.openRecordPredictor(name);
+    }, true);
 
     document.getElementById("teamSearch").addEventListener("input", function (e) {
       SG.state.teamSearch = e.target.value;

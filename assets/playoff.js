@@ -1,7 +1,12 @@
 /* Playoff predictor: projected CFP field. Conference champions come from real
    conference standings built from the prefetched ESPN games. Draws either the
    current 12-team bracket or the proposed 24-team bracket, seeds only by
-   default with an option to show predicted results. */
+   default with an option to show predicted results.
+
+   Format handling: the list of supported formats lives in assets/formats.js
+   (SG.FORMATS). Code that only applies to the 12-team field is tagged
+   "[12-TEAM ONLY]" so it can be deleted in one pass. See
+   docs/removing-a-playoff-format.md for the full checklist. */
 (function () {
   "use strict";
   var SG = window.SG;
@@ -27,7 +32,7 @@
     if (typeof weights.championBonus === "number") AT_LARGE_CHAMPION_BONUS = weights.championBonus;
   }
 
-  var view = { format: "12", method: "predictor", bracketMode: "seeds", field: null, sim: { "12": null, "24": null }, simBusy: false, fieldSort: { key: "seed", dir: 1 } };
+  var view = { format: SG.DEFAULT_FORMAT || "12", method: "predictor", bracketMode: "seeds", field: null, sim: { "12": null, "24": null }, simBusy: false, fieldSort: { key: "seed", dir: 1 } };
 
   function mergeConf(c) {
     if (c === "SUN BELT EAST" || c === "SUN BELT WEST") return "SUN BELT";
@@ -91,6 +96,7 @@
     return rec;
   }
 
+  // [12-TEAM ONLY] Conference title game outcomes feed the 12-team field only.
   // Title-game outcome for every FBS conference. Once the game is played, use
   // the real winner and score. Before then, project from the regular-season
   // records (deterministic for the live projection, stochastic for the sim).
@@ -131,6 +137,7 @@
     return out;
   }
 
+  // [12-TEAM ONLY] Conference title games are a 12-team field input.
   // Find conference title games from the shared schedule helper. Uses the real
   // scheduled matchup when one exists, completed or not, so the title game shown
   // matches what was actually played instead of the model's top-2 projection.
@@ -149,6 +156,7 @@
     return { matchups: matchups, gameIds: gameIds };
   }
 
+  // [12-TEAM ONLY] Title games count for overall W-L, not conference W-L.
   // Return a flat set of game IDs for conference title games. ESPN counts these
   // in overall W-L but never in conference W-L, so callers skip them for
   // conference standings only.
@@ -195,6 +203,7 @@
     return cwp * 1e6 + owp * 1e3 + (getTeamMethodScore(team, method) || 0);
   }
 
+  // [12-TEAM ONLY] Neutral-site title-game sites for the 12-team field.
   // Conference title games that are played at a neutral site get no home edge.
   // Every other FBS title game is hosted by the higher seed, so that team gets
   // the edge. (2026: ACC, SEC, Big Ten, Big 12 and MAC are neutral; the American,
@@ -244,6 +253,7 @@
     return { conf: conf, a: top, b: second, neutral: neutral, spread: spread, p: p, winner: p >= 0.5 ? top : second };
   }
 
+  // [12-TEAM ONLY] Projected conference title games for the CCG board.
   function ccgMatchups(method) {
     var order = conferenceOrder(method);
     var ccgMap = getActualCcgs().matchups;
@@ -287,8 +297,9 @@
     var is12 = Number(format) === 12;
     var champs = {};
 
-    // The 12-team CFP keeps conference title games (ccgs); the proposed 24-team
-    // field drops them, so its champions are the regular-season winners.
+    // [12-TEAM ONLY] The 12-team CFP keeps conference title games (ccgs); the
+    // proposed 24-team field drops them, so its champions are the regular-season
+    // winners.
     if (is12 && ccgs) {
       Object.keys(ccgs).forEach(function (c) { champs[c] = ccgs[c].winner; });
     } else {
@@ -396,6 +407,9 @@
     return { seeds: seeds, bid: bid, atLarge: challengers };
   }
 
+  // [12-TEAM ONLY] The committee's published field. When the 12-team format is
+  // dropped, generalize this to read the format's field (and drop the
+  // `Number(format) !== 12` guard).
   // The committee's actual field, once published, should drive the 12-team
   // bracket instead of a projection. Map the stored seed order to the current
   // team objects so ratings, logos and records stay live. Returns null until
@@ -458,6 +472,7 @@
 
   function runOnce(seeds, format, method, stochastic) {
     var semis, finals, champion, rounds;
+    // [12-TEAM ONLY] 12-team bracket: 5-12 play round one, 1-4 get byes.
     if (Number(format) === 12) {
       var r1 = [
         play(S(seeds, 8), S(seeds, 9), 8, method, stochastic),
@@ -525,6 +540,36 @@
     };
   }
 
+  // Furthest round each team actually reached in one simulated bracket, keyed
+  // by team name. Used by the Sim Deep Dive so its round cards reflect real
+  // results instead of the seed's expected round.
+  function reachedFromResult(result, format) {
+    var rounds = result.rounds || [];
+    var n = rounds.length;
+    var map = {};
+    for (var idx = n - 1; idx >= 0; idx--) {
+      var fromEnd = (n - 1) - idx;
+      var tag = fromEnd === 0 ? "final" : fromEnd === 1 ? "semi" : fromEnd === 2 ? "quarter" : fromEnd === 3 ? "round2" : "round1";
+      (rounds[idx].games || []).forEach(function (gm) {
+        [[gm.a], [gm.b]].forEach(function (pair) {
+          var side = pair[0];
+          if (!side || !side.team) return;
+          var name = side.team.team;
+          if (map[name]) return; // later rounds are recorded first
+          var isWinner = gm.winner && side.seed === gm.winner.seed;
+          var t;
+          if (tag === "final") t = isWinner ? "champion" : "runnerup";
+          else if (tag === "semi") t = "final4";
+          else if (tag === "quarter") t = "elite8";
+          else if (tag === "round2") t = "round16";
+          else t = (Number(format) === 24 ? "round32" : "round16");
+          map[name] = t;
+        });
+      });
+    }
+    return map;
+  }
+
   // ---- static (seeds-only) bracket ----
 
   function T(seeds, n) { return { seed: n, team: seeds[n] }; }
@@ -532,6 +577,7 @@
   function sg(a, b, homeSeed) { return { a: a, b: b, home: homeSeed, neutral: homeSeed === null }; }
 
   function staticBracket(seeds, format) {
+    // [12-TEAM ONLY] Seed-only 12-team bracket.
     if (Number(format) === 12) {
       var r1 = [sg(T(seeds, 8), T(seeds, 9), 8), sg(T(seeds, 5), T(seeds, 12), 5), sg(T(seeds, 7), T(seeds, 10), 7), sg(T(seeds, 6), T(seeds, 11), 6)];
       var qf = [sg(T(seeds, 1), L("8/9"), null), sg(T(seeds, 4), L("5/12"), null), sg(T(seeds, 2), L("7/10"), null), sg(T(seeds, 3), L("6/11"), null)];
@@ -571,9 +617,11 @@
   function entrantRow(desc, pct, showResults, isWinner) {
     var seed = desc.seed !== undefined && desc.seed !== null ? "#" + desc.seed : "";
     var name = desc.team ? desc.team.team : (desc.label || "");
+    var shown = desc.team ? SG.teamFull(name) : name;
     var logo = desc.team ? SG.teamLogo(desc.team.team) : "";
+    var nameHtml = desc.team ? SG.teamLink(desc.team.team, '<span class="name">' + SG.esc(shown) + "</span>") : '<span class="name">' + SG.esc(shown) + "</span>";
     var cls = "game-team" + (showResults && isWinner ? " winner" : "");
-    return '<div class="' + cls + '"><span class="seed">' + seed + "</span>" + logo + '<span class="name">' + SG.esc(name) + '</span><span class="score">' +
+    return '<div class="' + cls + '"><span class="seed">' + seed + "</span>" + logo + nameHtml + '<span class="score">' +
       (showResults && pct !== null && pct !== undefined ? (pct * 100).toFixed(0) + "%" : "") + "</span></div>";
   }
 
@@ -609,7 +657,7 @@
     var columns = [
       { key: "seed", label: "#", cls: "left seed-col" },
       { key: "team", label: "Team", cls: "left team-col", type: "str",
-        cell: function (r) { return SG.teamLogo(r.team) + SG.esc(r.team) + SG.apBadge(r.team); } },
+        cell: function (r) { return SG.teamLink(r.team, SG.teamLogo(r.team) + SG.esc(SG.teamFull(r.team)) + SG.apBadge(r.team)); } },
       { key: "conf", label: "Conference", cls: "left conf-col", type: "str" },
       { key: "now", label: "Now", cls: "left now-col", cell: function (r) { return SG.esc(r.now); }, value: function (r) { return r.nowV; } },
       { key: "proj", label: "Projected", cls: "left proj-col", cell: function (r) { return SG.esc(r.proj); }, value: function (r) { return r.projV; } },
@@ -658,20 +706,22 @@
 
   function ccgTeam(t, isWinner, method, showResults, pct, score) {
     var ratingVal;
+    var who = SG.teamLink(t.team, SG.teamLogo(t.team) + SG.esc(SG.teamFull(t.team)) + SG.apBadge(t.team));
     if (method === "fpi") {
       var f = SG.fpiOf && SG.fpiOf(t.team);
-      if (!f) return '<div class="ccg-team' + (showResults && isWinner ? " winner" : "") + '">' + SG.teamLogo(t.team) +
-        SG.esc(t.team) + SG.apBadge(t.team) + (score !== null && score !== undefined ? '<span class="ccg-score">' + score + "</span>" : "") + '<span class="ccg-proj">N/A</span></div>';
+      if (!f) return '<div class="ccg-team' + (showResults && isWinner ? " winner" : "") + '">' + who +
+        (score !== null && score !== undefined ? '<span class="ccg-score">' + score + "</span>" : "") + '<span class="ccg-proj">N/A</span></div>';
       ratingVal = f.score;
     } else {
       ratingVal = t[method] || 0;
     }
-    return '<div class="ccg-team' + (showResults && isWinner ? " winner" : "") + '">' + SG.teamLogo(t.team) +
-      SG.esc(t.team) + SG.apBadge(t.team) + (score !== null && score !== undefined ? '<span class="ccg-score">' + score + "</span>" : "") + '<span class="ccg-proj">' + SG.fmt(ratingVal) +
+    return '<div class="ccg-team' + (showResults && isWinner ? " winner" : "") + '">' + who +
+      (score !== null && score !== undefined ? '<span class="ccg-score">' + score + "</span>" : "") + '<span class="ccg-proj">' + SG.fmt(ratingVal) +
       (showResults && pct !== null && pct !== undefined ? ' <span class="ccg-pct">' + (pct * 100).toFixed(0) + "%</span>" : "") +
       "</span></div>";
   }
 
+  // [12-TEAM ONLY] Renders the "Projected conference championships" board.
   function renderCcg(matchups, showResults) {
     var box = document.getElementById("ccgBoard");
     if (!box) return;
@@ -847,51 +897,25 @@
     document.getElementById("playoffNote").textContent =
       "Model projection from " + sourceLabel + " ratings. " + standingsNote + " " +
       (Number(view.format) === 12
-        ? "12-team (2026 rules): the ACC, Big 12, Big Ten and SEC champions, the highest Group of 6 team, and the best remaining resumes to fill 12 (Notre Dame gets a bid when it ranks in the top 12); the field seeds 1-12 on the resume score, the top four get byes and seeds 5-8 host seeds 9-12."
+        ? "12-team (2026 rules): the ACC, Big 12, Big Ten and SEC champions, the highest Group of 6 team, and the best remaining resumes to fill 12 (Notre Dame gets a bid when it ranks in the top 12); " +
+          (fieldIsActual
+            ? "the field and seeds are the CFP committee's; the top four get byes and seeds 5-8 host seeds 9-12."
+            : "the field seeds 1-12 on the resume score, the top four get byes and seeds 5-8 host seeds 9-12.")
         : "24-team (proposed 2027): 19 at-large, the four Power 4 regular-season champions, and the highest Group of 6 team; the field seeds 1-24 on the resume score, with seeds 1-8 earning a bye and a home game and seeds 9-16 hosting the first round.") +
-      " The G6 spot, the at-large spots and the seeds all use a resume score: " + weightLabel + " rating minus " +
+      " In the projection model, the G6 spot, the at-large spots and the seeds use a resume score: " + weightLabel + " rating minus " +
       AT_LARGE_LOSS_PENALTY + " points per projected loss plus " + AT_LARGE_SOS_WEIGHT +
       " points for every point the schedule sits above the FBS average" + scheduleNote + ", plus " +
       AT_LARGE_CHAMPION_BONUS + " points for a team projected to win its conference, so a weak schedule cannot hide behind a record and a conference title counts for something." + fitNote +
       " The projected field table shows the selected " + weightLabel + " rating for each team. " +
       (fieldIsActual
-        ? "Note: the field is set by the CFP committee, so there is no bubble. The bracket is deterministic (predicted results); the client simulation uses 20,000 runs per click. "
-        : "Note: the bracket is deterministic (predicted results); the bubble table uses 100,000 simulated seasons from the server for a stable answer per method; the client simulation uses 20,000 runs per click. The field uses the resume score (including schedule weight) to determine who makes the deterministic field. ") + fpiHomeEdgeNote +
+        ? "Note: the field is set by the CFP committee, so there is no bubble. The bracket plays out a single predicted result (no randomness); the client simulation uses 20,000 runs per click. "
+        : "Note: the bracket plays out a single predicted result (no randomness); the bubble table uses 100,000 simulated seasons from the server for a stable answer per method; the client simulation uses 20,000 runs per click. The field uses the resume score (including schedule weight) to decide who makes the predicted field. ") + fpiHomeEdgeNote +
       "Disclaimer: These models use predictive ratings (team strength) for field selection. Predictive ratings overvalue talent and undervalue on-field performance. The schedule weight is an attempt to mitigate this but can only do so much, as the ratings are the foundation of the model.";
     // Sim results come from a client-computed run (computeSim). With no run yet,
     // renderSim shows nothing; the bubble table separately shows the stable
     // run-sim.yml server data for the predictor method.
+    // renderSim attaches the sim block expand/collapse handlers itself.
     renderSim(view.sim[view.format]);
-
-    // Attach expand/collapse handlers for sim blocks
-    SG.$$(".sim-more-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var block = document.getElementById(btn.getAttribute("data-target"));
-        if (!block) return;
-        var list = block.querySelector(".sim-list");
-        var dataEl = block.querySelector(".sim-full-data");
-        var expanded = btn.getAttribute("data-expanded") === "true";
-        if (expanded) {
-          // Collapse - show only first 14
-          var max = Math.max.apply(null, 
-            Array.from(list.children).map(function (r) {
-              var w = parseFloat(r.querySelector(".bar-fill").style.width) || 0;
-              return w;
-            })) || 1;
-          // Re-render initial 14
-          var initialData = Array.from(list.children).slice(0, 14);
-          // Actually simpler: re-render from stored data
-          var fullData = JSON.parse(dataEl.textContent);
-          var initialDataFull = JSON.parse(JSON.stringify(fullData)).slice(0, 14); // Not right approach
-        } else {
-          // Expand - show all
-          var fullData = JSON.parse(dataEl.textContent);
-          var allData = Array.from(list.children).map(function (r) { return r; }); // existing rows
-          // We need to combine initial rows with remaining
-          // Better approach: store initial data separately
-        }
-      });
-    });
   }
 
   function renderBubble() {
@@ -952,7 +976,7 @@
       var nowW = team ? SG.espnW(team) : 0, nowL = team ? SG.espnL(team) : 0;
       var nowCW = team ? SG.espnConfW(team) : 0, nowCL = team ? SG.espnConfL(team) : 0;
       var now = SG.rec(nowW, nowL) + (nowCW > 0 || nowCL > 0 ? " (" + SG.rec(nowCW, nowCL) + ")" : "");
-      return '<tr><td class="left seed-col">' + (idx + 1) + '</td><td class="left team-col">' + SG.teamLogo(r.name) + SG.esc(r.name) + SG.apBadge(r.name) + '</td><td class="left conf-col">' + SG.esc(conf) + '</td><td class="left now-col">' + SG.esc(now) + '</td><td class="left proj-col">' + (r.pct * 100).toFixed(1) + '%</td><td class="rating-col">' + SG.esc(String(rating)) + '</td><td class="left bid-col">' + r.c.toLocaleString() + '</td></tr>';
+      return '<tr><td class="left seed-col">' + (idx + 1) + '</td><td class="left team-col">' + SG.teamLink(r.name, SG.teamLogo(r.name) + SG.esc(SG.teamFull(r.name)) + SG.apBadge(r.name)) + '</td><td class="left conf-col">' + SG.esc(conf) + '</td><td class="left now-col">' + SG.esc(now) + '</td><td class="left proj-col">' + (r.pct * 100).toFixed(1) + '%</td><td class="rating-col">' + SG.esc(String(rating)) + '</td><td class="left bid-col">' + r.c.toLocaleString() + '</td></tr>';
     }).join("");
     var moreHtml = '';
     if (remaining.length > 0) {
@@ -964,7 +988,7 @@
           var nowW = team ? SG.espnW(team) : 0, nowL = team ? SG.espnL(team) : 0;
           var nowCW = team ? SG.espnConfW(team) : 0, nowCL = team ? SG.espnConfL(team) : 0;
           var now = SG.rec(nowW, nowL) + (nowCW > 0 || nowCL > 0 ? " (" + SG.rec(nowCW, nowCL) + ")" : "");
-          return '<tr><td class="left seed-col">' + (idx + DEFAULT_SHOW + 1) + '</td><td class="left team-col">' + SG.teamLogo(r.name) + SG.esc(r.name) + SG.apBadge(r.name) + '</td><td class="left conf-col">' + SG.esc(conf) + '</td><td class="left now-col">' + SG.esc(now) + '</td><td class="left proj-col">' + (r.pct * 100).toFixed(1) + '%</td><td class="rating-col">' + SG.esc(String(rating)) + '</td><td class="left bid-col">' + r.c.toLocaleString() + '</td></tr>';
+          return '<tr><td class="left seed-col">' + (idx + DEFAULT_SHOW + 1) + '</td><td class="left team-col">' + SG.teamLink(r.name, SG.teamLogo(r.name) + SG.esc(SG.teamFull(r.name)) + SG.apBadge(r.name)) + '</td><td class="left conf-col">' + SG.esc(conf) + '</td><td class="left now-col">' + SG.esc(now) + '</td><td class="left proj-col">' + (r.pct * 100).toFixed(1) + '%</td><td class="rating-col">' + SG.esc(String(rating)) + '</td><td class="left bid-col">' + r.c.toLocaleString() + '</td></tr>';
         }).join("") + '</tbody>' +
         '<div class="bubble-more-wrap"><button type="button" class="bubble-more-btn" data-target="bubble-more-' + fmt + '" data-expanded="false">Show more</button></div>';
     }
@@ -1003,9 +1027,13 @@
     // ESPN counts conference title games in overall W-L but not conference W-L.
     var ccgGameIds = getCcgGameIds();
     ((SG.state.espn && SG.state.espn.games) || []).forEach(function (g) {
+      var completed = g.completed && g.homeScore !== null && g.awayScore !== null;
+      // Match projectedRecords: unplayed postseason games are not projected, so
+      // the simulated field is decided on the regular season only.
+      if (!completed && g.seasonType === 3) return;
       var h = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
       var a = SG.state.espnIdToSag && SG.state.espnIdToSag[g.awayId];
-      if (g.completed && g.homeScore !== null && g.awayScore !== null) {
+      if (completed) {
         var hWin = g.homeScore > g.awayScore;
         if (h && a) {
           var sameConf = confOf[h.team] && confOf[a.team] && confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND.";
@@ -1074,7 +1102,11 @@
         fieldRecords[ft] = regRec[ft] || { cw: 0, cl: 0, ow: 0, ol: 0 };
       }
       var confChamps = ccgs ? Object.keys(ccgs).map(function (c) { return { conf: c, champ: ccgs[c].winner.team }; }) : [];
-      debugRuns.push({ run: i, field: fieldTeams, champion: c, confChamps: confChamps, records: fieldRecords });
+      debugRuns.push({
+        run: i, field: fieldTeams, champion: c,
+        confChamps: confChamps, records: fieldRecords,
+        reached: reachedFromResult(r, format)
+      });
     }
     var result = { n: SIMS, field: fieldCount, champ: champCount, debugRuns: debugRuns };
     return result;

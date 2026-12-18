@@ -545,6 +545,7 @@
     var selects = document.querySelectorAll(".simdeep-round-reached");
     var is12 = format === "12";
 
+    // [12-TEAM ONLY] Round options for the 12-team field (no Round of 32).
     var options12 = [
       { value: "champion", label: "Champion" },
       { value: "runnerup", label: "Runner-up" },
@@ -908,10 +909,10 @@
       var format = (SG.state.modules.playoff && SG.state.modules.playoff.view) ? SG.state.modules.playoff.view.format : "12";
       var targetTeam = filter.team || filter.champion;
       if (targetTeam) {
-        var reached = roundReachedForTeam(run, targetTeam, format);
+        var reached = teamReached(run, targetTeam, format);
         if (!roundReachedMatch(reached, filter.roundReached)) return false;
       } else {
-        var hasRoundMatch = run.field.some(function (f) { return roundReachedMatch(roundReachedForTeam(run, f.team, format), filter.roundReached); });
+        var hasRoundMatch = run.field.some(function (f) { return roundReachedMatch(teamReached(run, f.team, format), filter.roundReached); });
         if (!hasRoundMatch) return false;
       }
     }
@@ -950,6 +951,7 @@
     if (!entry) return "missed";
     if (run.champion === team) return "champion";
     var seed = entry.seed || 99;
+    // [12-TEAM ONLY] 12-team seed to round mapping.
     if (format === "12") {
       if (seed <= 4) return "elite8";  // quarters
       if (seed <= 12) return "round16"; // first round
@@ -961,15 +963,18 @@
     return "madefield";
   }
 
+  // The furthest round a team reached in this run. Prefer the value recorded by
+  // the simulation; fall back to the seed-based estimate for older runs.
+  function teamReached(run, teamName, format) {
+    if (run.reached && run.reached[teamName]) return run.reached[teamName];
+    return roundReachedForTeam(run, teamName, format);
+  }
+
+  // Rank each stage so "reached target" means "at least that stage".
+  var ROUND_RANK = { missed: 0, madefield: 1, round32: 2, round16: 3, elite8: 4, final4: 5, runnerup: 6, champion: 7 };
   function roundReachedMatch(reached, target) {
-    if (target === "champion") return reached === "champion";
-    if (target === "runnerup") return reached === "champion"; // can't determine runner-up easily
-    if (target === "final4") return ["champion", "runnerup", "final4", "elite8"].indexOf(reached) !== -1;
-    if (target === "elite8") return ["champion", "runnerup", "final4", "elite8"].indexOf(reached) !== -1;
-    if (target === "round16") return ["champion", "runnerup", "final4", "elite8", "round16", "round32"].indexOf(reached) !== -1;
-    if (target === "round32") return ["champion", "runnerup", "final4", "elite8", "round16", "round32"].indexOf(reached) !== -1;
-    if (target === "madefield") return reached !== "missed";
-    return false;
+    if (!(target in ROUND_RANK)) return false;
+    return (ROUND_RANK[reached] || 0) >= ROUND_RANK[target];
   }
 
   function renderResults(runs, totalSims) {
@@ -997,7 +1002,8 @@
     // Aggregate identical results and sort by frequency
     var groups = {};
     runs.forEach(function (run) {
-      var key = (run.champion || "") + "|" + run.confChamps.map(function (c) { return c.conf + ":" + c.champ; }).sort().join(";") + "|" + run.field.slice(0, 12).map(function (f) { return f.team + ":" + f.bid; }).join(";");
+      var fieldSize = currentFormat() === "24" ? 24 : 12;
+      var key = (run.champion || "") + "|" + run.confChamps.map(function (c) { return c.conf + ":" + c.champ; }).sort().join(";") + "|" + run.field.slice(0, fieldSize).map(function (f) { return f.team + ":" + f.bid; }).join(";");
       if (!groups[key]) groups[key] = { count: 0, run: run, pct: 0 };
       groups[key].count++;
     });
@@ -1375,8 +1381,8 @@
           championCount++;
           roundCounts.champion++;
         } else {
-          var format = (SG.state.modules.playoff && SG.state.modules.playoff.view) ? SG.state.modules.playoff.view.format : "12";
-          var reached = roundReachedForTeam(run, teamName, format);
+          var reached = teamReached(run, teamName,
+            (SG.state.modules.playoff && SG.state.modules.playoff.view) ? SG.state.modules.playoff.view.format : "12");
           roundCounts[reached] = (roundCounts[reached] || 0) + 1;
         }
       } else {
@@ -1425,6 +1431,7 @@
     var is12 = format === "12";
 
     // Round reached - compact cards (format-specific)
+    // [12-TEAM ONLY] Round order without the Round of 32.
     var roundOrder12 = [
       { key: "champion", label: "Champion", color: "var(--good)" },
       { key: "runnerup", label: "Runner-up", color: "var(--accent)" },

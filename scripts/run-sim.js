@@ -141,14 +141,17 @@ function applyResult(rec, confOf, h, a, hWin) {
   if (a) { var ra = getRec(rec, a.team); ra.ow += hWin ? 0 : 1; ra.ol += hWin ? 1 : 0; if (same) { ra.cw += hWin ? 0 : 1; ra.cl += hWin ? 1 : 0; } }
 }
 
-function loadResumeWeights(resume) {
+function loadResumeWeights(resume, method) {
   var lossPenalty = AT_LARGE_LOSS_PENALTY;
   var sosWeight = AT_LARGE_SOS_WEIGHT;
   var championBonus = AT_LARGE_CHAMPION_BONUS;
-  if (resume) {
-    if (typeof resume.lossPenalty === "number") lossPenalty = resume.lossPenalty;
-    if (typeof resume.sosWeight === "number") sosWeight = resume.sosWeight;
-    if (typeof resume.championBonus === "number") championBonus = resume.championBonus;
+  // Mirror the browser: method-specific weights win, including FPI, whose
+  // smaller rating scale uses its own fit.
+  var src = resume && resume.byMethod && resume.byMethod[method] ? resume.byMethod[method] : resume;
+  if (src) {
+    if (typeof src.lossPenalty === "number") lossPenalty = src.lossPenalty;
+    if (typeof src.sosWeight === "number") sosWeight = src.sosWeight;
+    if (typeof src.championBonus === "number") championBonus = src.championBonus;
   }
   return { lossPenalty, sosWeight, championBonus };
 }
@@ -328,9 +331,12 @@ function simContext(teams, espnGames, espnIdToSag, method, homeEdge) {
   // ESPN counts conference title games in overall W-L but not conference W-L.
   var ccgGameIds = getCcgGameIds(espnGames, espnIdToSag, teams);
   espnGames.forEach(function (g) {
+    var completed = g.completed && g.homeScore !== null && g.awayScore !== null;
+    // Match projectedRecords: unplayed postseason games are not projected.
+    if (!completed && g.seasonType === 3) return;
     var h = espnIdToSag[g.homeId];
     var a = espnIdToSag[g.awayId];
-    if (g.completed && g.homeScore !== null && g.awayScore !== null) {
+    if (completed) {
       var hWin = g.homeScore > g.awayScore;
       if (h && a) {
         var sameConf = confOf[h.team] && confOf[a.team] && confOf[h.team] === confOf[a.team] && confOf[h.team] !== "I-A IND.";
@@ -372,7 +378,7 @@ function computeSim(format, method, ratings, espnGames, espnIdToSag, resume, hom
       t.fpi = f ? f.score : 0;
     });
   }
-  var resumeWeights = loadResumeWeights(resume);
+  var resumeWeights = loadResumeWeights(resume, method);
   var ctx = simContext(teams, espnGames, espnIdToSag, method, homeEdge);
   var fieldCount = {}, champCount = {};
   // Build actual CCG matchups, completed or not, from the schedule.

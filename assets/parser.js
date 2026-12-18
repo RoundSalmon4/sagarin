@@ -230,15 +230,30 @@
     };
   }
 
+  // The daily prediction rows print a one-letter site marker (N or C) in the
+  // column just before the favorite's name, then the usual "@" (home/closeby)
+  // or "n" (neutral) marker. The letter is not part of the team name, so pull
+  // the markers off and keep only the name.
+  function splitSite(raw) {
+    var s = String(raw == null ? "" : raw).trim();
+    var home = false, neutral = false;
+    if (/^[A-Z](?=\s|@)/.test(s)) s = s.slice(1).trim();
+    if (s.charAt(0) === "@") { home = true; s = s.slice(1).trim(); }
+    else if (/^n\b/.test(s)) { neutral = true; s = s.replace(/^n\s*/, ""); }
+    return { name: s, home: home, neutral: neutral };
+  }
+
   function parsePrediction(line) {
     var m = PRED_RE.exec(line);
     if (!m) return null;
-    var favHome = m[2];
-    var dogHome = m[9];
-    var favorite = m[3].trim();
-    var underdog = m[10].trim();
+    var fav = splitSite(m[3]);
+    var dog = splitSite(m[10]);
+    var favorite = fav.name;
+    var underdog = dog.name;
     if (!favorite || !underdog) return null;
-    var neutral = favHome === "n" || dogHome === "n";
+    var favHome = m[2] === "@" || fav.home;
+    var dogHome = m[9] === "@" || dog.home;
+    var neutral = m[2] === "n" || m[9] === "n" || fav.neutral || dog.neutral;
     return {
       num: parseInt10(m[1]),
       favorite: favorite,
@@ -264,12 +279,14 @@
   function parseEigen(line) {
     var m = EIGEN_RE.exec(line);
     if (!m) return null;
-    var favHome = m[2];
-    var dogHome = m[7];
-    var favorite = m[3].trim();
-    var underdog = m[8].trim();
+    var fav = splitSite(m[3]);
+    var dog = splitSite(m[8]);
+    var favorite = fav.name;
+    var underdog = dog.name;
     if (!favorite || !underdog) return null;
-    var neutral = favHome === "n" || dogHome === "n";
+    var favHome = m[2] === "@" || fav.home;
+    var dogHome = m[7] === "@" || dog.home;
+    var neutral = m[2] === "n" || m[7] === "n" || fav.neutral || dog.neutral;
     return {
       num: parseInt10(m[1]),
       favorite: favorite,

@@ -68,10 +68,14 @@
     var byTeam = {};
     SG.state.data.teams.forEach(function (t) { byTeam[t.team] = t; });
 
-    // The 12-team field for watch scoring comes from the predictor simulation.
-    // Method-specific sim data is loaded into sim12Method (data/sim-12-predictor.json),
-    // since the old monolithic data/sim-12.json no longer exists.
-    var sim = SG.state.sim12Method || SG.state.sim12;
+    // Watch scoring reads the simulation for the default playoff format. With
+    // the 12-team format removed from assets/formats.js this automatically
+    // switches to the 24-team sim (method-specific files, e.g.
+    // data/sim-12-predictor.json).
+    var watchFormat = SG.DEFAULT_FORMAT || "12";
+    var sim = watchFormat === "12"
+      ? (SG.state.sim12Method || SG.state.sim12)
+      : (SG.state.sim24Method || SG.state.sim24);
     if (sim && sim.field && sim.n) {
       Object.keys(sim.field).forEach(function (name) {
         if (byTeam[name]) ctx.prob[name] = sim.field[name] / sim.n;
@@ -140,7 +144,7 @@
         }
       });
     }
-    // Playoff first-round matchups from the deterministic 12-team field
+    // [12-TEAM ONLY] Playoff first-round matchups from the 12-team field.
     var playoffSet = {};
     var pf = SG.playoffField ? SG.playoffField(12, METHOD) : null;
     if (pf && pf.seeds) {
@@ -155,6 +159,7 @@
     // Once the committee's field is published, record which teams are in it and
     // the top four. Postseason tags should come from this, not from the stale
     // simulation field.
+    // [12-TEAM ONLY] The published CFP field is a 12-team concept.
     ctx.actualField = null;
     var fields = SG.state.cfpFields;
     var season = SG.state.data && SG.state.data.meta && SG.state.data.meta.season;
@@ -189,7 +194,9 @@
   //   - team quality 0.15, combined Sagarin rating.
   //   - rivalry 0.10. Rivalry nudges outcomes only slightly (favorites win about
   //     3.6 points less often, Cox et al. 2026) and the market mostly prices it.
-  // For non-CCG-implication games, weights renormalize to 100% (divide by 0.85).
+  // The score is divided by the sum of the weights that apply to the game, so
+  // it always lands on a 0-100 scale. Games without CCG implications drop that
+  // component and scale the remaining four, and its share is redistributed.
   function score(g, ctx) {
     try {
     var a = sag(g.awayId);
@@ -202,10 +209,9 @@
     var margin;
     if (fromMarket) {
       margin = Math.abs(g.spread);
-    } else if (a && b) {
-      margin = Math.abs((b[METHOD] + (g.neutral ? 0 : edge)) - a[METHOD]);
     } else {
-      margin = null;
+      var model = modelLine(g);
+      margin = model ? model.margin : null;
     }
     var closeness;
     if (margin === null) {
@@ -327,20 +333,22 @@
       stakes = 0.6;
     }
 
-    // Weights: CCG-implication games get the CCG component; others renormalize.
-    // An actual conference championship game always gets the CCG weight even
+    // Component weights. Every game is divided by the sum of the weights that
+    // apply to it, so a perfect game scores exactly 100 whether or not the
+    // conference-title component is in play.
+    // An actual conference championship game always gets the CCG component even
     // though its result does not change who plays in it (they are already the
     // two participants).
     var hasCCG = ccgImplications > 0 || isCCGGame;
     var ccgWeight = isCCGGame ? 1 : ccgImplications;
-    var value;
+    var W = { closeness: 0.35, stakes: 0.25, quality: 0.15, rival: 0.10, ccg: 0.10 };
+    var totalWeight = W.closeness + W.stakes + W.quality + W.rival;
+    var weighted = W.closeness * closeness + W.stakes * stakes + W.quality * quality + W.rival * rival;
     if (hasCCG) {
-      // Closeness + Stakes + Quality + Rivalry + CCG = 35+25+15+10+10 = 100
-      value = Math.round(100 * (0.35 * closeness + 0.25 * stakes + 0.15 * quality + 0.10 * rival + 0.10 * ccgWeight));
-    } else {
-      // No CCG implications: renormalize 35+25+15+10 = 85 -> divide by 0.85
-      value = Math.round(100 * (0.35 * closeness + 0.25 * stakes + 0.15 * quality + 0.10 * rival) / 0.85);
+      totalWeight += W.ccg;
+      weighted += W.ccg * ccgWeight;
     }
+    var value = Math.round(100 * weighted / totalWeight);
 
     // Postseason bowl games have no playoff stakes to watch: the field is set.
     // Keep their labels to matchup quality, closeness and rivalry.
@@ -537,24 +545,94 @@
     return "evening";
   }
 
-  function teamCell(id, fallback) {
-    var name = teamName(id, fallback);
-    return SG.teamLogo(name) + SG.esc(name) + SG.apBadge(name);
+  // Team name with logo and poll badge, linking to the Record Predictor when
+  // the name is a rated team.
+  function teamHtml(name) {
+    if (!name) return "";
+    var inner = SG.teamLogo(name) + SG.esc(name) + SG.apBadge(name);
+    return SG.teamByName(name) ? SG.teamLink(name, inner) : inner;
   }
 
-  // A link that opens the matchup in the head-to-head tab. Only offered when
-  // both teams are rated, since the head-to-head needs both.
-  function h2hCell(g) {
+  // Team name with logo and poll badge, no link. Used by the schedule table.
+  function teamPlain(name) {
+    if (!name) return "";
+    return SG.teamLogo(name) + '<span class="team-name">' + SG.esc(SG.teamFull(name)) + "</span>" + SG.apBadge(name);
+  }
+
+  // Card team: ranking badge, then the logo, then the short name, so the badge
+  // is not wedged between the logo and the name.
+  function teamCard(name) {
+    if (!name) return "";
+    return SG.apBadge(name) + SG.teamLogo(name) + '<span class="team-name">' + SG.esc(SG.teamShort(name)) + "</span>";
+  }
+
+  // Watch score colour, cold to hot. Stops are anchored so the common 35-75
+  // range spreads across teal, amber and orange instead of bunching into one
+  // colour: blue (cold) -> teal -> amber -> orange -> red (hot).
+  var SCORE_STOPS = [
+    { v: 0, c: [59, 130, 246] },
+    { v: 35, c: [20, 184, 166] },
+    { v: 55, c: [245, 158, 11] },
+    { v: 75, c: [249, 115, 22] },
+    { v: 100, c: [220, 38, 38] }
+  ];
+  function scoreColor(v) {
+    v = Math.max(0, Math.min(100, v));
+    for (var i = 1; i < SCORE_STOPS.length; i++) {
+      var a = SCORE_STOPS[i - 1], b = SCORE_STOPS[i];
+      if (v <= b.v) {
+        var t = b.v === a.v ? 0 : (v - a.v) / (b.v - a.v);
+        var r = Math.round(a.c[0] + (b.c[0] - a.c[0]) * t);
+        var g = Math.round(a.c[1] + (b.c[1] - a.c[1]) * t);
+        var bl = Math.round(a.c[2] + (b.c[2] - a.c[2]) * t);
+        return "rgb(" + r + "," + g + "," + bl + ")";
+      }
+    }
+    return "rgb(220,38,38)";
+  }
+
+  function scoreBadge(v) {
+    return '<span class="watch-score" style="background:' + scoreColor(v) + ';color:#fff">' + v + "</span>";
+  }
+
+  function teamCell(id, fallback) {
+    return teamPlain(teamName(id, fallback));
+  }
+
+  // One watch card, shared by every kickoff window so the cards look the same.
+  // The whole card opens the head-to-head matchup when both teams are rated.
+  // Each team gets its own line so a long name cannot wrap the fixture.
+  function watchCard(g) {
+    var s = score(g, curCtx);
     var away = teamName(g.awayId, g.awayName);
     var home = teamName(g.homeId, g.homeName);
-    if (!SG.teamByName(away) || !SG.teamByName(home)) return '<span class="dim">-</span>';
-    return '<button type="button" class="h2h-link" data-away="' + SG.esc(away) + '" data-home="' + SG.esc(home) + '">H2H</button>';
+    var meta = [SG.esc(fmtWhen(g.date)), g.tv ? SG.esc(g.tv) : "", g.details ? SG.esc(g.details) : ""]
+      .filter(function (x) { return x; }).join(' <span class="watch-sep">/</span> ');
+    var playable = h2hEnabled(g);
+    var attrs = playable
+      ? ' class="watch-card clickable" data-away="' + SG.esc(away) + '" data-home="' + SG.esc(home) +
+        '" role="button" tabindex="0" title="Open head to head"'
+      : ' class="watch-card"';
+    return "<article" + attrs + ">" +
+      '<div class="watch-head">' + scoreBadge(s.value) +
+      '<span class="watch-tier">' + SG.esc(s.tier) + "</span>" +
+      (s.reason ? '<span class="watch-tag">' + SG.esc(s.reason) + "</span>" : "") + "</div>" +
+      '<div class="watch-match">' +
+      '<span class="watch-team">' + teamCard(away) + "</span>" +
+      '<span class="watch-vs">' + (g.neutral ? "vs" : "at") + "</span>" +
+      '<span class="watch-team">' + teamCard(home) + "</span>" +
+      "</div>" +
+      '<div class="watch-meta">' + meta + "</div></article>";
   }
 
-  function watchCell(g) {
-    var s = score(g, curCtx);
-    return (s.reason ? '<span class="watch-tag">' + SG.esc(s.reason) + "</span> " : "") +
-      '<span class="watch-score">' + s.value + "</span>";
+  // Sagarin's model line for a game. Used for the watch score and shown in the
+  // table when ESPN has not posted a betting line.
+  function modelLine(g) {
+    var a = sag(g.awayId), b = sag(g.homeId);
+    if (!a || !b) return null;
+    var edge = SG.homeEdge(METHOD);
+    var spread = (b[METHOD] + (g.neutral ? 0 : edge)) - a[METHOD];
+    return { favorite: spread >= 0 ? b.team : a.team, margin: Math.abs(spread) };
   }
 
   var COLUMNS = [
@@ -568,10 +646,15 @@
       if (!s) return '<span class="dim">-</span>';
       return (g.neutral ? '<span class="dim">N </span>' : "") + SG.esc(s);
     } },
-    { key: "line", label: "Line", cls: "left", type: "str", cell: function (g) { return g.details || (g.spread !== null && g.spread !== undefined ? SG.esc(String(g.spread)) : '<span class="dim">-</span>'); } },
+    { key: "line", label: "Line", cls: "left", type: "str", value: function (g) { return g.details || ""; }, cell: function (g) {
+      if (g.details) return SG.esc(g.details);
+      if (g.spread !== null && g.spread !== undefined) return SG.esc(String(g.spread));
+      var m = modelLine(g);
+      if (!m) return '<span class="dim">-</span>';
+      return '<span class="dim">Sag </span>' + SG.esc(m.favorite) + " -" + SG.fmt(m.margin, 1);
+    } },
     { key: "watchReason", label: "Vibe", cls: "left", type: "str", value: function (g) { return score(g, curCtx).reason || ""; }, cell: function (g) { var s = score(g, curCtx); return s.reason ? '<span class="watch-tag">' + SG.esc(s.reason) + "</span>" : '<span class="dim">-</span>'; } },
-    { key: "watch", label: "Watch", cls: "watch-col", value: function (g) { return score(g, curCtx).value; }, cell: function (g) { var s = score(g, curCtx); return '<span class="watch-score">' + s.value + "</span>"; } },
-    { key: "h2h", label: "H2H", cls: "left", type: "str", value: function (g) { return h2hEnabled(g) ? 1 : 0; }, cell: function (g) { return h2hCell(g); } }
+    { key: "watch", label: "Watch", cls: "watch-col", value: function (g) { return score(g, curCtx).value; }, cell: function (g) { return scoreBadge(score(g, curCtx).value); } }
   ];
 
   function h2hEnabled(g) {
@@ -671,20 +754,7 @@
         });
       }
       html += '<div class="watch-window"><h4 class="watch-window-title">Non-Saturday games</h4><div class="watch-grid">';
-      html += arr.map(function (g) {
-        var s = score(g, curCtx);
-        var away = teamName(g.awayId, g.awayName);
-        var home = teamName(g.homeId, g.homeName);
-        return '<div class="watch-card">' +
-          '<div class="watch-head"><span class="watch-score">' + s.value + "</span>" +
-          '<span class="watch-tier">' + SG.esc(s.tier) + "</span>" +
-          (s.reason ? '<span class="watch-tag">' + SG.esc(s.reason) + "</span>" : "") +
-          (h2hEnabled(g) ? '<button type="button" class="h2h-link" data-away="' + SG.esc(away) + '" data-home="' + SG.esc(home) + '">H2H</button>' : "") + "</div>" +
-          '<div class="watch-match">' + SG.teamLogo(away) + SG.esc(away) + SG.apBadge(away) +
-          ' <span class="dim">' + (g.neutral ? "vs" : "at") + '</span> ' + SG.teamLogo(home) + SG.esc(home) + SG.apBadge(home) + "</div>" +
-          '<div class="watch-meta">' + SG.esc(fmtWhen(g.date)) + (g.tv ? " - " + SG.esc(g.tv) : "") +
-          (g.details ? " - " + SG.esc(g.details) : "") + "</div></div>";
-      }).join("");
+      html += arr.map(watchCard).join("");
       html += "</div></div>";
     }
 
@@ -714,20 +784,7 @@
         var ref = all.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0].date;
         html += '<div class="watch-window"><h4 class="watch-window-title">' + SG.esc(w.label) +
           ' <span class="dim">' + SG.esc(windowRange(w, ref)) + "</span></h4><div class=\"watch-grid\">";
-        html += arr.map(function (g) {
-          var s = score(g, curCtx);
-          var away = teamName(g.awayId, g.awayName);
-          var home = teamName(g.homeId, g.homeName);
-          return '<div class="watch-card">' +
-            '<div class="watch-head"><span class="watch-score">' + s.value + "</span>" +
-            '<span class="watch-tier">' + SG.esc(s.tier) + "</span>" +
-            (s.reason ? '<span class="watch-tag">' + SG.esc(s.reason) + "</span>" : "") +
-            (h2hEnabled(g) ? '<button type="button" class="h2h-link" data-away="' + SG.esc(away) + '" data-home="' + SG.esc(home) + '">H2H</button>' : "") + "</div>" +
-            '<div class="watch-match">' + SG.teamLogo(away) + SG.esc(away) + SG.apBadge(away) +
-            ' <span class="dim">' + (g.neutral ? "vs" : "at") + '</span> ' + SG.teamLogo(home) + SG.esc(home) + SG.apBadge(home) + "</div>" +
-            '<div class="watch-meta">' + SG.esc(fmtWhen(g.date)) + (g.tv ? " - " + SG.esc(g.tv) : "") +
-            (g.details ? " - " + SG.esc(g.details) : "") + "</div></div>";
-        }).join("");
+        html += arr.map(watchCard).join("");
         html += "</div></div>";
       });
     }
@@ -754,8 +811,20 @@
       render();
     });
     SG.fillBody(table, COLUMNS, sorted);
+    // Mark rows whose two teams can open a head-to-head, and carry the teams on
+    // the row so a click anywhere on it opens the matchup.
+    var body = table.tBodies[0];
+    for (var ri = 0; ri < sorted.length && ri < body.rows.length; ri++) {
+      var g = sorted[ri], tr = body.rows[ri];
+      if (h2hEnabled(g)) {
+        tr.classList.add("clickable");
+        tr.setAttribute("data-away", teamName(g.awayId, g.awayName));
+        tr.setAttribute("data-home", teamName(g.homeId, g.homeName));
+        tr.title = "Open head to head";
+      }
+    }
     document.getElementById("tvCount").textContent = list.length + " games";
-    document.getElementById("tvNote").textContent = "Upcoming ESPN games. Sort by watchability or kickoff, filter by group, conference or team, pick a time zone. Games to watch picks the best games per window. Watch score = close game + team rating + playoff impact + conference title impact + rivalry.";
+    document.getElementById("tvNote").textContent = "Upcoming ESPN games. Sort by watchability or kickoff, filter by group, conference or team, pick a time zone. Games to watch picks the best games per window. When ESPN has no betting line, the Sagarin model line (Sag ...) is shown and used for the closeness part of the watch score. Watch score = close game + team rating + playoff impact + conference title impact + rivalry.";
     renderWatch(list);
   }
 
@@ -802,19 +871,31 @@
     });
     document.getElementById("tvTz").addEventListener("change", function (e) { tz = e.target.value; render(); });
 
-    // H2H buttons in the schedule table and watch cards open the matchup tab.
-    // Delegate once so repeated renders do not stack handlers.
-    ["tvTable", "tvWatch"].forEach(function (id) {
-      var box = document.getElementById(id);
-      if (!box) return;
-      box.addEventListener("click", function (e) {
-        var btn = e.target.closest ? e.target.closest(".h2h-link") : null;
-        if (!btn) return;
+    // The whole watch card and the whole schedule row open the head-to-head
+    // matchup. Delegate once so repeated renders do not stack handlers.
+    function openFrom(el) {
+      if (!el) return;
+      var a = el.getAttribute("data-away"), b = el.getAttribute("data-home");
+      if (a && b) SG.openMatchup(a, b);
+    }
+    var watchBox = document.getElementById("tvWatch");
+    if (watchBox) {
+      watchBox.addEventListener("click", function (e) {
+        var card = e.target.closest ? e.target.closest(".watch-card.clickable") : null;
+        if (!card) return;
         e.preventDefault();
-        e.stopPropagation();
-        SG.openMatchup(btn.getAttribute("data-away"), btn.getAttribute("data-home"));
-      }, true);
-    });
+        openFrom(card);
+      });
+    }
+    var tableBox = document.getElementById("tvTable");
+    if (tableBox) {
+      tableBox.addEventListener("click", function (e) {
+        var tr = e.target.closest ? e.target.closest("tr.clickable") : null;
+        if (!tr) return;
+        e.preventDefault();
+        openFrom(tr);
+      });
+    }
     render();
   }
 

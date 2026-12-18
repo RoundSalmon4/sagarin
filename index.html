@@ -58,13 +58,13 @@
         </select>
         <span id="teamCount" class="count"></span>
       </div>
+      <p class="note" id="teamBcsNote" style="display:none;">The BCS column is a BCS-style "what-if" score we compute for fun, not a Jeff Sagarin rating. It combines the AP poll, the Coaches poll and the six computers (Sagarin, Colley, Billingsley, Anderson &amp; Hester, Massey and Wolfe) the way the old BCS did; the score is a 0-to-1 composite with the national rank in parentheses. Only the top 25 are shown because below #25 the score rounds to roughly 0. It only appears once the CFP rankings are posted and is not an official ranking.</p>
       <div class="table-scroll">
         <table id="teamsTable" class="data-table">
           <thead></thead>
           <tbody></tbody>
         </table>
       </div>
-      <p class="note" id="teamBcsNote" style="display:none;">The BCS column is a BCS-style "what-if" score we compute for fun, not a Jeff Sagarin rating. It combines the AP poll, the Coaches poll and the six computers (Sagarin, Colley, Billingsley, Anderson &amp; Hester, Massey and Wolfe) the way the old BCS did; the score is a 0-to-1 composite with the national rank in parentheses. Only the top 25 are shown because below #25 the score rounds to roughly 0. It only appears once the CFP rankings are posted and is not an official ranking.</p>
     </section>
 
     <section id="tab-conferences" class="panel hidden">
@@ -84,6 +84,7 @@
           Show independents
         </label>
       </div>
+      <p class="note" id="confNote">Conferences are ranked with the selected metric. The Sun Belt and SWAC divisions are shown as a single conference, and independents are hidden unless you turn on Show independents. The division filter switches between FBS and FCS.</p>
       <div class="table-scroll">
         <table id="confTable" class="data-table">
           <thead></thead>
@@ -109,6 +110,10 @@
           <option value="G6">Group of 6</option>
           <option value="IND">FBS independents</option>
         </select>
+        <label class="inline-label" title="Show every rating margin and moneyline">
+          <input type="checkbox" id="predDetail">
+          Show rating detail
+        </label>
         <span id="predCount" class="count"></span>
       </div>
       <p class="note" id="predNote"></p>
@@ -215,10 +220,13 @@
         margin), what the result could do to the projected playoff field (25%), the
         two teams' combined rating (15%), whether it is a rivalry (10%), and for games with
         conference championship implications (a result that changes who plays in the
-        conference title game) an additional 10%. For games without CCG implications the
-        weights renormalize to 100% (divide by 0.85). The word beside each score is a band:
+        conference title game) an additional 10%. Every game is rescaled to a 0 to 100
+        range by dividing by the total weight that applies, so the best possible game
+        scores 100, and games without CCG implications drop that component and rescale
+        the rest. The word beside each score is a band:
         <strong>Must watch</strong> is 75 and up, <strong>Worth watching</strong> is 55 to 74,
-        <strong>On the radar</strong> is 35 to 54 and <strong>Background</strong> is under 35.</p>
+        <strong>On the radar</strong> is 35 to 54 and <strong>Background</strong> is under 35. The
+        score badge is coloured on a blue (cold) to red (hot) scale.</p>
         <p>The tag says why a game stands out. Tags are checked in order and the first one
         that fits is shown: <strong>Rivalry, CCG implications</strong> (a conference-title
         impact game that is also a rivalry), <strong>CCG implications</strong> (the result
@@ -228,7 +236,9 @@
         game), <strong>Elimination watch</strong> (a projected field team in a close game),
         <strong>Bubble watch</strong> (two teams just outside the field), <strong>Toss-up</strong>
         (a near coin-flip projected margin), <strong>Ranked matchup</strong> (two ranked teams)
-        and <strong>Quality teams</strong> (a high combined rating).</p>
+        and <strong>Quality teams</strong> (a high combined rating). Bowl and playoff games are
+        tagged <strong>Playoff Game</strong> when they are first-round CFP matchups and use the
+        season tags otherwise; a conference title game is tagged <strong>Conference Championship</strong>.</p>
       </details>
       <h3 class="section-title">Games to watch</h3>
       <div id="tvWatch" class="watch-board"></div>
@@ -244,6 +254,8 @@
     <section id="tab-playoff" class="panel hidden">
       <div class="toolbar">
         <span class="toolbar-label">Format</span>
+        <!-- Format buttons are listed in assets/formats.js. Remove the 12-team
+             entry there and the matching button here to drop the format. -->
         <div class="segmented" id="playoffFormat">
           <button type="button" class="seg active" data-format="12">12 team (current)</button>
           <button type="button" class="seg" data-format="24">24 team (proposed 2027)</button>
@@ -283,7 +295,9 @@
           <tbody></tbody>
         </table>
       </div>
-      <h2 class="section-title">Projected conference championships</h2>
+      <!-- [12-TEAM ONLY] Conference title games feed the 12-team field. Remove
+           this block and renderCcg() in assets/playoff.js with the format. -->
+      <h2 class="section-title" id="ccgHeading">Projected conference championships</h2>
       <div id="ccgBoard" class="ccg-board"></div>
     </section>
 
@@ -312,6 +326,11 @@
         </div>
       </div>
 
+      <div class="h2h-notes">
+        <p class="note" id="matchupMethod"></p>
+        <p class="note" id="matchupNote"></p>
+      </div>
+
       <div class="h2h-top">
         <div class="h2h-col">
           <h2 class="section-title">Projection</h2>
@@ -332,16 +351,12 @@
           <div id="matchupPolls"></div>
         </aside>
       </div>
-
-      <div class="h2h-notes">
-        <p class="note" id="matchupMethod"></p>
-        <p class="note" id="matchupNote"></p>
-      </div>
     </section>
 
     <section id="tab-simdeep" class="panel hidden">
       <div class="toolbar">
         <button id="simdeepRunSim" type="button" class="btn" style="margin-right: 0.5rem;">Run / Re-run simulation</button>
+        <!-- Format options mirror assets/formats.js. -->
         <select id="simdeepFormat" aria-label="Playoff format" style="margin-right: 0.5rem; width: auto; min-width: 120px;">
           <option value="12">12 team (current)</option>
           <option value="24">24 team (proposed 2027)</option>
@@ -383,7 +398,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <p>Ratings by Jeff Sagarin. Schedules, game data, the AP Top 25 and the AFCA Coaches Poll from the ESPN API; the CFP rankings from the College Football Playoff. The AP Top 25 is the Associated Press poll and the coaches poll is the AFCA's. The BCS-style rating combines the polls with the current top 25 from Sagarin, Colley, Billingsley, Anderson & Hester, Massey and Wolfe; the Massey page is rendered through Firecrawl. Team and conference logos belong to the schools and conferences. This is an unaffiliated viewer.</p>
-      <p>Playoff projections are a ratings-based model, not official selections. Home edges come from the source page; win percentages use a normal model (sd 15.5).</p>
+      <p>Playoff projections are a ratings-based model, not official selections. Home edges come from the source page (FPI uses its fixed 3.65 points); win percentages use a normal model (sd 15.5).</p>
       <p id="sourceLine"></p>
     </div>
   </footer>
@@ -457,6 +472,7 @@
   <script src="assets/rivalries.js"></script>
   <script src="assets/divisions.js"></script>
   <script src="assets/flex.js"></script>
+  <script src="assets/formats.js"></script>
   <script src="assets/core.js"></script>
   <script src="assets/predictions.js"></script>
   <script src="assets/schedule.js"></script>

@@ -145,7 +145,11 @@
     var columns = [
       { key: "date", label: "Date", cls: "left", type: "str", cell: function (r) { return SG.esc(r.date); }, value: function (r) { return r.dateRaw; } },
       { key: "site", label: "Site", cls: "left", type: "str", cell: function (r) { return SG.esc(r.site); } },
-      { key: "opp", label: "Opponent", cls: "left", type: "str", cell: function (r) { return (r.oppName ? SG.teamLogo(r.oppName) : "") + SG.esc(r.opp) + (r.oppName ? SG.apBadge(r.oppName) : ""); }, value: function (r) { return r.oppName || r.opp; } },
+      { key: "opp", label: "Opponent", cls: "left", type: "str", cell: function (r) {
+        var label = r.oppName ? SG.teamFull(r.oppName) : r.opp;
+        var inner = (r.oppName ? SG.teamLogo(r.oppName) : "") + SG.esc(label) + (r.oppName ? SG.apBadge(r.oppName) : "");
+        return r.oppName ? SG.teamLink(r.oppName, inner) : inner;
+      }, value: function (r) { return r.oppName || r.opp; } },
       { key: "result", label: "Result", cls: "left", type: "str", cell: function (r) { return r.result; }, value: function (r) { return r.resultText; } },
       { key: "oppRating", label: "Opp RATING", cell: function (r) { return SG.esc(r.oppRating); }, value: function (r) { return r.oppRatingVal; } },
       { key: "margin", label: "Proj margin", cell: function (r) { return SG.esc(r.margin); }, value: function (r) { return r.marginVal; } },
@@ -242,7 +246,7 @@
 
     note.textContent =
       "Home edge for " + SG.methodLabel(method) + " is " + SG.fmt(edge) +
-      " points. Schedule from ESPN, refreshed weekly. Opponents not rated by Sagarin show nr.";
+      " points. Schedule from ESPN, refreshed with the data update. Opponents not rated by Sagarin show nr.";
 
     var rec = SG.recWithConf(teamSag);
     var projOverallW = SG.espnW(teamSag) + projWins;
@@ -337,7 +341,7 @@
 
     var columns = [
       { key: "pos", label: "#", cls: "seed-col", cell: function (r) { return String(r.pos); }, value: function (r) { return r.pos; } },
-      { key: "team", label: "Team", cls: "left team-col", type: "str", cell: function (r) { return SG.teamLogo(r.team) + SG.esc(r.team) + SG.apBadge(r.team); }, value: function (r) { return r.team; } }
+      { key: "team", label: "Team", cls: "left team-col", type: "str", cell: function (r) { return SG.teamLink(r.team, SG.teamLogo(r.team) + SG.esc(SG.teamFull(r.team)) + SG.apBadge(r.team)); }, value: function (r) { return r.team; } }
     ];
     if (hasDivisions) {
       columns.push({ key: "division", label: "Division", cls: "left", type: "str", cell: function (r) { return SG.esc(SG.DIVISIONS[r.team] || ""); }, value: function (r) { return SG.DIVISIONS[r.team] || ""; } });
@@ -427,7 +431,7 @@
     });
     SG.fillBody(table, columns, SG.sortRows(rows, columns, confSort));
 
-    note.textContent = "Projected with " + SG.methodLabel(method) + ". Played games use real results; remaining are predicted. The projected conference title game is included in records. Only FBS teams shown.";
+    note.textContent = "Projected with " + SG.methodLabel(method) + ". Played games use real results; remaining games are predicted. Like ESPN, the conference title game counts toward overall records but not conference records. Only FBS teams are shown.";
 
     summary.innerHTML =
       chip("Conference", conf) +
@@ -532,6 +536,22 @@
     document.addEventListener("click", onDocClick);
     if (currentName()) load();
   }
+
+  // Open the Record Predictor on one team. Used by clickable team names across
+  // the site.
+  SG.openRecordPredictor = function (name) {
+    if (!name || !SG.teamByName(name)) return;
+    SG.switchTab("schedule");
+    setMode("team");
+    // Clear any conference filter so the team is not hidden by the picker.
+    var confSel = document.getElementById("schedConf");
+    if (confSel) confSel.value = "";
+    var input = document.getElementById("schedSearch");
+    if (input) input.value = name;
+    renderList(false);
+    if (currentName()) load();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   SG.state.modules.schedule = {
     init: init,

@@ -9,16 +9,37 @@
   var search = "";
   var conf = "";
   var group = "";
+  var showDetail = false;
 
   function favCell(p) {
     var isHome = !p.neutral && p.home && p.home === p.favorite;
-    return (isHome ? '<span class="home-mark" title="home">@</span>' : "") + SG.teamLogo(p.favorite) + SG.esc(p.favorite) + SG.apBadge(p.favorite);
+    var inner = SG.teamLogo(p.favorite) + SG.esc(SG.teamFull(p.favorite)) + SG.apBadge(p.favorite);
+    return (isHome ? '<span class="home-mark" title="home">@</span>' : "") + SG.teamLink(p.favorite, inner);
   }
   function dogCell(p) {
     var isHome = !p.neutral && p.home && p.home === p.underdog;
-    return (isHome ? '<span class="home-mark" title="home">@</span>' : "") + SG.teamLogo(p.underdog) + SG.esc(p.underdog) + SG.apBadge(p.underdog);
+    var inner = SG.teamLogo(p.underdog) + SG.esc(SG.teamFull(p.underdog)) + SG.apBadge(p.underdog);
+    return (isHome ? '<span class="home-mark" title="home">@</span>' : "") + SG.teamLink(p.underdog, inner);
   }
-  function siteCell(p) { return SG.esc(p.neutral ? "Neutral" : (p.home || "")); }
+  function siteCell(p) { return SG.esc(p.neutral ? "Neutral" : (p.home ? "at " + p.home : "")); }
+
+  // The plain-language pick: the favorite and the predicted margin.
+  function pickCell(p) {
+    if (p.pred === null || p.pred === undefined) return '<span class="dim">-</span>';
+    return SG.esc(p.favorite) + " by " + SG.fmt(Math.abs(p.pred), 1);
+  }
+
+  // Projected score, home team first (the site column says who is home).
+  function projScoreCell(p) {
+    if (p.homeScore === null || p.homeScore === undefined || p.awayScore === null || p.awayScore === undefined) {
+      return '<span class="dim">-</span>';
+    }
+    return SG.fmt(p.homeScore, 1) + " - " + SG.fmt(p.awayScore, 1);
+  }
+
+  function winPctCell(p) {
+    return (p.winPct === null || p.winPct === undefined) ? '<span class="dim">-</span>' : p.winPct + "%";
+  }
 
   var MARGIN_COLUMNS = [
     { key: "rating", label: "Rating" },
@@ -44,6 +65,20 @@
     { key: "altMoney", label: "MONEY (adj)" }
   ]);
 
+  // Plain-language view for the default tab: who plays, the pick, the win
+  // chance, the projected score and the total. The full rating margins and
+  // moneylines are behind the "Show rating detail" toggle.
+  var SIMPLE_COLUMNS = [
+    { key: "num", label: "#", cls: "left", index: true },
+    { key: "favorite", label: "Favorite", cls: "left", type: "str", cell: favCell },
+    { key: "underdog", label: "Underdog", cls: "left", type: "str", cell: dogCell },
+    { key: "site", label: "Site", cls: "left", type: "str", value: function (p) { return p.neutral ? "Neutral" : (p.home || ""); }, cell: siteCell },
+    { key: "pick", label: "Sagarin line", cls: "left", type: "str", cell: pickCell, value: function (p) { return p.pred; } },
+    { key: "winPctFav", label: "Win%", cell: winPctCell, value: function (p) { return p.winPct; } },
+    { key: "projScore", label: "Home-Away", cls: "left", type: "str", cell: projScoreCell, value: function (p) { return p.homeScore; } },
+    { key: "total", label: "Total", cell: function (p) { return SG.fmt(p.total, 1); }, value: function (p) { return p.total; } }
+  ];
+
   var EIGEN_COLUMNS = [
     { key: "num", label: "#", cls: "left", index: true },
     { key: "favorite", label: "Favorite", cls: "left", type: "str", cell: favCell },
@@ -55,9 +90,10 @@
   ];
 
   var NOTES = {
-    regular: "Predicted margins from each Sagarin rating. @ = home team. Columns: favorite, underdog, site, rating margins, MONEY (moneyline), projected scores (home/away), TOTAL, home margin, adjusted win% and moneyline.",
-    experimental: "Same predictions adjusted for home/away tendencies.",
-    eigenvector: "Separate rating from team-vs-team matrix. Columns: spread, odds (moneyline to 100), model confidence (Pct%)."
+    regular: "Sagarin's line for each game: the favorite, the predicted margin (PREDICTOR), the favorite's win chance, the projected score with the home team first, and the projected total. Turn on Show rating detail for every rating margin and moneyline.",
+    regularDetail: "Every Sagarin rating's predicted margin (RATING, PREDICTOR, GOLDEN_MEAN, RECENT, STRONG_RECENT), the moneyline and win chance, the projected home and away scores and total, the home margin, and the adjusted win chance and moneyline.",
+    experimental: "The same predictions adjusted for how each team performs at home and away.",
+    eigenvector: "A separate rating built from a team-vs-team matrix. Columns: spread, moneyline to 100, and model confidence."
   };
 
   function register() {
@@ -118,7 +154,9 @@
   function render() {
     if (!SG.state.data || !SG.state.data.predictions) return;
     var table = document.getElementById("predTable");
-    var columns = currentSet === "eigenvector" ? EIGEN_COLUMNS : REGULAR_COLUMNS;
+    var columns = currentSet === "eigenvector"
+      ? EIGEN_COLUMNS
+      : (showDetail ? REGULAR_COLUMNS : SIMPLE_COLUMNS);
     var all = currentRows();
     fillConf();
     var map = teamMap();
@@ -137,7 +175,8 @@
     SG.fillBody(table, columns, sorted);
     document.getElementById("predCount").textContent =
       rows.length === all.length ? rows.length + " games" : rows.length + " of " + all.length + " games";
-    document.getElementById("predNote").textContent = NOTES[currentSet];
+    document.getElementById("predNote").textContent =
+      (currentSet === "regular" && showDetail) ? NOTES.regularDetail : NOTES[currentSet];
   }
 
   function init() {
@@ -153,6 +192,15 @@
     box.addEventListener("input", function (e) { search = e.target.value; render(); });
     document.getElementById("predConf").addEventListener("change", function (e) { conf = e.target.value; render(); });
     document.getElementById("predGroup").addEventListener("change", function (e) { group = e.target.value; render(); });
+    var detailBox = document.getElementById("predDetail");
+    if (detailBox) {
+      detailBox.addEventListener("change", function (e) {
+        showDetail = e.target.checked;
+        // Reset the sort so it does not point at a column the other view lacks.
+        sortState[currentSet] = { key: "num", dir: 1 };
+        render();
+      });
+    }
     fillConf();
     render();
   }
