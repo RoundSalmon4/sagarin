@@ -545,14 +545,6 @@
     return "evening";
   }
 
-  // Team name with logo and poll badge, linking to the Record Predictor when
-  // the name is a rated team.
-  function teamHtml(name) {
-    if (!name) return "";
-    var inner = SG.teamLogo(name) + SG.esc(name) + SG.apBadge(name);
-    return SG.teamByName(name) ? SG.teamLink(name, inner) : inner;
-  }
-
   // Team name with logo and poll badge, no link. Used by the schedule table.
   function teamPlain(name) {
     if (!name) return "";

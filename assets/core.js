@@ -274,10 +274,15 @@ SG.DIVISIONS = window.TeamDivisions || {};
     return null;
   };
 
+  // Ranking badge with a fixed width slot, so a ranked team's logo and name
+  // line up with an unranked team's.
   SG.apBadge = function (name) {
     var r = SG.apRank(name);
-    return r ? '<span class="ap-badge" title="' + SG.esc(SG.rankLabel()) + ' rank">' +
-      SG.esc(SG.rankLabel()) + " " + r + "</span>" : "";
+    var inner = r
+      ? '<span class="ap-badge" title="' + SG.esc(SG.rankLabel()) + ' rank">' +
+        SG.esc(SG.rankLabel()) + " " + r + "</span>"
+      : "";
+    return '<span class="rank-slot">' + inner + "</span>";
   };
 
   // Inline conference logo for a Sagarin conference name, light/dark by theme.
