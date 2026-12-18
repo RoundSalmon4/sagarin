@@ -194,6 +194,10 @@ input[type="search"] { min-width: 240px; }
 
 .table-scroll {
   overflow: visible;
+  /* Grow the bordered wrapper to the table's width, so a wide table does not
+     spill out past its own border and background. */
+  width: max-content;
+  min-width: 100%;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
