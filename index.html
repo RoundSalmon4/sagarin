@@ -56,6 +56,12 @@
           <option value="G6">Group of 6</option>
           <option value="IND">FBS independents</option>
         </select>
+        <label class="inline-label">Rank by
+          <select id="teamRankBy" aria-label="Sort teams by ranking">
+            <option value="sagarin">Sagarin rank</option>
+            <option value="poll">CFP rank</option>
+          </select>
+        </label>
         <span id="teamCount" class="count"></span>
       </div>
       <p class="note" id="teamBcsNote" style="display:none;">The BCS column is a BCS-style "what-if" score we compute for fun, not a Jeff Sagarin rating. It combines the AP poll, the Coaches poll and the six computers (Sagarin, Colley, Billingsley, Anderson &amp; Hester, Massey and Wolfe) the way the old BCS did; the score is a 0-to-1 composite with the national rank in parentheses. Only the top 25 are shown because below #25 the score rounds to roughly 0. It only appears once the CFP rankings are posted and is not an official ranking.</p>

@@ -449,6 +449,8 @@ SG.DIVISIONS = window.TeamDivisions || {};
     TEAM_COLUMNS.forEach(function (c) { if (c.key === "ap") c.label = label; });
     var scope = document.querySelector('.seg[data-scope="ap"]');
     if (scope) scope.textContent = label === "CFP" ? "CFP teams" : label + " Top 25";
+    var rankSel = document.getElementById("teamRankBy");
+    if (rankSel && rankSel.options.length > 1) rankSel.options[1].textContent = label + " rank";
   };
 
   SG.renderTeams = function () {
@@ -467,7 +469,13 @@ SG.DIVISIONS = window.TeamDivisions || {};
     var cols = SG.rankLabel() === "CFP"
       ? TEAM_COLUMNS
       : TEAM_COLUMNS.filter(function (c) { return c.key !== "bcs"; });
-    var sorted = SG.sortRows(filtered, cols, SG.state.teamSort);
+    // Extra sort key for the poll ranking, so the table can order by the
+    // AP/CFP rank without a duplicate column. Unranked teams sort last.
+    var sortCols = cols.concat([{
+      key: "poll",
+      value: function (t) { var r = SG.apRank(t.team); return (r === null || r === undefined) ? Infinity : r; }
+    }]);
+    var sorted = SG.sortRows(filtered, sortCols, SG.state.teamSort);
     SG.buildHead(table, cols, SG.state.teamSort, function (key) {
       SG.toggleSort(SG.state.teamSort, key, cols);
       SG.renderTeams();
@@ -1377,6 +1385,10 @@ SG.DIVISIONS = window.TeamDivisions || {};
     });
     document.getElementById("teamGroup").addEventListener("change", function (e) {
       SG.state.teamGroup = e.target.value;
+      SG.renderTeams();
+    });
+    document.getElementById("teamRankBy").addEventListener("change", function (e) {
+      SG.state.teamSort = e.target.value === "poll" ? { key: "poll", dir: 1 } : { key: "rank", dir: 1 };
       SG.renderTeams();
     });
     document.getElementById("confLevel").addEventListener("change", function (e) {
