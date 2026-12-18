@@ -781,6 +781,15 @@
     return html;
   }
 
+  // The committee's field is authoritative only in weeks where its rankings
+  // are published. Before the CFP rankings exist, the field and the bubble are
+  // still projections.
+  function fieldIsSet() {
+    var ap = SG.state.ap;
+    var hasCfp = !!(ap && ap.primary === "cfp" && ap.byTeam);
+    return Number(view.format) === 12 && !!view.field && !!view.field.actual && hasCfp;
+  }
+
   function render() {
     if (!SG.state.data) return;
 
@@ -817,6 +826,7 @@
     }
 
     var is12 = Number(view.format) === 12;
+    var fieldIsActual = fieldIsSet();
     var standingsNote = SG.state.espn
       ? (is12
         ? "Conference champions come from the scheduled title game when it is known or from the projected top two otherwise. Neutral-site games get no home edge and campus games go to the higher seed. Like ESPN, title games count for overall W-L but not conference W-L; once played, the real score is shown. Tiebreak for the top two: conference record, then overall record, then rating."
@@ -844,7 +854,9 @@
       " points for every point the schedule sits above the FBS average" + scheduleNote + ", plus " +
       AT_LARGE_CHAMPION_BONUS + " points for a team projected to win its conference, so a weak schedule cannot hide behind a record and a conference title counts for something." + fitNote +
       " The projected field table shows the selected " + weightLabel + " rating for each team. " +
-      "Note: the bracket is deterministic (predicted results); the bubble table uses 100,000 simulated seasons from the server for a stable answer per method; the client simulation uses 20,000 runs per click. The field uses the resume score (including schedule weight) to determine who makes the deterministic field. " + fpiHomeEdgeNote +
+      (fieldIsActual
+        ? "Note: the field is set by the CFP committee, so there is no bubble. The bracket is deterministic (predicted results); the client simulation uses 20,000 runs per click. "
+        : "Note: the bracket is deterministic (predicted results); the bubble table uses 100,000 simulated seasons from the server for a stable answer per method; the client simulation uses 20,000 runs per click. The field uses the resume score (including schedule weight) to determine who makes the deterministic field. ") + fpiHomeEdgeNote +
       "Disclaimer: These models use predictive ratings (team strength) for field selection. Predictive ratings overvalue talent and undervalue on-field performance. The schedule weight is an attempt to mitigate this but can only do so much, as the ratings are the foundation of the model.";
     // Sim results come from a client-computed run (computeSim). With no run yet,
     // renderSim shows nothing; the bubble table separately shows the stable
@@ -886,6 +898,18 @@
     try {
     var box = document.getElementById("bubbleTable");
     if (!box) return;
+    var heading = document.getElementById("bubbleHeading");
+    var wrap = box.parentNode;
+    // Once the committee publishes the field there is no bubble. The server
+    // simulation predates the field, so its chances are stale for teams that
+    // did not make it and should not be shown.
+    if (fieldIsSet()) {
+      if (heading) heading.style.display = "none";
+      if (wrap) wrap.style.display = "none";
+      return;
+    }
+    if (heading) heading.style.display = "";
+    if (wrap) wrap.style.display = "";
     var fmt = Number(view.format || 12);
     var sim = (fmt === 12 ? SG.state.sim12Method : SG.state.sim24Method) || null;
     if (!sim || !sim.field) {
