@@ -44,6 +44,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
     teamDivision: "",
     teamGroup: "",
     confLevel: "",
+    confShowInd: false,
     confExpanded: {},
     modules: {}
   };
@@ -453,13 +454,68 @@ SG.DIVISIONS = window.TeamDivisions || {};
   function confRank(c) { return SG.state.confMetric === "win50" ? c.win50Rank : c.rank; }
   function confRankKey() { return SG.state.confMetric === "win50" ? "win50" : "rating"; }
 
+  // Independents are not conferences, so keep them out of the Conferences tab
+  // until the user opts in with the toolbar toggle.
+  function isIndependent(c) { return /IND/.test(c.name); }
+
+  // Sagarin reports some conferences (Sun Belt, SWAC) as separate East/West
+  // divisions. Show each as one conference in the Conferences tab. Sun Belt is
+  // already handled by the shared mergeConf; SWAC is tab-specific because the
+  // playoff logic only concerns FBS conferences.
+  function mergedConfName(name) {
+    var merged = SG.mergeConf ? SG.mergeConf(name) : name;
+    if (name === "SWAC-EAST" || name === "SWAC-WEST") return "SWAC";
+    return merged;
+  }
+
+  // Merge the division entries into a single conference, combining the
+  // per-division metrics weighted by team count.
+  var CONF_METRICS = ["centralMean", "simpleAvg", "win50", "rating", "predictor", "goldenMean", "recent", "strongRecent"];
+  var CONF_SDS = ["ratingSd", "predictorSd", "goldenMeanSd", "recentSd", "strongRecentSd"];
+  function mergedConferences() {
+    var byName = {}, order = [];
+    SG.state.data.conferences.forEach(function (c) {
+      var name = mergedConfName(c.name);
+      var m = byName[name];
+      if (!m) {
+        m = { name: name, level: c.level, teams: c.teams };
+        CONF_METRICS.concat(CONF_SDS).forEach(function (k) { m[k] = c[k]; });
+        byName[name] = m;
+        order.push(name);
+      } else {
+        var oldTeams = m.teams, addTeams = c.teams, total = oldTeams + addTeams;
+        CONF_METRICS.concat(CONF_SDS).forEach(function (k) {
+          var avg = total ? (m[k] * oldTeams + c[k] * addTeams) / total : 0;
+          m[k] = Math.round(avg * 10000) / 10000;
+        });
+        m.teams = total;
+      }
+    });
+    return order.map(function (n) { return byName[n]; });
+  }
+
+  // Rows shown in the Conferences table: divisions merged, independents hidden
+  // by default, and ranks recomputed over the rows actually displayed so the
+  // # column stays contiguous.
+  function conferenceRows() {
+    var rows = mergedConferences().filter(function (c) {
+      if (SG.state.confLevel && c.level !== SG.state.confLevel) return false;
+      return SG.state.confShowInd || !isIndependent(c);
+    });
+    function rankBy(key, rankKey) {
+      rows.slice().sort(function (a, b) { return b[key] - a[key]; })
+        .forEach(function (c, i) { c[rankKey] = i + 1; });
+    }
+    rankBy("rating", "rank");
+    rankBy("win50", "win50Rank");
+    return rows;
+  }
+
   SG.renderConferences = function () {
     if (!SG.state.data) return;
     var table = document.getElementById("confTable");
     if (!SG.state.confSort) SG.state.confSort = { key: confRankKey(), dir: -1 };
-    var rows = SG.state.data.conferences.filter(function (c) {
-      return !SG.state.confLevel || c.level === SG.state.confLevel;
-    });
+    var rows = conferenceRows();
     var sorted = SG.sortRows(rows, CONF_COLUMNS, SG.state.confSort);
     SG.buildHead(table, CONF_COLUMNS, SG.state.confSort, function (key) {
       SG.toggleSort(SG.state.confSort, key, CONF_COLUMNS);
@@ -1088,7 +1144,15 @@ SG.DIVISIONS = window.TeamDivisions || {};
     var light = {}, dark = {}, conf = {};
     (raw.light || []).forEach(function (id) { light[id] = true; });
     (raw.dark || []).forEach(function (id) { dark[id] = true; });
-    (raw.conf || []).forEach(function (c) { conf[c.name] = { id: c.id, light: c.light, dark: c.dark }; });
+    (raw.conf || []).forEach(function (c) {
+      var entry = { id: c.id, light: c.light, dark: c.dark };
+      conf[c.name] = entry;
+      // Sagarin splits the Sun Belt into East and West divisions but the
+      // Conferences tab shows them merged. Give the merged name the same logo
+      // so it still renders there.
+      var merged = mergedConfName(c.name);
+      if (merged !== c.name && !conf[merged]) conf[merged] = entry;
+    });
     SG.state.logos = { light: light, dark: dark, conf: conf };
   };
 
@@ -1242,6 +1306,10 @@ SG.DIVISIONS = window.TeamDivisions || {};
     });
     document.getElementById("confLevel").addEventListener("change", function (e) {
       SG.state.confLevel = e.target.value;
+      SG.renderConferences();
+    });
+    document.getElementById("confShowInd").addEventListener("change", function (e) {
+      SG.state.confShowInd = e.target.checked;
       SG.renderConferences();
     });
 
