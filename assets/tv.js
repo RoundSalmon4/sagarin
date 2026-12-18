@@ -40,6 +40,12 @@
     return st ? st.team : (fallback || "");
   }
 
+  // A bowl or playoff slot whose teams are not decided yet. These have no
+  // matchup to judge, so they get no watch score.
+  function isTbdName(n) {
+    return !n || /^(TBD|TBA)$/i.test(String(n).trim());
+  }
+
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
   var RIVALRY = (function () {
@@ -203,6 +209,9 @@
     var b = sag(g.homeId);
     var na = a ? a.team : (g.awayName || "");
     var nb = b ? b.team : (g.homeName || "");
+    if (isTbdName(na) || isTbdName(nb)) {
+      return { value: -1, reason: "", tier: "", known: false };
+    }
     var edge = SG.homeEdge(METHOD);
 
     var fromMarket = g.spread !== null && g.spread !== undefined;
@@ -372,7 +381,7 @@
     else if (a && b && SG.apRank(na) && SG.apRank(nb)) reason = "Ranked matchup";
     else if (quality > 0.8) reason = "Quality teams";
     else reason = "";
-    return { value: value, reason: reason, tier: tier(value) };
+    return { value: value, reason: reason, tier: tier(value), known: true };
     } catch (e) {
       console.error("Score calculation error:", e);
       return { value: 0, reason: "Error", tier: tier(0) };
@@ -645,8 +654,8 @@
       if (!m) return '<span class="dim">-</span>';
       return '<span class="dim">Sag </span>' + SG.esc(m.favorite) + " -" + SG.fmt(m.margin, 1);
     } },
-    { key: "watchReason", label: "Vibe", cls: "left", type: "str", value: function (g) { return score(g, curCtx).reason || ""; }, cell: function (g) { var s = score(g, curCtx); return s.reason ? '<span class="watch-tag">' + SG.esc(s.reason) + "</span>" : '<span class="dim">-</span>'; } },
-    { key: "watch", label: "Watch", cls: "watch-col", value: function (g) { return score(g, curCtx).value; }, cell: function (g) { return scoreBadge(score(g, curCtx).value); } }
+    { key: "watchReason", label: "Vibe", cls: "left", type: "str", value: function (g) { var s = score(g, curCtx); return s.known ? (s.reason || "") : ""; }, cell: function (g) { var s = score(g, curCtx); if (!s.known) return '<span class="dim">-</span>'; return s.reason ? '<span class="watch-tag">' + SG.esc(s.reason) + "</span>" : '<span class="dim">-</span>'; } },
+    { key: "watch", label: "Watch", cls: "watch-col", value: function (g) { return score(g, curCtx).value; }, cell: function (g) { var s = score(g, curCtx); return s.known ? scoreBadge(s.value) : '<span class="dim">-</span>'; } }
   ];
 
   function h2hEnabled(g) {
@@ -712,6 +721,9 @@
   function renderWatch(list) {
     var box = document.getElementById("tvWatch");
     if (!box) return;
+    // Slots with a TBD matchup have no watch score, so leave them out of the
+    // games-to-watch board.
+    list = list.filter(function (g) { return score(g, curCtx).known; });
     if (!list.length) { box.innerHTML = '<p class="note">No upcoming games match the filters.</p>'; return; }
     var watchSort = document.getElementById("tvSort") && document.getElementById("tvSort").value === "kickoff";
 
