@@ -42,7 +42,8 @@
     "nc at": "north carolina at",
     "southern u": "southern",
     "nicholls state": "nicholls",
-    "presbyterian college": "presbyterian"
+    "presbyterian college": "presbyterian",
+    "utrgv": "ut rio grande valley"
   };
 });
 

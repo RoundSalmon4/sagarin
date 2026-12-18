@@ -193,9 +193,10 @@ SG.DIVISIONS = window.TeamDivisions || {};
     return "";
   };
 
-  // Inline logo for a Sagarin team name.
+  // Inline logo for a Sagarin team name. Reserve the slot when there is no
+  // logo so team names line up across rows.
   SG.teamLogo = function (name) {
-    return SG.logoById(SG.logoId(name));
+    return SG.logoById(SG.logoId(name)) || '<span class="team-logo"></span>';
   };
 
   // Split a Sagarin name like "Central Florida(UCF)" into its full and short
@@ -289,7 +290,9 @@ SG.DIVISIONS = window.TeamDivisions || {};
   SG.confLogo = function (name) {
     var logos = SG.state.logos;
     var c = logos && logos.conf && logos.conf[name];
-    if (!c) return "";
+    // Reserve the logo slot when a conference has no logo so its name still
+    // lines up with conferences that do.
+    if (!c) return '<span class="team-logo"></span>';
     var base = "assets/conf-logos/" + c.id;
     if (c.light && c.dark) {
       return '<span class="team-logo">' +
@@ -900,7 +903,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
       var opp = SG.espnTeamById ? SG.espnTeamById(oppId) : null;
       var oppName = opp ? opp.location || opp.displayName : "";
       var oppSag = SG.state.espnIdToSag ? SG.state.espnIdToSag[oppId] : null;
-      var logo = oppSag ? SG.teamLogo(oppSag.team) : SG.logoById(oppId);
+      var logo = oppSag ? SG.teamLogo(oppSag.team) : (SG.logoById(oppId) || '<span class="team-logo"></span>');
       if (g.completed && g.homeScore !== null && g.awayScore !== null) {
         var mine = isHome ? g.homeScore : g.awayScore;
         var theirs = isHome ? g.awayScore : g.homeScore;
@@ -995,7 +998,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
       "<th>Overall</th><th>Conf</th></tr></thead><tbody>";
     poll.ranks.forEach(function (r) {
       var t = r.sagarin ? SG.teamByName(r.sagarin) : null;
-      var logo = r.sagarin ? SG.teamLogo(r.sagarin) : SG.logoById(r.id);
+      var logo = r.sagarin ? SG.teamLogo(r.sagarin) : (SG.logoById(r.id) || '<span class="team-logo"></span>');
       // Use the record from the poll itself (snapshot at poll time).
       // AP/Coaches include records. CFP does not, so fall back to Sagarin (weekly snapshot aligned with CFP releases).
       var w = (r.w !== null && r.w !== undefined) ? r.w : (t ? t.w : null);
