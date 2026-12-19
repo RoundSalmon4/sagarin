@@ -258,6 +258,15 @@ a.team-link:hover { color: var(--accent); text-decoration: underline; }
 .win { color: var(--good); font-weight: 600; }
 .loss { color: var(--bad); font-weight: 600; }
 .dim { color: var(--muted); }
+.score-cell { display: inline-flex; align-items: baseline; gap: 0.35rem; white-space: nowrap; }
+.score-nums { font-weight: 600; font-variant-numeric: tabular-nums; }
+.score-status { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--muted); }
+.score-status.live { color: var(--bad); font-weight: 700; }
+.line-result { display: inline-block; font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; padding: 0.03rem 0.32rem; border-radius: 999px; border: 1px solid currentColor; }
+.line-result.cover { color: var(--good); }
+.line-result.no-cover { color: var(--bad); }
+.line-result.push { color: var(--warn); }
+.live-dot { display: inline-block; width: 0.42rem; height: 0.42rem; border-radius: 999px; background: var(--bad); margin-right: 0.25rem; vertical-align: middle; }
 
 .team-logo { display: inline-flex; align-items: center; vertical-align: middle; margin-right: 0.45rem; width: 22px; height: 22px; }
 .team-logo img { width: 22px; height: 22px; object-fit: contain; }
@@ -354,14 +363,14 @@ a.team-link:hover { color: var(--accent); text-decoration: underline; }
 .bracket-col { display: flex; flex-direction: column; justify-content: space-around; gap: 0.6rem; min-width: 230px; flex: 1; }
 .bracket-col-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); text-align: center; margin-bottom: 0.3rem; }
 .game-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-.game-team { display: flex; justify-content: space-between; gap: 0.5rem; padding: 0.35rem 0.55rem; font-size: 0.85rem; }
+.game-team { display: flex; justify-content: flex-start; gap: 0.5rem; padding: 0.35rem 0.55rem; font-size: 0.85rem; }
 .game-team + .game-team { border-top: 1px solid var(--line-soft); }
 .game-team .seed { color: var(--muted); min-width: 1.6rem; }
 .game-team .name { flex: 1 1 auto; }
 .game-team .team-logo { width: 16px; height: 16px; margin-right: 0.35rem; }
 .game-team .team-logo img { width: 16px; height: 16px; }
 .game-team.winner { font-weight: 700; color: var(--accent); }
-.game-team .score { font-variant-numeric: tabular-nums; }
+.game-team .score { margin-left: auto; font-variant-numeric: tabular-nums; }
 .site-tag { font-size: 0.68rem; color: var(--muted); padding: 0.15rem 0.55rem; background: var(--surface-2); border-top: 1px solid var(--line-soft); }
 .champ-box { border: 2px solid var(--accent); }
 
@@ -467,12 +476,14 @@ a.team-link:hover { color: var(--accent); text-decoration: underline; }
 .watch-vs { flex: 0 0 auto; color: var(--muted); font-weight: 400; }
 .watch-meta { color: var(--muted); font-size: 0.78rem; margin-top: 0.5rem; }
 .watch-sep { color: var(--muted); padding: 0 0.2rem; }
+.watch-live { margin-top: 0.45rem; font-size: 0.8rem; font-weight: 700; color: var(--ink); }
+.watch-live-score { font-variant-numeric: tabular-nums; }
+.watch-clock { color: var(--muted); font-weight: 400; margin-left: 0.25rem; }
 .watch-card.clickable { cursor: pointer; }
 .watch-card.clickable:hover { border-color: var(--accent); }
 .data-table tbody tr.clickable { cursor: pointer; }
 
-.ccg-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0.8rem; margin-bottom: 0.6rem; }
-@media (min-width: 1080px) { .ccg-board { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.ccg-board { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.8rem; margin-bottom: 0.6rem; }
 .ccg-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0.7rem 0.8rem; box-shadow: var(--shadow); }
 .ccg-conf { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); margin-bottom: 0.35rem; }
 .ccg-team { display: flex; align-items: center; gap: 0.4rem; font-weight: 600; font-size: 0.9rem; }

@@ -505,6 +505,15 @@
     return ws.length ? Math.min.apply(null, ws) : null;
   }
 
+  // A game is done for the watch board once the prefetched data says final or
+  // ESPN's live record does. The schedule table keeps showing the final score;
+  // only the recommendations move on to the next games.
+  function isFinal(g) {
+    if (g.completed) return true;
+    var rec = SG.live && SG.live.of(g.id);
+    return !!(rec && rec.state === "post");
+  }
+
   function filtered() {
     var wk = upcomingWeek();
     return games().filter(function (g) {
@@ -626,7 +635,7 @@
       '<span class="watch-team">' + teamCard(away) + "</span>" +
       '<span class="watch-vs">' + (g.neutral ? "vs" : "at") + "</span>" +
       '<span class="watch-team">' + teamCard(home) + "</span>" +
-      "</div>" +
+      "</div>" + liveLine(g) +
       '<div class="watch-meta">' + meta + "</div></article>";
   }
 
@@ -640,12 +649,41 @@
     return { favorite: spread >= 0 ? b.team : a.team, margin: Math.abs(spread) };
   }
 
+  // The live record wins once ESPN has it. Otherwise fall back to a score the
+  // weekly fetch already saved for a completed game.
+  function liveRecord(g) {
+    var rec = SG.live ? SG.live.of(g.id) : null;
+    if (rec && (rec.state === "in" || rec.state === "post")) return rec;
+    if (g.completed && g.homeScore !== null && g.homeScore !== undefined &&
+        g.awayScore !== null && g.awayScore !== undefined) {
+      return {
+        state: "post", detail: "Final",
+        away: { score: g.awayScore }, home: { score: g.homeScore }
+      };
+    }
+    return null;
+  }
+
+  // The live line for a watch card: the score plus the clock while the game is
+  // in progress, or just the final.
+  function liveLine(g) {
+    var rec = liveRecord(g);
+    if (!rec) return "";
+    var a = rec.away && rec.away.score !== undefined ? rec.away.score : null;
+    var h = rec.home && rec.home.score !== undefined ? rec.home.score : null;
+    var text = (a === null ? "-" : a) + "-" + (h === null ? "-" : h);
+    var head = rec.state === "in" ? '<span class="live-dot"></span>LIVE' : "Final";
+    var clock = rec.state === "in" && rec.detail ? ' <span class="watch-clock">' + SG.esc(rec.detail) + "</span>" : "";
+    return '<div class="watch-live">' + head + ' <span class="watch-live-score">' + SG.esc(text) + "</span>" + clock + "</div>";
+  }
+
   var COLUMNS = [
     { key: "week", label: "Wk", cls: "left" },
     { key: "date", label: "Kickoff", cls: "left", type: "str", cell: function (g) { return SG.esc(fmtWhen(g.date)); } },
     { key: "tv", label: "TV", cls: "left tv-col", type: "str", cell: function (g) { return g.tv ? SG.esc(g.tv) : '<span class="dim">TBD</span>'; } },
     { key: "away", label: "Away", cls: "left", type: "str", value: function (g) { return teamName(g.awayId, g.awayName); }, cell: function (g) { return teamCell(g.awayId, g.awayName); } },
     { key: "home", label: "Home", cls: "left", type: "str", value: function (g) { return teamName(g.homeId, g.homeName); }, cell: function (g) { return teamCell(g.homeId, g.homeName); } },
+    { key: "score", label: "Score", cls: "left score-col", type: "str", value: function (g) { var r = liveRecord(g); return r && r.away && r.home ? String(r.away.score) + "-" + String(r.home.score) : ""; }, cell: function (g) { var r = liveRecord(g); return r && SG.live ? SG.live.cell(r) : '<span class="dim">-</span>'; } },
     { key: "site", label: "Site", cls: "left", type: "str", value: function (g) { return g.city || g.venue || ""; }, cell: function (g) {
       var s = g.city || g.venue || "";
       if (!s) return '<span class="dim">-</span>';
@@ -725,9 +763,9 @@
   function renderWatch(list) {
     var box = document.getElementById("tvWatch");
     if (!box) return;
-    // Slots with a TBD matchup have no watch score, so leave them out of the
-    // games-to-watch board.
-    list = list.filter(function (g) { return score(g, curCtx).known; });
+    // Once a recommendation goes final, pick the next best game in its window.
+    // Slots with a TBD matchup have no watch score, so leave those out too.
+    list = list.filter(function (g) { return !isFinal(g) && score(g, curCtx).known; });
     if (!list.length) { box.innerHTML = '<p class="note">No upcoming games match the filters.</p>'; return; }
     var watchSort = document.getElementById("tvSort") && document.getElementById("tvSort").value === "kickoff";
 
@@ -813,6 +851,7 @@
     }
     var list = filtered();
     curCtx = context();
+    if (SG.live) SG.live.track("tv", list);
     var sorted = SG.sortRows(list, COLUMNS, sort);
     SG.buildHead(table, COLUMNS, sort, function (key) {
       SG.toggleSort(sort, key, COLUMNS);
@@ -832,7 +871,7 @@
       }
     }
     document.getElementById("tvCount").textContent = list.length + " games";
-    document.getElementById("tvNote").textContent = "Upcoming ESPN games. Sort by watchability or kickoff, filter by group, conference or team, pick a time zone. Games to watch picks the best games per window. When ESPN has no betting line, the Sagarin model line (Sag ...) is shown and used for the closeness part of the watch score. Watch score = close game + team rating + playoff impact + conference title impact + rivalry.";
+    document.getElementById("tvNote").textContent = "Upcoming ESPN games. Sort by watchability or kickoff, filter by group, conference or team, pick a time zone. Games to watch picks the best games per window. The Score column fills in from ESPN while a game is in progress. When ESPN has no betting line, the Sagarin model line (Sag ...) is shown and used for the closeness part of the watch score. Watch score = close game + team rating + playoff impact + conference title impact + rivalry.";
     renderWatch(list);
   }
 
@@ -862,6 +901,11 @@
   function init() {
     fillConf();
     syncScope();
+    if (SG.live) {
+      SG.live.onUpdate(function () {
+        if (!document.getElementById("tab-tv").classList.contains("hidden")) render();
+      });
+    }
     SG.$$("#tvScope .seg").forEach(function (seg) {
       seg.addEventListener("click", function () {
         scope = seg.dataset.scope;
