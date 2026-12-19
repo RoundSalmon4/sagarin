@@ -11,13 +11,15 @@
   var group = "";
   var showDetail = false;
 
-  // The Site column already shows the home team, so the cells stay a fixed
-  // logo plus name and every row lines up. The ranking lives in its own column.
+  // The Site column already shows the home team. The favorite's rank sits in
+  // the sortable ranking column, and the underdog's rank leads its own cell, so
+  // the badge is in front of the team on both sides. The rank slot has a fixed
+  // width, so the logos line up whether or not a team is ranked.
   function favCell(p) {
     return SG.teamLink(p.favorite, SG.teamLogo(p.favorite) + SG.esc(SG.teamFull(p.favorite)));
   }
   function dogCell(p) {
-    return SG.teamLink(p.underdog, SG.teamLogo(p.underdog) + SG.esc(SG.teamFull(p.underdog)));
+    return SG.teamLink(p.underdog, SG.apBadge(p.underdog) + SG.teamLogo(p.underdog) + SG.esc(SG.teamFull(p.underdog)));
   }
 
   // Favorite team's poll rank, used by the sortable ranking column. Unranked
@@ -30,14 +32,7 @@
     var r = SG.apRank(p.favorite);
     return r ? '<span class="ap-badge">' + SG.esc(SG.rankLabel()) + " " + r + "</span>" : '<span class="dim">-</span>';
   }
-  function dogRankVal(p) {
-    var r = SG.apRank(p.underdog);
-    return (r === null || r === undefined) ? Infinity : r;
-  }
-  function dogRankCell(p) {
-    var r = SG.apRank(p.underdog);
-    return r ? '<span class="ap-badge">' + SG.esc(SG.rankLabel()) + " " + r + "</span>" : '<span class="dim">-</span>';
-  }
+
   function siteCell(p) { return SG.esc(p.neutral ? "Neutral" : (p.home ? "at " + p.home : "")); }
 
   // The plain-language pick: the favorite and the predicted margin.
@@ -70,8 +65,7 @@
     { key: "num", label: "#", cls: "left", index: true },
     { key: "favRank", label: "AP", cls: "left poll-col", type: "num", defaultDir: 1, value: favRankVal, cell: favRankCell },
     { key: "favorite", label: "Favorite", cls: "left", type: "str", cell: favCell },
-    { key: "dogRank", label: "AP", cls: "left poll-col", type: "num", defaultDir: 1, value: dogRankVal, cell: dogRankCell },
-    { key: "underdog", label: "Underdog", cls: "left", type: "str", cell: dogCell },
+    { key: "underdog", label: "Underdog", cls: "left team-head", type: "str", cell: dogCell },
     { key: "site", label: "Site", cls: "left", type: "str", value: function (p) { return p.neutral ? "Neutral" : (p.home || ""); }, cell: siteCell }
   ].concat(MARGIN_COLUMNS, [
     { key: "money", label: "MONEY" },
@@ -91,8 +85,7 @@
     { key: "num", label: "#", cls: "left", index: true },
     { key: "favRank", label: "AP", cls: "left poll-col", type: "num", defaultDir: 1, value: favRankVal, cell: favRankCell },
     { key: "favorite", label: "Favorite", cls: "left", type: "str", cell: favCell },
-    { key: "dogRank", label: "AP", cls: "left poll-col", type: "num", defaultDir: 1, value: dogRankVal, cell: dogRankCell },
-    { key: "underdog", label: "Underdog", cls: "left", type: "str", cell: dogCell },
+    { key: "underdog", label: "Underdog", cls: "left team-head", type: "str", cell: dogCell },
     { key: "site", label: "Site", cls: "left", type: "str", value: function (p) { return p.neutral ? "Neutral" : (p.home || ""); }, cell: siteCell },
     { key: "pick", label: "Sagarin line", cls: "left", type: "str", cell: pickCell, value: function (p) { return p.pred; } },
     { key: "winPctFav", label: "Win%", cell: winPctCell, value: function (p) { return p.winPct; } },
@@ -104,8 +97,7 @@
     { key: "num", label: "#", cls: "left", index: true },
     { key: "favRank", label: "AP", cls: "left poll-col", type: "num", defaultDir: 1, value: favRankVal, cell: favRankCell },
     { key: "favorite", label: "Favorite", cls: "left", type: "str", cell: favCell },
-    { key: "dogRank", label: "AP", cls: "left poll-col", type: "num", defaultDir: 1, value: dogRankVal, cell: dogRankCell },
-    { key: "underdog", label: "Underdog", cls: "left", type: "str", cell: dogCell },
+    { key: "underdog", label: "Underdog", cls: "left team-head", type: "str", cell: dogCell },
     { key: "site", label: "Site", cls: "left", type: "str", value: function (p) { return p.home || ""; }, cell: siteCell },
     { key: "spread", label: "Spread" },
     { key: "odds", label: "Odds" },
@@ -180,10 +172,8 @@
     var columns = currentSet === "eigenvector"
       ? EIGEN_COLUMNS
       : (showDetail ? REGULAR_COLUMNS : SIMPLE_COLUMNS);
-    // The ranking columns follow whichever poll is active (CFP or AP).
-    columns.forEach(function (c) {
-      if (c.key === "favRank" || c.key === "dogRank") c.label = SG.rankLabel();
-    });
+    // The ranking column follows whichever poll is active (CFP or AP).
+    columns.forEach(function (c) { if (c.key === "favRank") c.label = SG.rankLabel(); });
     var all = currentRows();
     fillConf();
     var map = teamMap();

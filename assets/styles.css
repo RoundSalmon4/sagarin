@@ -223,6 +223,9 @@ input[type="search"] { min-width: 240px; }
 
 .data-table thead th:first-child,
 .data-table thead th.left { text-align: left; }
+/* Headers over a team cell that starts with a rank badge should sit over the
+   team, not the badge. The offset is the fixed rank slot plus its gap. */
+.data-table thead th.team-head { padding-left: 3.9rem; }
 .data-table thead th:hover { color: var(--accent); }
 .data-table thead th .arrow { color: var(--accent); font-size: 0.7rem; margin-left: 0.25rem; }
 
