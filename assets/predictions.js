@@ -12,14 +12,23 @@
   var showDetail = false;
 
   // The Site column already shows the home team, so the cells stay a fixed
-  // rank slot plus logo plus name and every row lines up.
+  // logo plus name and every row lines up. The ranking lives in its own column.
   function favCell(p) {
-    var inner = SG.apBadge(p.favorite) + SG.teamLogo(p.favorite) + SG.esc(SG.teamFull(p.favorite));
-    return SG.teamLink(p.favorite, inner);
+    return SG.teamLink(p.favorite, SG.teamLogo(p.favorite) + SG.esc(SG.teamFull(p.favorite)));
   }
   function dogCell(p) {
-    var inner = SG.apBadge(p.underdog) + SG.teamLogo(p.underdog) + SG.esc(SG.teamFull(p.underdog));
-    return SG.teamLink(p.underdog, inner);
+    return SG.teamLink(p.underdog, SG.teamLogo(p.underdog) + SG.esc(SG.teamFull(p.underdog)));
+  }
+
+  // Favorite team's poll rank, used by the sortable ranking column. Unranked
+  // games sort last.
+  function favRankVal(p) {
+    var r = SG.apRank(p.favorite);
+    return (r === null || r === undefined) ? Infinity : r;
+  }
+  function favRankCell(p) {
+    var r = SG.apRank(p.favorite);
+    return r ? '<span class="ap-badge">' + SG.esc(SG.rankLabel()) + " " + r + "</span>" : '<span class="dim">-</span>';
   }
   function siteCell(p) { return SG.esc(p.neutral ? "Neutral" : (p.home ? "at " + p.home : "")); }
 
@@ -51,6 +60,7 @@
 
   var REGULAR_COLUMNS = [
     { key: "num", label: "#", cls: "left", index: true },
+    { key: "favRank", label: "AP", cls: "left poll-col", type: "num", defaultDir: 1, value: favRankVal, cell: favRankCell },
     { key: "favorite", label: "Favorite", cls: "left", type: "str", cell: favCell },
     { key: "underdog", label: "Underdog", cls: "left", type: "str", cell: dogCell },
     { key: "site", label: "Site", cls: "left", type: "str", value: function (p) { return p.neutral ? "Neutral" : (p.home || ""); }, cell: siteCell }
@@ -70,6 +80,7 @@
   // moneylines are behind the "Show rating detail" toggle.
   var SIMPLE_COLUMNS = [
     { key: "num", label: "#", cls: "left", index: true },
+    { key: "favRank", label: "AP", cls: "left poll-col", type: "num", defaultDir: 1, value: favRankVal, cell: favRankCell },
     { key: "favorite", label: "Favorite", cls: "left", type: "str", cell: favCell },
     { key: "underdog", label: "Underdog", cls: "left", type: "str", cell: dogCell },
     { key: "site", label: "Site", cls: "left", type: "str", value: function (p) { return p.neutral ? "Neutral" : (p.home || ""); }, cell: siteCell },
@@ -81,6 +92,7 @@
 
   var EIGEN_COLUMNS = [
     { key: "num", label: "#", cls: "left", index: true },
+    { key: "favRank", label: "AP", cls: "left poll-col", type: "num", defaultDir: 1, value: favRankVal, cell: favRankCell },
     { key: "favorite", label: "Favorite", cls: "left", type: "str", cell: favCell },
     { key: "underdog", label: "Underdog", cls: "left", type: "str", cell: dogCell },
     { key: "site", label: "Site", cls: "left", type: "str", value: function (p) { return p.home || ""; }, cell: siteCell },
@@ -157,6 +169,8 @@
     var columns = currentSet === "eigenvector"
       ? EIGEN_COLUMNS
       : (showDetail ? REGULAR_COLUMNS : SIMPLE_COLUMNS);
+    // The ranking column follows whichever poll is active (CFP or AP).
+    columns.forEach(function (c) { if (c.key === "favRank") c.label = SG.rankLabel(); });
     var all = currentRows();
     fillConf();
     var map = teamMap();
