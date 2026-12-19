@@ -119,19 +119,18 @@
     };
   }
 
-  // The line used for the cover result: ESPN's number when it is posted,
-  // otherwise the Sagarin model number, always labeled.
-  function lineInfo(p) {
-    var m = marketLine(p);
-    if (m) return { text: m.text, spread: m.spread, favHome: m.spread < 0, market: true };
+  // The Sagarin model line, graded with the same cover terms as the ESPN line.
+  function sagLineInfo(p) {
     var v = (p.pred !== null && p.pred !== undefined) ? p.pred : p.spread;
     if (v === null || v === undefined || isNaN(Number(v))) return null;
-    var line = Math.abs(Number(v));
-    return {
-      text: "Sag " + p.favorite + " -" + SG.fmt(line, 1),
-      spread: line,
-      market: false
-    };
+    return { spread: Math.abs(Number(v)), market: false };
+  }
+
+  // The ESPN line used for the first cover result.
+  function lineInfo(p) {
+    var m = marketLine(p);
+    if (!m) return null;
+    return { text: m.text, spread: m.spread, favHome: m.spread < 0, market: true };
   }
 
   // Covered when the favorite beats the number, no cover when it does not,
@@ -162,7 +161,7 @@
 
   function lineCell(p) {
     var info = lineInfo(p);
-    if (!info) return '<span class="dim">-</span>';
+    if (!info) return '<span class="dim">No line</span>';
     return SG.esc(info.text) + coverBadge(p, info);
   }
 
@@ -176,7 +175,9 @@
   // The plain-language pick: the favorite and the predicted margin.
   function pickCell(p) {
     if (p.pred === null || p.pred === undefined) return '<span class="dim">-</span>';
-    return SG.esc(p.favorite) + " by " + SG.fmt(Math.abs(p.pred), 1);
+    var info = sagLineInfo(p);
+    return SG.esc(p.favorite) + " by " + SG.fmt(Math.abs(p.pred), 1) +
+      (info ? coverBadge(p, info) : "");
   }
 
   // Projected score, home team first (the site column says who is home).
@@ -249,8 +250,8 @@
   ];
 
   var NOTES = {
-    regular: "Sagarin's line for each game: the favorite, the predicted margin (PREDICTOR), the favorite's win chance, the projected score with the home team first, and the projected total. The Score column fills in from ESPN while a game is in progress, favorite score first. The Line column shows the ESPN number (the closing number once a game is final), otherwise the Sagarin number, and marks Covered, No cover, or Push. Turn on Show rating detail for every rating margin and moneyline.",
-    regularDetail: "Every Sagarin rating's predicted margin (RATING, PREDICTOR, GOLDEN_MEAN, RECENT, STRONG_RECENT), the moneyline and win chance, the projected home and away scores and total, the home margin, and the adjusted win chance and moneyline. The Score column fills in from ESPN while a game is in progress, favorite score first. The Line column shows the ESPN number (the closing number once a game is final), otherwise the Sagarin number, and marks Covered, No cover, or Push.",
+    regular: "Sagarin's line for each game: the favorite, the predicted margin (PREDICTOR), the favorite's win chance, the projected score with the home team first, and the projected total. The Score column fills in from ESPN while a game is in progress, favorite score first. The Line column shows the ESPN number (the closing number once a game is final) and marks Covered, No cover, or Push. The Sagarin line column does the same against the model number. Turn on Show rating detail for every rating margin and moneyline.",
+    regularDetail: "Every Sagarin rating's predicted margin (RATING, PREDICTOR, GOLDEN_MEAN, RECENT, STRONG_RECENT), the moneyline and win chance, the projected home and away scores and total, the home margin, and the adjusted win chance and moneyline. The Score column fills in from ESPN while a game is in progress, favorite score first. The Line column shows the ESPN number (the closing number once a game is final) and marks Covered, No cover, or Push.",
     experimental: "The same predictions adjusted for how each team performs at home and away. The Score and Line columns fill in from ESPN once the game is underway.",
     eigenvector: "A separate rating built from a team-vs-team matrix. Columns: spread, moneyline to 100, and model confidence. The Score and Line columns fill in from ESPN once the game is underway."
   };
