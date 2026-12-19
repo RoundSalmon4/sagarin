@@ -204,6 +204,11 @@ input[type="search"] { min-width: 240px; }
   box-shadow: var(--shadow);
 }
 
+/* Fixed-layout tables size their own columns from percentages, so the wrapper
+   should follow the page width. With max-content the percentages resolve
+   against a huge width and push every column after the first off screen. */
+.table-scroll-fixed { width: 100%; }
+
 .data-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 0.88rem; table-layout: auto; }
 
 .data-table thead th {
