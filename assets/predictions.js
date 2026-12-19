@@ -11,15 +11,15 @@
   var group = "";
   var showDetail = false;
 
+  // The Site column already shows the home team, so the cells stay a fixed
+  // rank slot plus logo plus name and every row lines up.
   function favCell(p) {
-    var isHome = !p.neutral && p.home && p.home === p.favorite;
     var inner = SG.apBadge(p.favorite) + SG.teamLogo(p.favorite) + SG.esc(SG.teamFull(p.favorite));
-    return (isHome ? '<span class="home-mark" title="home">@</span>' : "") + SG.teamLink(p.favorite, inner);
+    return SG.teamLink(p.favorite, inner);
   }
   function dogCell(p) {
-    var isHome = !p.neutral && p.home && p.home === p.underdog;
     var inner = SG.apBadge(p.underdog) + SG.teamLogo(p.underdog) + SG.esc(SG.teamFull(p.underdog));
-    return (isHome ? '<span class="home-mark" title="home">@</span>' : "") + SG.teamLink(p.underdog, inner);
+    return SG.teamLink(p.underdog, inner);
   }
   function siteCell(p) { return SG.esc(p.neutral ? "Neutral" : (p.home ? "at " + p.home : "")); }
 
