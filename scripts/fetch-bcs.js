@@ -41,7 +41,7 @@ const BILLINGSLEY_URL = "https://cfrc.com/";
 const ANDERSON_URL = "http://www.andersonsports.com/football/ACF_frnk.html";
 const MASSEY_URL = "https://masseyratings.com/cf/ratings";
 const WOLFE_URL = "https://wolferatings.com/ratings.htm";
-const FIRECRAWL_URL = "https://api.firecrawl.dev/v1/scrape";
+const FIRECRAWL_URL = "https://api.firecrawl.dev/v2/scrape";
 
 // Names the computer sites use that neither match a Sagarin name nor appear in
 // the shared ESPN alias list. Keys are normalized, values are Sagarin names.
