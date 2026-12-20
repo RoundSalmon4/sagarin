@@ -746,8 +746,8 @@
     { key: "week", label: "Wk", cls: "left" },
     { key: "date", label: "Kickoff", cls: "left", type: "str", cell: function (g) { return SG.esc(fmtWhen(g.date)); } },
     { key: "tv", label: "TV", cls: "left tv-col", type: "str", cell: function (g) { return g.tv ? SG.esc(g.tv) : '<span class="dim">TBD</span>'; } },
-    { key: "away", label: "Away", cls: "left", type: "str", value: function (g) { return teamName(g.awayId, g.awayName); }, cell: function (g) { return teamCell(g.awayId, g.awayName); } },
-    { key: "home", label: "Home", cls: "left", type: "str", value: function (g) { return teamName(g.homeId, g.homeName); }, cell: function (g) { return teamCell(g.homeId, g.homeName); } },
+    { key: "away", label: "Away", cls: "left team-head", type: "str", value: function (g) { return teamName(g.awayId, g.awayName); }, cell: function (g) { return teamCell(g.awayId, g.awayName); } },
+    { key: "home", label: "Home", cls: "left team-head", type: "str", value: function (g) { return teamName(g.homeId, g.homeName); }, cell: function (g) { return teamCell(g.homeId, g.homeName); } },
     { key: "score", label: "Score", cls: "left score-col", type: "str", value: function (g) { var r = liveRecord(g); return r && r.away && r.home ? String(r.away.score) + "-" + String(r.home.score) : ""; }, cell: function (g) { var r = liveRecord(g); return r && SG.live ? SG.live.cell(r) : '<span class="dim">-</span>'; } },
     { key: "site", label: "Site", cls: "left", type: "str", value: function (g) { return g.city || g.venue || ""; }, cell: function (g) {
       var s = g.city || g.venue || "";
