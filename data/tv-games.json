@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
-  "fetched_at": "2026-12-18T06:03:21.312Z",
+  "fetched_at": "2026-12-20T09:10:29.120Z",
   "season": 2026,
   "startWeek": 16,
   "games": [
@@ -90,19 +90,19 @@
       "week": 1,
       "seasonType": 3,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2226",
       "awayId": "41",
       "homeName": "FAU",
       "awayName": "UConn",
       "homeScore": null,
       "awayScore": null,
-      "tv": "ESPN",
+      "tv": "ESPNU",
       "venue": "Flagler Credit Union Stadium",
       "city": "Boca Raton, FL",
-      "spread": 1.5,
-      "details": "CONN -1.5",
-      "overUnder": 69.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874406",
@@ -110,7 +110,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "333",
       "awayId": "2132",
       "homeName": "Alabama",
@@ -120,9 +120,9 @@
       "tv": "ESPN",
       "venue": "Raymond James Stadium",
       "city": "Tampa, FL",
-      "spread": -16.5,
-      "details": "ALA -16.5",
-      "overUnder": 54.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874295",
@@ -130,7 +130,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "252",
       "awayId": "84",
       "homeName": "BYU",
@@ -140,9 +140,9 @@
       "tv": "ESPN",
       "venue": "LaVell Edwards Stadium",
       "city": "Provo, UT",
-      "spread": 1.5,
-      "details": "IU -1.5",
-      "overUnder": 43.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874296",
@@ -150,7 +150,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2633",
       "awayId": "2294",
       "homeName": "Tennessee",
@@ -160,9 +160,9 @@
       "tv": "ABC, ESPN",
       "venue": "Neyland Stadium",
       "city": "Knoxville, TN",
-      "spread": -4,
-      "details": "TENN -4",
-      "overUnder": 36.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874297",
@@ -170,7 +170,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "251",
       "awayId": "68",
       "homeName": "Texas",
@@ -180,9 +180,9 @@
       "tv": "TNT",
       "venue": "DKR-Texas Memorial Stadium",
       "city": "Austin, TX",
-      "spread": -18.5,
-      "details": "TEX -18.5",
-      "overUnder": 51.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401935634",
@@ -190,7 +190,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2571",
       "awayId": "233",
       "homeName": "S Dakota St",
@@ -200,9 +200,9 @@
       "tv": "ABC",
       "venue": "Dana J. Dykhouse Stadium",
       "city": "Brookings, SD",
-      "spread": -11.5,
-      "details": "SDST -11.5",
-      "overUnder": 55.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874298",
@@ -210,7 +210,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2390",
       "awayId": "2641",
       "homeName": "Miami",
@@ -220,9 +220,9 @@
       "tv": "TNT",
       "venue": "Hard Rock Stadium",
       "city": "Miami Gardens, FL",
-      "spread": -7,
-      "details": "MIA -7",
-      "overUnder": 64.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401935635",
@@ -230,7 +230,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "147",
       "awayId": "2617",
       "homeName": "Montana St",
@@ -240,9 +240,9 @@
       "tv": "ESPN2",
       "venue": "Bobcat Stadium (MT)",
       "city": "Bozeman, MT",
-      "spread": -7.5,
-      "details": "MTST -7.5",
-      "overUnder": 58.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874407",
@@ -260,8 +260,8 @@
       "tv": "ESPN",
       "venue": "Brooks Stadium (SC)",
       "city": "Conway, SC",
-      "spread": 6.5,
-      "details": "APP -6.5",
+      "spread": 7,
+      "details": "APP -7",
       "overUnder": 51.5
     },
     {
@@ -340,8 +340,8 @@
       "tv": "ESPN",
       "venue": "Independence Stadium",
       "city": "Shreveport, LA",
-      "spread": -8.5,
-      "details": "WASH -8.5",
+      "spread": -9.5,
+      "details": "WASH -9.5",
       "overUnder": 49.5
     },
     {
@@ -360,9 +360,9 @@
       "tv": "ESPN",
       "venue": "Caesars Superdome",
       "city": "New Orleans, LA",
-      "spread": 2.5,
-      "details": "UL -2.5",
-      "overUnder": 49.5
+      "spread": 3,
+      "details": "UL -3",
+      "overUnder": 48.5
     },
     {
       "id": "401874413",
@@ -400,9 +400,9 @@
       "tv": "CW",
       "venue": "Snapdragon Stadium",
       "city": "San Diego, CA",
-      "spread": -2.5,
-      "details": "ORST -2.5",
-      "overUnder": 66.5
+      "spread": -1.5,
+      "details": "ORST -1.5",
+      "overUnder": 64.5
     },
     {
       "id": "401874414",
@@ -440,8 +440,8 @@
       "tv": "ESPN",
       "venue": "University Stadium (NM)",
       "city": "Albuquerque, NM",
-      "spread": 2.5,
-      "details": "WYO -2.5",
+      "spread": 1.5,
+      "details": "WYO -1.5",
       "overUnder": 45.5
     },
     {
@@ -480,8 +480,8 @@
       "tv": "ABC",
       "venue": "Yankee Stadium",
       "city": "Bronx, NY",
-      "spread": -1.5,
-      "details": "NU -1.5",
+      "spread": -2.5,
+      "details": "NU -2.5",
       "overUnder": 43.5
     },
     {
@@ -622,7 +622,7 @@
       "city": "Birmingham, AL",
       "spread": -14.5,
       "details": "SC -14.5",
-      "overUnder": 45.5
+      "overUnder": 46.5
     },
     {
       "id": "401874425",
@@ -712,17 +712,17 @@
       "neutral": true,
       "completed": false,
       "homeId": "254",
-      "awayId": "-2",
+      "awayId": "2390",
       "homeName": "Utah",
-      "awayName": "TBD",
+      "awayName": "Miami",
       "homeScore": null,
       "awayScore": null,
       "tv": "TNT",
       "venue": "State Farm Stadium",
       "city": "Glendale, AZ",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": 1.5,
+      "details": "MIA -1.5",
+      "overUnder": 59.5
     },
     {
       "id": "401874429",
@@ -812,17 +812,17 @@
       "neutral": true,
       "completed": false,
       "homeId": "87",
-      "awayId": "-2",
+      "awayId": "2294",
       "homeName": "Notre Dame",
-      "awayName": "TBD",
+      "awayName": "Iowa",
       "homeScore": null,
       "awayScore": null,
       "tv": "TNT",
       "venue": "AT&T Stadium",
       "city": "Arlington, TX",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -10,
+      "details": "ND -10",
+      "overUnder": 43.5
     },
     {
       "id": "401874342",
@@ -832,17 +832,17 @@
       "neutral": true,
       "completed": false,
       "homeId": "61",
-      "awayId": "-2",
+      "awayId": "252",
       "homeName": "Georgia",
-      "awayName": "TBD",
+      "awayName": "BYU",
       "homeScore": null,
       "awayScore": null,
       "tv": "ABC, ESPN",
       "venue": "Mercedes-Benz Stadium",
       "city": "Atlanta, GA",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -17.5,
+      "details": "UGA -17.5",
+      "overUnder": 49.5
     },
     {
       "id": "401874321",
@@ -852,17 +852,17 @@
       "neutral": true,
       "completed": false,
       "homeId": "154",
-      "awayId": "-2",
+      "awayId": "251",
       "homeName": "Wake Forest",
-      "awayName": "TBD",
+      "awayName": "Texas",
       "homeScore": null,
       "awayScore": null,
       "tv": "ESPN",
       "venue": "Rose Bowl",
       "city": "Pasadena, CA",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": 3.5,
+      "details": "TEX -3.5",
+      "overUnder": 51.5
     },
     {
       "id": "401874432",
@@ -942,7 +942,7 @@
       "city": "Memphis, TN",
       "spread": -7,
       "details": "LSU -7",
-      "overUnder": 51.5
+      "overUnder": 52.5
     },
     {
       "id": "401934117",
@@ -951,18 +951,18 @@
       "seasonType": 3,
       "neutral": true,
       "completed": false,
-      "homeId": "112351",
-      "awayId": "112350",
-      "homeName": "TBA",
-      "awayName": "TBA",
+      "homeId": "147",
+      "awayId": "2571",
+      "homeName": "Montana St",
+      "awayName": "S Dakota St",
       "homeScore": null,
       "awayScore": null,
       "tv": "ESPN",
       "venue": "FirstBank Stadium",
       "city": "Nashville, TN",
-      "spread": null,
-      "details": "",
-      "overUnder": null
+      "spread": -1.5,
+      "details": "MTST -1.5",
+      "overUnder": 50.5
     },
     {
       "id": "401874300",
@@ -1025,5 +1025,5 @@
       "overUnder": null
     }
   ],
-  "signature": "81a0113e"
+  "signature": "16f34703"
 }

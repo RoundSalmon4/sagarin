@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football",
-  "fetched_at": "2026-12-18T06:03:21.142Z",
+  "fetched_at": "2026-12-20T09:09:32.123Z",
   "season": 2026,
   "teams": [
     {
@@ -2181,12 +2181,6 @@
       "displayName": "Rio Grande Red Storm",
       "location": "Rio Grande",
       "abbreviation": "RIO"
-    },
-    {
-      "id": "-2",
-      "displayName": "TBD",
-      "location": "TBD",
-      "abbreviation": "TBD"
     }
   ],
   "games": [
@@ -20334,88 +20328,88 @@
       "date": "2026-12-18T16:00Z",
       "seasonType": 3,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2226",
       "awayId": "41",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 17,
+      "awayScore": 42
     },
     {
       "id": "401874406",
       "date": "2026-12-18T19:30Z",
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "333",
       "awayId": "2132",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 37,
+      "awayScore": 27
     },
     {
       "id": "401874295",
       "date": "2026-12-19T01:00Z",
       "seasonType": 3,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "252",
       "awayId": "84",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 31,
+      "awayScore": 21
     },
     {
       "id": "401874296",
       "date": "2026-12-19T17:00Z",
       "seasonType": 3,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2633",
       "awayId": "2294",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 24,
+      "awayScore": 25
     },
     {
       "id": "401874297",
       "date": "2026-12-19T20:30Z",
       "seasonType": 3,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "251",
       "awayId": "68",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 44,
+      "awayScore": 18
     },
     {
       "id": "401935634",
       "date": "2026-12-19T21:00Z",
       "seasonType": 3,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2571",
       "awayId": "233",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 38,
+      "awayScore": 14
     },
     {
       "id": "401874298",
       "date": "2026-12-20T00:30Z",
       "seasonType": 3,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "2390",
       "awayId": "2641",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 35,
+      "awayScore": 33
     },
     {
       "id": "401935635",
       "date": "2026-12-20T01:00Z",
       "seasonType": 3,
       "neutral": false,
-      "completed": false,
+      "completed": true,
       "homeId": "147",
       "awayId": "2617",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 32,
+      "awayScore": 20
     },
     {
       "id": "401874407",
@@ -20677,7 +20671,7 @@
       "neutral": true,
       "completed": false,
       "homeId": "254",
-      "awayId": "-2",
+      "awayId": "2390",
       "homeScore": null,
       "awayScore": null
     },
@@ -20732,7 +20726,7 @@
       "neutral": true,
       "completed": false,
       "homeId": "87",
-      "awayId": "-2",
+      "awayId": "2294",
       "homeScore": null,
       "awayScore": null
     },
@@ -20743,7 +20737,7 @@
       "neutral": true,
       "completed": false,
       "homeId": "61",
-      "awayId": "-2",
+      "awayId": "252",
       "homeScore": null,
       "awayScore": null
     },
@@ -20754,7 +20748,7 @@
       "neutral": true,
       "completed": false,
       "homeId": "154",
-      "awayId": "-2",
+      "awayId": "251",
       "homeScore": null,
       "awayScore": null
     },
@@ -20799,6 +20793,17 @@
       "completed": false,
       "homeId": "99",
       "awayId": "66",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "id": "401934117",
+      "date": "2027-01-12T00:30Z",
+      "seasonType": 3,
+      "neutral": true,
+      "completed": false,
+      "homeId": "147",
+      "awayId": "2571",
       "homeScore": null,
       "awayScore": null
     }
@@ -20917,11 +20922,11 @@
       "pa": 29.167
     },
     "41": {
-      "oy": 441.8,
-      "pp": 32.33,
-      "gp": 12,
-      "dy": 375.667,
-      "pa": 24.417
+      "oy": 437.6,
+      "pp": 33.08,
+      "gp": 13,
+      "dy": 382.231,
+      "pa": 23.846
     },
     "43": {
       "oy": 390.8,
@@ -21050,11 +21055,11 @@
       "pa": 28.083
     },
     "84": {
-      "oy": 410.8,
-      "pp": 31.92,
-      "gp": 13,
-      "dy": 291.462,
-      "pa": 14.385
+      "oy": 406.6,
+      "pp": 31.14,
+      "gp": 14,
+      "dy": 294.357,
+      "pa": 15.571
     },
     "87": {
       "oy": 453.2,
@@ -21491,11 +21496,11 @@
       "pa": 17
     },
     "252": {
-      "oy": 398.1,
-      "pp": 31.67,
-      "gp": 12,
-      "dy": 303.167,
-      "pa": 18.667
+      "oy": 393,
+      "pp": 31.62,
+      "gp": 13,
+      "dy": 307,
+      "pa": 18.846
     },
     "253": {
       "oy": 433.3,
@@ -21680,11 +21685,11 @@
       "pa": 39.75
     },
     "333": {
-      "oy": 403.5,
-      "pp": 35.67,
-      "gp": 12,
-      "dy": 310.333,
-      "pa": 18.25
+      "oy": 405.9,
+      "pp": 35.77,
+      "gp": 13,
+      "dy": 320,
+      "pa": 18.923
     },
     "338": {
       "oy": 370.3,
@@ -21876,11 +21881,11 @@
       "pa": 46.286
     },
     "2132": {
-      "oy": 431.4,
-      "pp": 29.58,
-      "gp": 12,
-      "dy": 458.5,
-      "pa": 31.333
+      "oy": 431.8,
+      "pp": 29.38,
+      "gp": 13,
+      "dy": 456.692,
+      "pa": 31.769
     },
     "2142": {
       "oy": 330.5,
@@ -21960,11 +21965,11 @@
       "pa": 18.917
     },
     "2226": {
-      "oy": 449.8,
-      "pp": 38.33,
-      "gp": 12,
-      "dy": 456.75,
-      "pa": 31.917
+      "oy": 450.7,
+      "pp": 36.69,
+      "gp": 13,
+      "dy": 451.385,
+      "pa": 32.692
     },
     "2229": {
       "oy": 375.8,
@@ -22660,5 +22665,5 @@
       "pa": 25.111
     }
   },
-  "signature": "5cf275a1"
+  "signature": "b0a5f7a7"
 }
