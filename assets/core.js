@@ -580,6 +580,28 @@ SG.DIVISIONS = window.TeamDivisions || {};
 
   // -------------------------------------------------------------- matchup
 
+  // Top two teams in the active poll, CFP when it is published and AP otherwise.
+  function topTwoPollTeams() {
+    var ap = SG.state.ap;
+    if (!ap || !ap.byTeam) return null;
+    var ranked = Object.keys(ap.byTeam)
+      .map(function (name) { return { name: name, rank: ap.byTeam[name] }; })
+      .filter(function (r) { return Number(r.rank) === 1 || Number(r.rank) === 2; })
+      .sort(function (a, b) { return Number(a.rank) - Number(b.rank); });
+    if (ranked.length < 2) return null;
+    return [ranked[0].name, ranked[1].name];
+  }
+
+  function selectValue(sel, value) {
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === value) {
+        sel.value = value;
+        return true;
+      }
+    }
+    return false;
+  }
+
   SG.fillTeamSelects = function (method) {
     if (!SG.state.data) return;
     method = method || document.getElementById("methodSelect").value || "rating";
@@ -604,10 +626,17 @@ SG.DIVISIONS = window.TeamDivisions || {};
     var currentB = b.value;
     a.innerHTML = html;
     b.innerHTML = html;
-    if (a.querySelector('option[value="' + currentA + '"]')) a.value = currentA;
-    else if (a.options.length > 1) a.value = a.options[1].value;
-    if (b.querySelector('option[value="' + currentB + '"]')) b.value = currentB;
-    else if (b.options.length > 0) b.value = b.options[0].value;
+    // Default the matchup to the top two teams in the active poll, with the
+    // higher-ranked team at home. A real selection always wins over the default.
+    var top = topTwoPollTeams();
+    var defaultA = top ? top[1] : "";
+    var defaultB = top ? top[0] : "";
+    if (!(currentA && selectValue(a, currentA))) {
+      if (!(defaultA && selectValue(a, defaultA)) && a.options.length > 1) a.value = a.options[1].value;
+    }
+    if (!(currentB && selectValue(b, currentB))) {
+      if (!(defaultB && selectValue(b, defaultB)) && b.options.length > 0) b.value = b.options[0].value;
+    }
   };
 
   SG.renderMatchup = function () {
@@ -703,7 +732,7 @@ SG.DIVISIONS = window.TeamDivisions || {};
     var proj = document.getElementById("matchupResult");
     if (proj) {
       if (!ratingAvailable) {
-        proj.innerHTML = '<div class="h2h-proj-cards"><div class="h2h-proj-card"><div class="h2h-proj-site">No data</div><div class="h2h-proj-fav">—</div><div class="h2h-proj-margin"><span class="dim">N/A</span></div><div class="h2h-proj-bar"></div><div class="h2h-proj-probs"><span class="dim">Rating data unavailable for one or both teams.</span></div></div></div>';
+        proj.innerHTML = '<div class="h2h-proj-cards"><div class="h2h-proj-card"><div class="h2h-proj-site">No data</div><div class="h2h-proj-fav">-</div><div class="h2h-proj-margin"><span class="dim">N/A</span></div><div class="h2h-proj-bar"></div><div class="h2h-proj-probs"><span class="dim">Rating data unavailable for one or both teams.</span></div></div></div>';
       } else {
         var html = '<div class="h2h-proj-cards">';
         scenarios.forEach(function (s) {
