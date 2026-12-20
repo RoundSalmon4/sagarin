@@ -27,7 +27,8 @@ Live at https://www.roundsalmon4.com/sagarin/ (the github.io URL redirects there
   conference and projected overall records, including the projected conference title game
   (played at a neutral site where the league does it there, otherwise at the higher seed
   and folded into records), with the projected champion and runner-up marked. Schedules
-  come from a prefetched ESPN file, so the browser never calls ESPN directly. When ESPN
+  come from a prefetched ESPN file; the browser only calls ESPN for live scores and closing
+  lines. When ESPN
   FPI is selected, teams are re-ranked by FPI score (highest to lowest) rather than
   trusting ESPN's published ranks, and FPI-specific resume weights are applied in the
   conference view. No predictor fallback is used; teams without FPI data show N/A.
@@ -45,10 +46,9 @@ Live at https://www.roundsalmon4.com/sagarin/ (the github.io URL redirects there
   score are not shown; each section shows at most 3 games.
 
   Watch score formula: **35% closeness** (market line when posted, otherwise Sagarin margin),
-  **25% playoff stakes**, **15% team quality**, **10% rivalry**, **10% conference championship
-  implications** (CCG game, division clincher, elimination game, or cross-division CCG matchup),
-  and **5% division race** (same-division matchups with division title implications). Non-CCG,
-  non-division games renormalize weights (divide by 0.85).
+  **25% playoff stakes**, **15% team quality**, **10% rivalry**, and **10% conference
+  championship implications** (CCG game, division clincher, elimination game, or cross-division
+  CCG matchup). Games without CCG implications renormalize weights (divide by 0.85).
 - **Playoff Predictor tab** - a projected CFP field built from the ratings. Conference
   champions come from projected final conference records (real results for games played,
   predicted winners for the rest); in the 12-team field the top two play a projected title
@@ -283,7 +283,9 @@ these sources:
   Jeff Sagarin's work, shown here for personal, non-commercial reading.
 - **The ESPN API** (site.web.api.espn.com) - team and game schedules, the scoreboard
   (kickoff time, TV listing, betting line, venue) and the rankings endpoint. ESPN's data
-  belongs to ESPN. It is prefetched by the GitHub Action, so a visitor's browser never calls ESPN.
+  belongs to ESPN. Schedules, lines and rankings are prefetched by the GitHub Action; the
+  browser also calls ESPN's public scoreboard and odds endpoints for live scores and closing
+  lines.
 - **The Associated Press Top 25 and the AFCA Coaches Poll** - read from ESPN's rankings
   endpoint. The AP poll is the Associated Press's and the coaches poll is the AFCA's.
 - **The College Football Playoff rankings** - read from the CFP site's rankings API. The
@@ -428,9 +430,10 @@ takes `--penalty` and `--refresh`; `fetch-cfp-fields.js` takes `--season` and `-
   prints a separate edge for each rating column and the site uses the matching one.
 - Win percentages are an estimate from a normal model with a standard deviation of 15.5
   points. The point spread is the part that comes from the source.
-- ESPN schedules are prefetched by the Action into `data/espn-games.json`; the browser
-  never calls ESPN. Sagarin names are matched to ESPN teams with `assets/team-alias.js`;
-  265 of the 266 rated teams have a schedule (UTRGV is not in ESPN's list).
+- ESPN schedules are prefetched by the Action into `data/espn-games.json`; live scores and
+  closing lines are requested from ESPN in the browser by `assets/live.js`. Sagarin names are
+  matched to ESPN teams with `assets/team-alias.js`; 265 of the 266 rated teams have a
+  schedule (UTRGV is not in ESPN's list).
 - The head to head offense, defense and points per game come from ESPN's per-team
   statistics endpoint and are stored in the same file. Total offense and total defense are
   yards per game, points per game is scoring, and each rank counts every rated team that

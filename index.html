@@ -217,8 +217,9 @@
         <summary>What the watch score and tags mean</summary>
         <p>The watch score runs 0 to 100 and higher is better. It blends how close the game
         projects (35%, from the betting line when one is posted and otherwise the Sagarin
-        margin), what the result could do to the projected playoff field (25%), the
-        two teams' combined rating (15%), whether it is a rivalry (10%), and for games with
+        margin), what the result could do to the projected playoff field (25%, and 35%
+        for the championship; the stakes value rises with each playoff round), the two
+        teams' combined rating (15%), whether it is a rivalry (10%), and for games with
         conference championship implications (a result that changes who plays in the
         conference title game) an additional 10%. Every game is rescaled to a 0 to 100
         range by dividing by the total weight that applies, so the best possible game
@@ -236,9 +237,12 @@
         game), <strong>Elimination watch</strong> (a projected field team in a close game),
         <strong>Bubble watch</strong> (two teams just outside the field), <strong>Toss-up</strong>
         (a near coin-flip projected margin), <strong>Ranked matchup</strong> (two ranked teams)
-        and <strong>Quality teams</strong> (a high combined rating). Bowl and playoff games are
-        tagged <strong>Playoff Game</strong> when they are first-round CFP matchups and use the
-        season tags otherwise; a conference title game is tagged <strong>Conference Championship</strong>.</p>
+        and <strong>Quality teams</strong> (a high combined rating). Bowl games use the season
+        tags. CFP playoff games are tagged by round: <strong>Playoff Game</strong> for the
+        first round, <strong>Playoff Second Round</strong> in the 24-team format,
+        <strong>Playoff Quarterfinal</strong>, <strong>Playoff Semifinal</strong> and
+        <strong>National Championship</strong>. A conference title game is tagged
+        <strong>Conference Championship</strong>.</p>
       </details>
       <h2 class="section-title">Games to watch</h2>
       <div id="tvWatch" class="watch-board"></div>

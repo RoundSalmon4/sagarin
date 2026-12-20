@@ -34,6 +34,7 @@
       conferenceTitleGames: true,
       byeSeeds: 4,
       firstRoundHosts: [5, 6, 7, 8],
+      rounds: ["First Round", "Quarterfinal", "Semifinal", "Championship"],
       resultSources: ["data/sim-12", "data/cfp-fields.json"]
     },
     "24": {
@@ -43,6 +44,7 @@
       conferenceTitleGames: false,
       byeSeeds: 8,
       firstRoundHosts: [9, 10, 11, 12, 13, 14, 15, 16],
+      rounds: ["First Round", "Second Round", "Quarterfinal", "Semifinal", "Championship"],
       resultSources: ["data/sim-24"]
     }
   };

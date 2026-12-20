@@ -27,6 +27,17 @@
   var METHOD = "predictor";
   var curCtx = null;
 
+  // Playoff stakes by bracket round. The 12-team bracket goes first round,
+  // quarterfinals, semifinals, championship. The 24-team bracket adds a second
+  // round between the first round and the quarterfinals.
+  var PLAYOFF_STAKES = {
+    "First Round": 0.55,
+    "Second Round": 0.62,
+    "Quarterfinal": 0.7,
+    "Semifinal": 0.85,
+    "Championship": 1
+  };
+
   function games() {
     return (SG.state.tv && SG.state.tv.games) || [];
   }
@@ -64,7 +75,7 @@
   // Field and bubble come from the predictor simulation. Field membership
   // follows the playoff format: the highest simulated team in each P4
   // conference, the top G6 team, then the highest-probability remaining teams
-  // to fill 12 spots. Bubble teams are the remaining teams at 5% or better,
+  // to fill the format's field. Bubble teams are the remaining teams at 5% or better,
   // plus the three G6 teams with the most simulated field probability.
   // Without a simulation file, fall back to the deterministic projection.
   function context() {
@@ -74,11 +85,13 @@
     var byTeam = {};
     SG.state.data.teams.forEach(function (t) { byTeam[t.team] = t; });
 
-    // Watch scoring reads the simulation for the default playoff format. With
-    // the 12-team format removed from assets/formats.js this automatically
-    // switches to the 24-team sim (method-specific files, e.g.
-    // data/sim-12-predictor.json).
+    // Watch scoring reads the simulation for the default playoff format from
+    // assets/formats.js (method-specific files, e.g. data/sim-24-predictor.json).
     var watchFormat = SG.DEFAULT_FORMAT || "12";
+    var fmt = SG.FORMATS ? SG.FORMATS.get(watchFormat) : null;
+    var seedsCount = fmt ? fmt.seeds : 12;
+    var byeSeeds = fmt ? fmt.byeSeeds : 4;
+    var roundNames = (fmt && fmt.rounds) || ["First Round", "Quarterfinal", "Semifinal", "Championship"];
     var sim = watchFormat === "12"
       ? (SG.state.sim12Method || SG.state.sim12)
       : (SG.state.sim24Method || SG.state.sim24);
@@ -107,7 +120,7 @@
 
       // At-large spots: highest simulated field probability remaining.
       var rest = Object.keys(ctx.prob).sort(function (x, y) { return ctx.prob[y] - ctx.prob[x]; });
-      for (var i = 0; i < rest.length && Object.keys(ctx.field).length < 12; i++) add(rest[i]);
+      for (var i = 0; i < rest.length && Object.keys(ctx.field).length < seedsCount; i++) add(rest[i]);
 
       // Bubble: outside the field, 5% or better, plus the three best G6 teams.
       Object.keys(ctx.prob).forEach(function (name) {
@@ -120,7 +133,7 @@
       }).sort(function (x, y) { return ctx.prob[y] - ctx.prob[x]; }).slice(0, 3);
       g6Bubble.forEach(function (name) { ctx.bubble[name] = true; });
     } else if (SG.playoffField) {
-      var f = SG.playoffField(12, METHOD);
+      var f = SG.playoffField(watchFormat, METHOD);
       ((f && f.seeds) || []).forEach(function (t) { if (t) ctx.field[t.team] = true; });
       var ranked = (f && f.atLarge) || [];
       var n = 0;
@@ -150,28 +163,28 @@
         }
       });
     }
-    // [12-TEAM ONLY] Playoff first-round matchups from the 12-team field.
+    // Playoff first-round matchups from the projected field. The lower half of
+    // the seeds hosts the corresponding top-half seed.
     var playoffSet = {};
-    var pf = SG.playoffField ? SG.playoffField(12, METHOD) : null;
+    var pf = SG.playoffField ? SG.playoffField(watchFormat, METHOD) : null;
     if (pf && pf.seeds) {
-      [[8,9],[5,12],[7,10],[6,11]].forEach(function(p) {
-        var t1 = pf.seeds[p[0]], t2 = pf.seeds[p[1]];
+      for (var s = byeSeeds + 1; s <= seedsCount - byeSeeds; s++) {
+        var t1 = pf.seeds[s], t2 = pf.seeds[seedsCount - (s - byeSeeds) + 1];
         if (t1 && t2) {
           var key = [SG.normalizeName(t1.team), SG.normalizeName(t2.team)].sort().join("|");
           playoffSet[key] = true;
         }
-      });
+      }
     }
-    // Once the committee's field is published, record which teams are in it and
-    // the top four. Postseason tags should come from this, not from the stale
-    // simulation field.
-    // [12-TEAM ONLY] The published CFP field is a 12-team concept.
+    // Once the committee's field is published, record which teams are in it.
+    // Postseason tags should come from this, not from the stale simulation
+    // field. The published field matches the active format's seed count.
     ctx.actualField = null;
     var fields = SG.state.cfpFields;
     var season = SG.state.data && SG.state.data.meta && SG.state.data.meta.season;
     if (fields && fields.seasons && fields.seasons[String(season)]) {
       var entry = fields.seasons[String(season)];
-      if (entry.field && entry.field.length === 12) {
+      if (entry.field && entry.field.length === seedsCount) {
         ctx.actualField = {};
         entry.field.forEach(function (f) { ctx.actualField[f.team] = true; });
       }
@@ -179,6 +192,38 @@
     ctx.ccgMatchups = ccgSet;
     ctx.ccgTop2 = ccgTop2;
     ctx.playoffMatchups = playoffSet;
+
+    // Actual playoff round for each postseason game. The round sizes come from
+    // the active format, so date order assigns the round for 12 or 24 teams
+    // without hard-coding dates. Only games between two teams in the published
+    // field count.
+    ctx.playoffRounds = {};
+    if (ctx.actualField && SG.state.tv && SG.state.tv.games) {
+      var cfpGames = SG.state.tv.games.filter(function (g) {
+        if (g.seasonType !== 3) return false;
+        var an = SG.state.espnIdToSag && SG.state.espnIdToSag[g.awayId];
+        var hn = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
+        return !!(an && hn && ctx.actualField[an.team] && ctx.actualField[hn.team]);
+      }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+      var roundSizes = {
+        "First Round": (seedsCount - byeSeeds) / 2,
+        "Second Round": byeSeeds,
+        "Quarterfinal": 4,
+        "Semifinal": 2,
+        "Championship": 1
+      };
+      var idx = 0;
+      roundNames.forEach(function (round) {
+        var count = roundSizes[round] || 0;
+        for (var k = 0; k < count && idx < cfpGames.length; k++, idx++) {
+          var g = cfpGames[idx];
+          var an = SG.state.espnIdToSag[g.awayId];
+          var hn = SG.state.espnIdToSag[g.homeId];
+          var key = [SG.normalizeName(an.team), SG.normalizeName(hn.team)].sort().join("|");
+          ctx.playoffRounds[key] = round;
+        }
+      });
+    }
 
     return ctx;
   }
@@ -305,11 +350,11 @@
 
     // Actual conference championship game or playoff game take priority over
     // implications labels. A CCG game is an actual title game, not just one
-    // with CCG implications. A playoff game is a first-round CFP matchup.
+    // with CCG implications. A playoff game is a CFP bracket game.
     // CCG detection matches either the exact projected matchup, or (more
     // robustly) both teams being the projected top-2 of the same conference.
     // This handles cases where the conference tiebreakers differ from the model.
-    var isCCGGame = false, isPlayoffGame = false;
+    var isCCGGame = false, isPlayoffGame = false, playoffRound = null;
     if (a && b) {
       var gKey = [SG.normalizeName(na), SG.normalizeName(nb)].sort().join("|");
       // Exact matchup from projected standings
@@ -328,9 +373,16 @@
           }
         });
       }
-      // Playoff first-round matchups. In the postseason ESPN restarts weeks at
-      // 1, so use seasonType as well as the week guard.
-      if (ctx.playoffMatchups && ctx.playoffMatchups[gKey] && (g.week >= 15 || isPost)) isPlayoffGame = true;
+      // Playoff round from the published field. In the postseason ESPN restarts
+      // weeks at 1, so use seasonType as well as the week guard. The projected
+      // first-round map is a fallback when the field has not been published.
+      if (isPost && ctx.playoffRounds && ctx.playoffRounds[gKey]) {
+        isPlayoffGame = true;
+        playoffRound = ctx.playoffRounds[gKey];
+      } else if (ctx.playoffMatchups && ctx.playoffMatchups[gKey] && (g.week >= 15 || isPost)) {
+        isPlayoffGame = true;
+        playoffRound = "First Round";
+      }
     }
 
     // Conference championship games between two playoff locks still carry
@@ -342,6 +394,11 @@
       stakes = 0.6;
     }
 
+    // Playoff games get progressively larger stakes as the bracket narrows.
+    if (isPlayoffGame && PLAYOFF_STAKES[playoffRound] !== undefined) {
+      stakes = Math.max(stakes, PLAYOFF_STAKES[playoffRound]);
+    }
+
     // Component weights. Every game is divided by the sum of the weights that
     // apply to it, so a perfect game scores exactly 100 whether or not the
     // conference-title component is in play.
@@ -351,8 +408,10 @@
     var hasCCG = ccgImplications > 0 || isCCGGame;
     var ccgWeight = isCCGGame ? 1 : ccgImplications;
     var W = { closeness: 0.35, stakes: 0.25, quality: 0.15, rival: 0.10, ccg: 0.10 };
-    var totalWeight = W.closeness + W.stakes + W.quality + W.rival;
-    var weighted = W.closeness * closeness + W.stakes * stakes + W.quality * quality + W.rival * rival;
+    // The championship gets its own, heavier stakes component.
+    var stakesWeight = playoffRound === "Championship" ? 0.35 : W.stakes;
+    var totalWeight = W.closeness + stakesWeight + W.quality + W.rival;
+    var weighted = W.closeness * closeness + stakesWeight * stakes + W.quality * quality + W.rival * rival;
     if (hasCCG) {
       totalWeight += W.ccg;
       weighted += W.ccg * ccgWeight;
@@ -362,7 +421,13 @@
     // Postseason bowl games have no playoff stakes to watch: the field is set.
     // Keep their labels to matchup quality, closeness and rivalry.
     var reason;
-    if (isPlayoffGame) reason = "Playoff Game";
+    if (isPlayoffGame) {
+      if (playoffRound === "Championship") reason = "National Championship";
+      else if (playoffRound === "Semifinal") reason = "Playoff Semifinal";
+      else if (playoffRound === "Quarterfinal") reason = "Playoff Quarterfinal";
+      else if (playoffRound === "Second Round") reason = "Playoff Second Round";
+      else reason = "Playoff Game";
+    }
     else if (isCCGGame) reason = "Conference Championship";
     else if (isPost) {
       if (rival) reason = "Rivalry";
@@ -871,7 +936,7 @@
       }
     }
     document.getElementById("tvCount").textContent = list.length + " games";
-    document.getElementById("tvNote").textContent = "Upcoming ESPN games. Sort by watchability or kickoff, filter by group, conference or team, pick a time zone. Games to watch picks the best games per window. The Score column fills in from ESPN while a game is in progress. When ESPN has no betting line, the Sagarin model line (Sag ...) is shown and used for the closeness part of the watch score. Watch score = close game + team rating + playoff impact + conference title impact + rivalry.";
+    document.getElementById("tvNote").textContent = "Upcoming ESPN games. Sort by watchability or kickoff, filter by group, conference or team, pick a time zone. Games to watch picks the best games per window. The Score column fills in from ESPN while a game is in progress. When ESPN has no betting line, the Sagarin model line (Sag ...) is shown and used for the closeness part of the watch score. Watch score = close game + team rating + playoff impact + conference title impact (12-team format) + rivalry.";
     renderWatch(list);
   }
 

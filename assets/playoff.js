@@ -407,31 +407,32 @@
     return { seeds: seeds, bid: bid, atLarge: challengers };
   }
 
-  // [12-TEAM ONLY] The committee's published field. When the 12-team format is
-  // dropped, generalize this to read the format's field (and drop the
-  // `Number(format) !== 12` guard).
-  // The committee's actual field, once published, should drive the 12-team
-  // bracket instead of a projection. Map the stored seed order to the current
-  // team objects so ratings, logos and records stay live. Returns null until
-  // the field for the current season exists.
+  // The committee's published field. When the field for the active format is
+  // published, it should drive the bracket instead of a projection. Map the
+  // stored seed order to the current team objects so ratings, logos and records
+  // stay live. Returns null until that field exists.
   function actualField(format) {
-    if (Number(format) !== 12) return null;
+    var seedsCount = Number(format) || 12;
     var raw = SG.state.cfpFields;
     if (!raw || !raw.seasons) return null;
     var season = SG.state.data && SG.state.data.meta && SG.state.data.meta.season;
     var entry = raw.seasons[String(season)];
-    if (!entry || !entry.field || entry.field.length !== 12) return null;
+    if (!entry || !entry.field || entry.field.length !== seedsCount) return null;
     var seeds = [null];
     var bid = {};
     var byName = {};
     SG.state.data.teams.forEach(function (t) { byName[t.team] = t; });
     // The stored field has the seed order but some bid types are missing. A
-    // conference champion in the field gets the auto bid for that conference.
+    // conference champion in the 12-team field gets the auto bid for that
+    // conference. The 24-team format has no title games, so use its stored
+    // bids only.
     var ccgWinners = {};
-    var ccgMap = getActualCcgs().matchups;
-    Object.keys(ccgMap).forEach(function (c) {
-      if (ccgMap[c].completed) ccgWinners[ccgMap[c].winner] = c;
-    });
+    if (seedsCount === 12) {
+      var ccgMap = getActualCcgs().matchups;
+      Object.keys(ccgMap).forEach(function (c) {
+        if (ccgMap[c].completed) ccgWinners[ccgMap[c].winner] = c;
+      });
+    }
     for (var i = 0; i < entry.field.length; i++) {
       var f = entry.field[i];
       var team = byName[f.team];
@@ -837,7 +838,7 @@
   function fieldIsSet() {
     var ap = SG.state.ap;
     var hasCfp = !!(ap && ap.primary === "cfp" && ap.byTeam);
-    return Number(view.format) === 12 && !!view.field && !!view.field.actual && hasCfp;
+    return !!view.field && !!view.field.actual && hasCfp;
   }
 
   function render() {
@@ -901,7 +902,10 @@
           (fieldIsActual
             ? "the field and seeds are the CFP committee's; the top four get byes and seeds 5-8 host seeds 9-12."
             : "the field seeds 1-12 on the resume score, the top four get byes and seeds 5-8 host seeds 9-12.")
-        : "24-team (proposed 2027): 19 at-large, the four Power 4 regular-season champions, and the highest Group of 6 team; the field seeds 1-24 on the resume score, with seeds 1-8 earning a bye and a home game and seeds 9-16 hosting the first round.") +
+        : "24-team (proposed 2027): 19 at-large, the four Power 4 regular-season champions, and the highest Group of 6 team; " +
+          (fieldIsActual
+            ? "the field and seeds are the CFP committee's; seeds 1-8 earn a bye and a home game and seeds 9-16 host the first round."
+            : "the field seeds 1-24 on the resume score, with seeds 1-8 earning a bye and a home game and seeds 9-16 hosting the first round.")) +
       " In the projection model, the G6 spot, the at-large spots and the seeds use a resume score: " + weightLabel + " rating minus " +
       AT_LARGE_LOSS_PENALTY + " points per projected loss plus " + AT_LARGE_SOS_WEIGHT +
       " points for every point the schedule sits above the FBS average" + scheduleNote + ", plus " +
@@ -1144,7 +1148,7 @@
 
   // Load method-specific simulation data (sim-12-METHOD.json / sim-24-METHOD.json)
   // into SG.state.sim12Method / SG.state.sim24Method for the bubble table.
-  // No fallback to another method's sim — if the file is missing, bubble shows nothing.
+  // No fallback to another method's sim. If the file is missing, bubble shows nothing.
   function loadMethodSimData(method, done) {
     function loadSim(url, fmt) {
       return fetch(url).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (data) {

@@ -40,8 +40,8 @@ Delete the functions below (they are marked `[12-TEAM ONLY]`):
 
 - `ccgOutcomes`, `getActualCcgs`, `getCcgGameIds`, `ccgResult`,
   `ccgMatchups`, `renderCcg`, and the `NEUTRAL_CCG` table.
-- `actualField` — either delete it, or generalize it to read the format's
-  published field. It currently returns `null` for any format other than 12.
+- `actualField` is already generalized: it reads the format's published field
+  and returns `null` until a field with that seed count exists.
 
 Remove the 12-team branches:
 
@@ -85,8 +85,9 @@ Keep `FIELD_FORMATS`-independent helpers: `projectedRecords`, `simContext`,
 
 - Change the format loop from `[12, 24]` to `[24]`.
 - Delete `data/sim-12-*.json` and stop refitting 12-team data.
-- `data/cfp-fields.json` holds the committee's field; keep it only if a
-  generalized `actualField` is added for the 24-team field.
+- `data/cfp-fields.json` holds the committee's field; `actualField` now reads
+  the active format's seed count, so the 24-team field uses it once a 24-entry
+  field is published.
 
 ## 7. Verify
 
