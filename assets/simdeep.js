@@ -66,15 +66,16 @@
   }
 
   function updateFilterRowStates() {
-    var format = document.getElementById("simdeepFormat") ? document.getElementById("simdeepFormat").value : "12";
-    var disableConf = format === "24";
+    // Conference champions are used in both formats: title-game winners in the
+    // 12-team field, regular-season champions in the 24-team field (Power 4
+    // champions earn automatic bids).
     document.querySelectorAll(".simdeep-param-btn[data-param='confChamp']").forEach(function (btn) {
-      btn.disabled = disableConf;
-      btn.style.opacity = disableConf ? "0.3" : "1";
-      btn.title = disableConf ? "Conference champions are not used in the 24-team format" : btn.title;
+      btn.disabled = false;
+      btn.style.opacity = "1";
+      btn.title = "Filter by conference champion";
     });
     document.querySelectorAll(".simdeep-conf-champ").forEach(function (sel) {
-      sel.disabled = disableConf;
+      sel.disabled = false;
     });
   }
 
@@ -956,8 +957,10 @@
       if (seed <= 4) return "elite8";  // quarters
       if (seed <= 12) return "round16"; // first round
     } else {
-      // 24-team: seeds 1-8 get bye to round of 16, seeds 9-24 play round of 32
-      if (seed <= 8) return "elite8";
+      // 24-team: seeds 1-8 get a bye to the round of 16, seeds 9-24 play in the
+      // first round (round of 32). Fallback only; newer runs record the actual
+      // furthest round.
+      if (seed <= 8) return "round16";
       if (seed <= 24) return "round32";
     }
     return "madefield";
@@ -1356,7 +1359,7 @@
 
   function calculateTeamDistribution(teamName, runs) {
     var seedCounts = {};
-    var roundCounts = { champion: 0, runnerup: 0, final4: 0, elite8: 0, round16: 0, madefield: 0, missed: 0 };
+    var roundCounts = { champion: 0, runnerup: 0, final4: 0, elite8: 0, round16: 0, round32: 0, madefield: 0, missed: 0 };
     var bidCounts = { p4: 0, g6: 0, atlarge: 0, none: 0 };
     var championCount = 0;
     var totalRuns = runs.length;

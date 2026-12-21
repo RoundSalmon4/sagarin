@@ -1,8 +1,8 @@
 # Removing a playoff format
 
-The site supports two playoff formats: the current 12-team field and a proposed
-24-team field. The 12-team field is scheduled to be dropped after the 2026-27
-season.
+The site supports two playoff formats: the current 12-team field and the
+24-team field starting in 2027. The 12-team field is scheduled to be dropped
+after the 2026-27 season.
 
 Everything that is specific to one format is tagged with a searchable marker:
 

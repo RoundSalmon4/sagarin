@@ -1,7 +1,7 @@
 /* Playoff predictor: projected CFP field. Conference champions come from real
    conference standings built from the prefetched ESPN games. Draws either the
-   current 12-team bracket or the proposed 24-team bracket, seeds only by
-   default with an option to show predicted results.
+   current 12-team bracket or the 24-team bracket starting in 2027, seeds only
+   by default with an option to show predicted results.
 
    Format handling: the list of supported formats lives in assets/formats.js
    (SG.FORMATS). Code that only applies to the 12-team field is tagged
@@ -59,9 +59,10 @@
     // ESPN counts conference title games in overall W-L but not conference W-L.
     var ccgGameIds = getCcgGameIds();
     games.forEach(function (g) {
-      // Projected records stop at the end of the regular season. Bowl and other
-      // postseason games are not projected; once played they count for real.
-      if (!g.completed && g.seasonType === 3) return;
+      // Projected records stop at the end of the regular season. Bowl, CFP and
+      // other postseason games are not part of the projected field, even after
+      // they are played.
+      if (g.seasonType === 3) return;
       var h = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
       var a = SG.state.espnIdToSag && SG.state.espnIdToSag[g.awayId];
       var hWin;
@@ -298,8 +299,8 @@
     var champs = {};
 
     // [12-TEAM ONLY] The 12-team CFP keeps conference title games (ccgs); the
-    // proposed 24-team field drops them, so its champions are the regular-season
-    // winners.
+    // 24-team field does not use them, so its champions come from the
+    // regular-season conference standings.
     if (is12 && ccgs) {
       Object.keys(ccgs).forEach(function (c) { champs[c] = ccgs[c].winner; });
     } else {
@@ -326,7 +327,7 @@
     // SOS weight times the schedule edge over the FBS average, plus a bonus for
     // the projected conference champion. Drives the G6 spot, the at-large order
     // and the seeds when CFP rankings are not available.
-    loadResumeWeights(view.method);
+    loadResumeWeights(method);
     var avgSched = 0;
     for (var ai = 0; ai < teams.length; ai++) avgSched += teams[ai].sched || 0;
     avgSched = teams.length ? avgSched / teams.length : 0;
@@ -336,19 +337,23 @@
     Object.keys(champs).forEach(function (c) { champOf[champs[c].team] = true; });
     function atLargeScore(t) {
       var r = std[t.team];
-      return t[method] - AT_LARGE_LOSS_PENALTY * (r ? r.ol : 0) + AT_LARGE_SOS_WEIGHT * ((t.sched || 0) - avgSched)
+      return getTeamMethodScore(t, method) - AT_LARGE_LOSS_PENALTY * (r ? r.ol : 0) + AT_LARGE_SOS_WEIGHT * ((t.sched || 0) - avgSched)
         + (champOf[t.team] ? AT_LARGE_CHAMPION_BONUS : 0);
     }
-    function byResume(a, b) { return (atLargeScore(b) - atLargeScore(a)) || (b[method] - a[method]); }
+    function byResume(a, b) {
+      return (atLargeScore(b) - atLargeScore(a)) || (getTeamMethodScore(b, method) - getTeamMethodScore(a, method));
+    }
     var ranked = teams.slice().sort(byResume);
     function rankOf(t) { return ranked.indexOf(t) + 1; }
 
-    // When CFP rankings are available, use them for G6 bid, ND bid, at-large order, and seeding.
-    // P4 champs still get auto bids but are seeded by CFP rank.
+    // When CFP rankings are available, use them for the G6 bid, the at-large
+    // order and seeding, same as the 12-team field. P4 champs still get auto
+    // bids but are seeded by CFP rank. Teams outside the CFP top 25 fall back
+    // to the resume score.
     function cfpOrder(a, b) {
       var ra = cfpRank[a.team] || 999;
       var rb = cfpRank[b.team] || 999;
-      return ra - rb;
+      return (ra - rb) || byResume(a, b);
     }
 
     if (is12) {
@@ -386,25 +391,32 @@
       else field.sort(byResume);
       field.forEach(function (t) { seeds.push(t); });
     } else {
-      // 24-team format logic unchanged (CFP rankings not used for 24-team yet)
+      // 24-team field: four Power 4 champions, the highest-ranked Group of 6
+      // team (not necessarily a conference champion), and 19 at-large from the
+      // final CFP ranking, same ranking rule as the 12-team field. Before CFP
+      // rankings exist the resume score decides each spot and the seeds.
       var p4 = P4.map(function (c) { return champs[c]; }).filter(Boolean);
       p4.forEach(function (t) { bid[t.team] = "P4 champ (" + mergeConf(t.conference) + ")"; });
-      var g6 = ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; })[0];
+      var g6 = hasCfp
+        ? ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; }).sort(cfpOrder)[0]
+        : ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; })[0];
       if (g6) bid[g6.team] = "G6 bid (" + mergeConf(g6.conference) + ")";
       var auto = p4.concat(g6 ? [g6] : []);
       var autoNames = {};
       auto.forEach(function (t) { autoNames[t.team] = true; });
-      var challengers = teams.filter(function (t) { return !autoNames[t.team]; })
-        .sort(function (a, b) { return (atLargeScore(b) - atLargeScore(a)) || (b[method] - a[method]); });
+      var challengers = teams.filter(function (t) { return !autoNames[t.team]; });
+      if (hasCfp) challengers.sort(cfpOrder);
+      else challengers.sort(byResume);
       var atLarge24 = challengers.slice(0, 19);
       atLarge24.forEach(function (t) { bid[t.team] = "At-large"; });
-      auto.concat(atLarge24)
-        .sort(function (a, b) { return (atLargeScore(b) - atLargeScore(a)) || (b[method] - a[method]); })
-        .forEach(function (t) { seeds.push(t); });
+      var field24 = auto.concat(atLarge24);
+      if (hasCfp) field24.sort(cfpOrder);
+      else field24.sort(byResume);
+      field24.forEach(function (t) { seeds.push(t); });
     }
-    // atLarge is the full resume ranking of teams that missed the auto bids, so
+    // atLarge is the full ranking of teams that missed the auto bids, so
     // callers (the TV tab) can read who is just outside the field.
-    return { seeds: seeds, bid: bid, atLarge: challengers };
+    return { seeds: seeds, bid: bid, atLarge: challengers, champs: champs };
   }
 
   // The committee's published field. When the field for the active format is
@@ -727,7 +739,7 @@
     var box = document.getElementById("ccgBoard");
     if (!box) return;
     if (!matchups) {
-      box.innerHTML = '<p class="note">The 24-team format drops conference championship games, so there are no title-game projections.</p>';
+      box.innerHTML = '<p class="note">The 24-team model does not use conference championship games, so there are no title-game projections. Power 4 champions come from the projected regular-season standings.</p>';
       return;
     }
     box.innerHTML = matchups.map(function (m) {
@@ -855,10 +867,10 @@
       console.group("[DEBUG] Playoff projection");
       console.log("Format:", view.format, "Method:", view.method);
       console.log("CFP rankings available:", hasCfp);
-      console.log("Conference champions:", Object.keys(ccgs || {}).map(function (c) { return c + ": " + ccgs[c].winner.team; }));
+      console.log("Conference champions:", Object.keys(field.champs || {}).map(function (c) { return c + ": " + field.champs[c].team; }));
       console.log("Field seeds:", field.seeds.slice(1).map(function (t, i) { return (i+1) + ". " + t.team + " (" + field.bid[t.team] + ")"; }));
-      console.log("Base records (completed games):", regRec);
-      console.log("Projected records (with CCG):", std);
+      console.log("Base records (regular season):", regRec);
+      console.log("Projected records:", std);
       if (hasCfp) console.log("CFP ranks:", ap.byTeam);
       console.groupEnd();
     }
@@ -881,7 +893,7 @@
     var standingsNote = SG.state.espn
       ? (is12
         ? "Conference champions come from the scheduled title game when it is known or from the projected top two otherwise. Neutral-site games get no home edge and campus games go to the higher seed. Like ESPN, title games count for overall W-L but not conference W-L; once played, the real score is shown. Tiebreak for the top two: conference record, then overall record, then rating."
-        : "The 24-team field drops conference title games, so each champion is simply the team with the best projected conference record. Completed games use the real result, the rest are predicted. Tiebreak: conference record, then overall record, then rating.")
+        : "The 24-team model does not use conference championship games, so each Power 4 champion is the team with the best projected regular-season conference record. Postseason games are not counted. Completed regular-season games use the real result, the rest are predicted. Tiebreak: conference record, then overall record, then rating.")
       : "ESPN games are not loaded, so conference champions fall back to the highest-rated team in each conference.";
     var methodLabel = SG.methodLabel(view.method);
     var isFpi = view.method === "fpi";
@@ -894,26 +906,28 @@
     var fitNote = isFpi 
       ? " FPI weights are scaled for FPI's smaller scale."
       : " The schedule weight and the champion bonus are fitted to the committee's picks and checked against a held-out season, so they move as more seasons are added.";
-    
+    var apNow = SG.state.ap;
+    var hasCfp = !!(apNow && apNow.primary === "cfp" && apNow.byTeam);
+    var rankingNote = fieldIsActual
+      ? "the field and seeds are the CFP committee's; "
+      : (hasCfp ? "the G6 bid, at-large spots and seeds use the CFP rankings; " : "the G6 bid, at-large spots and seeds use the resume score; ");
     document.getElementById("playoffNote").textContent =
       "Model projection from " + sourceLabel + " ratings. " + standingsNote + " " +
       (Number(view.format) === 12
         ? "12-team (2026 rules): the ACC, Big 12, Big Ten and SEC champions, the highest Group of 6 team, and the best remaining resumes to fill 12 (Notre Dame gets a bid when it ranks in the top 12); " +
-          (fieldIsActual
-            ? "the field and seeds are the CFP committee's; the top four get byes and seeds 5-8 host seeds 9-12."
-            : "the field seeds 1-12 on the resume score, the top four get byes and seeds 5-8 host seeds 9-12.")
-        : "24-team (proposed 2027): 19 at-large, the four Power 4 regular-season champions, and the highest Group of 6 team; " +
-          (fieldIsActual
-            ? "the field and seeds are the CFP committee's; seeds 1-8 earn a bye and a home game and seeds 9-16 host the first round."
-            : "the field seeds 1-24 on the resume score, with seeds 1-8 earning a bye and a home game and seeds 9-16 hosting the first round.")) +
-      " In the projection model, the G6 spot, the at-large spots and the seeds use a resume score: " + weightLabel + " rating minus " +
+          rankingNote +
+          "the top four get byes and seeds 5-8 host seeds 9-12."
+        : "24-team (from 2027): the four Power 4 champions, the highest-ranked Group of 6 team (not necessarily a conference champion), and 19 at-large teams; " +
+          rankingNote +
+          "seeds 1-8 earn a bye and host a second-round game, seeds 9-16 host the first round against seeds 17-24 (9v24, 10v23, 11v22, 12v21, 13v20, 14v19, 15v18, 16v17).") +
+      " When CFP rankings are not available, the G6 spot, the at-large spots and the seeds use a resume score: " + weightLabel + " rating minus " +
       AT_LARGE_LOSS_PENALTY + " points per projected loss plus " + AT_LARGE_SOS_WEIGHT +
       " points for every point the schedule sits above the FBS average" + scheduleNote + ", plus " +
       AT_LARGE_CHAMPION_BONUS + " points for a team projected to win its conference, so a weak schedule cannot hide behind a record and a conference title counts for something." + fitNote +
-      " The projected field table shows the selected " + weightLabel + " rating for each team. " +
+      " The projected field table shows the selected " + weightLabel + " rating for each team. The Now column uses ESPN's current record, including any bowl or CFP games already played. Projected records, resume scores, the bracket and simulations stop at the end of the regular season, so postseason games are never counted. " +
       (fieldIsActual
         ? "Note: the field is set by the CFP committee, so there is no bubble. The bracket plays out a single predicted result (no randomness); the client simulation uses 20,000 runs per click. "
-        : "Note: the bracket plays out a single predicted result (no randomness); the bubble table uses 100,000 simulated seasons from the server for a stable answer per method; the client simulation uses 20,000 runs per click. The field uses the resume score (including schedule weight) to decide who makes the predicted field. ") + fpiHomeEdgeNote +
+        : "Note: the bracket plays out a single predicted result (no randomness); the bubble table uses 100,000 simulated seasons from the server for a stable answer per method; the client simulation uses 20,000 runs per click. When CFP rankings are not available, the field uses the resume score (including schedule weight) to decide who makes the predicted field. ") + fpiHomeEdgeNote +
       "Disclaimer: These models use predictive ratings (team strength) for field selection. Predictive ratings overvalue talent and undervalue on-field performance. The schedule weight is an attempt to mitigate this but can only do so much, as the ratings are the foundation of the model.";
     // Sim results come from a client-computed run (computeSim). With no run yet,
     // renderSim shows nothing; the bubble table separately shows the stable
@@ -1032,9 +1046,9 @@
     var ccgGameIds = getCcgGameIds();
     ((SG.state.espn && SG.state.espn.games) || []).forEach(function (g) {
       var completed = g.completed && g.homeScore !== null && g.awayScore !== null;
-      // Match projectedRecords: unplayed postseason games are not projected, so
-      // the simulated field is decided on the regular season only.
-      if (!completed && g.seasonType === 3) return;
+      // Match projectedRecords: the field is decided on the regular season
+      // only, so postseason games are never counted.
+      if (g.seasonType === 3) return;
       var h = SG.state.espnIdToSag && SG.state.espnIdToSag[g.homeId];
       var a = SG.state.espnIdToSag && SG.state.espnIdToSag[g.awayId];
       if (completed) {
@@ -1105,7 +1119,7 @@
         var ft = fieldTeams[fi].team;
         fieldRecords[ft] = regRec[ft] || { cw: 0, cl: 0, ow: 0, ol: 0 };
       }
-      var confChamps = ccgs ? Object.keys(ccgs).map(function (c) { return { conf: c, champ: ccgs[c].winner.team }; }) : [];
+      var confChamps = f.champs ? Object.keys(f.champs).map(function (c) { return { conf: c, champ: f.champs[c].team }; }) : [];
       debugRuns.push({
         run: i, field: fieldTeams, champion: c,
         confChamps: confChamps, records: fieldRecords,
