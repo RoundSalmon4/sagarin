@@ -7,7 +7,7 @@
     "https://masseyratings.com/cf/ratings",
     "https://wolferatings.com/ratings.htm"
   ],
-  "fetched_at": "2026-12-20T20:14:18.210Z",
+  "fetched_at": "2026-12-21T13:03:41.706Z",
   "season": 2026,
   "through": "DECEMBER 12 SATURDAY",
   "method": "BCS: (AP + Coaches + computer) / 3, Harris replaced by AP. Six computers, high and low dropped, middle four over 100.",
@@ -19,7 +19,7 @@
     "Massey 25",
     "Wolfe 25"
   ],
-  "signature": "87d3675d",
+  "signature": "91b31c55",
   "ranks": [
     {
       "rank": 1,
@@ -40,90 +40,90 @@
     {
       "rank": 3,
       "team": "Notre Dame",
-      "score": 0.9152784992784992,
+      "score": 0.9086118326118325,
       "apRank": 3,
       "coachesRank": 3,
-      "computer": 0.92
+      "computer": 0.9
     },
     {
       "rank": 4,
       "team": "Wake Forest",
-      "score": 0.8695786435786436,
+      "score": 0.8662453102453102,
       "apRank": 4,
       "coachesRank": 4,
-      "computer": 0.85
+      "computer": 0.84
     },
     {
       "rank": 5,
       "team": "Texas",
-      "score": 0.7975497835497837,
+      "score": 0.8008831168831169,
       "apRank": 5,
       "coachesRank": 8,
-      "computer": 0.85
+      "computer": 0.86
     },
     {
       "rank": 6,
       "team": "Miami-Florida",
-      "score": 0.7663318903318904,
+      "score": 0.7729985569985569,
       "apRank": 6,
       "coachesRank": 6,
-      "computer": 0.76
+      "computer": 0.78
     },
     {
       "rank": 7,
       "team": "Tennessee",
-      "score": 0.7581616161616161,
+      "score": 0.7481616161616161,
       "apRank": 7,
       "coachesRank": 5,
-      "computer": 0.73
+      "computer": 0.7
     },
     {
       "rank": 8,
       "team": "Indiana",
-      "score": 0.7178152958152958,
+      "score": 0.7144819624819626,
       "apRank": 8,
       "coachesRank": 7,
-      "computer": 0.67
+      "computer": 0.66
     },
     {
       "rank": 9,
       "team": "BYU",
-      "score": 0.6710360750360751,
+      "score": 0.681036075036075,
       "apRank": 10,
       "coachesRank": 10,
-      "computer": 0.68
+      "computer": 0.71
     },
     {
       "rank": 10,
       "team": "Texas Tech",
-      "score": 0.6642453102453102,
+      "score": 0.6542453102453103,
       "apRank": 9,
       "coachesRank": 9,
-      "computer": 0.63
+      "computer": 0.6
     },
     {
       "rank": 11,
       "team": "Iowa",
-      "score": 0.6096248196248196,
+      "score": 0.6229581529581529,
       "apRank": 11,
       "coachesRank": 11,
-      "computer": 0.59
+      "computer": 0.63
     },
     {
       "rank": 12,
       "team": "Alabama",
-      "score": 0.5430966810966811,
+      "score": 0.5497633477633478,
       "apRank": 13,
       "coachesRank": 13,
-      "computer": 0.59
+      "computer": 0.61
     },
     {
       "rank": 13,
       "team": "Southern California",
-      "score": 0.5100461760461761,
+      "score": 0.5033795093795094,
       "apRank": 12,
       "coachesRank": 12,
-      "computer": 0.45
+      "computer": 0.43
     },
     {
       "rank": 14,
@@ -2169,15 +2169,15 @@
       "rank": 1
     },
     "Notre Dame": {
-      "score": 0.9152784992784992,
+      "score": 0.9086118326118325,
       "ap": 0.9121212121212121,
       "coaches": 0.9137142857142857,
-      "computer": 0.92,
+      "computer": 0.9,
       "apRank": 3,
       "coachesRank": 3,
       "computerRanks": {
         "sagarin": 2,
-        "colley": 3,
+        "colley": 5,
         "billingsley": 3,
         "anderson": 3,
         "massey": 3,
@@ -2186,15 +2186,15 @@
       "rank": 3
     },
     "Texas": {
-      "score": 0.7975497835497837,
+      "score": 0.8008831168831169,
       "ap": 0.7963636363636364,
       "coaches": 0.7462857142857143,
-      "computer": 0.85,
+      "computer": 0.86,
       "apRank": 5,
       "coachesRank": 8,
       "computerRanks": {
         "sagarin": 3,
-        "colley": 4,
+        "colley": 3,
         "billingsley": 6,
         "anderson": 5,
         "massey": 4,
@@ -2219,15 +2219,15 @@
       "rank": 20
     },
     "Tennessee": {
-      "score": 0.7581616161616161,
+      "score": 0.7481616161616161,
       "ap": 0.7684848484848484,
       "coaches": 0.776,
-      "computer": 0.73,
+      "computer": 0.7,
       "apRank": 7,
       "coachesRank": 5,
       "computerRanks": {
         "sagarin": 5,
-        "colley": 9,
+        "colley": 12,
         "billingsley": 7,
         "anderson": 6,
         "massey": 12,
@@ -2236,15 +2236,15 @@
       "rank": 7
     },
     "Wake Forest": {
-      "score": 0.8695786435786436,
+      "score": 0.8662453102453102,
       "ap": 0.8878787878787879,
       "coaches": 0.8708571428571429,
-      "computer": 0.85,
+      "computer": 0.84,
       "apRank": 4,
       "coachesRank": 4,
       "computerRanks": {
         "sagarin": 6,
-        "colley": 5,
+        "colley": 6,
         "billingsley": 4,
         "anderson": 4,
         "massey": 6,
@@ -2253,15 +2253,15 @@
       "rank": 4
     },
     "Miami-Florida": {
-      "score": 0.7663318903318904,
+      "score": 0.7729985569985569,
       "ap": 0.7824242424242425,
       "coaches": 0.7565714285714286,
-      "computer": 0.76,
+      "computer": 0.78,
       "apRank": 6,
       "coachesRank": 6,
       "computerRanks": {
         "sagarin": 7,
-        "colley": 6,
+        "colley": 4,
         "billingsley": 8,
         "anderson": 7,
         "massey": 10,
@@ -2270,15 +2270,15 @@
       "rank": 6
     },
     "Alabama": {
-      "score": 0.5430966810966811,
+      "score": 0.5497633477633478,
       "ap": 0.5175757575757576,
       "coaches": 0.5217142857142857,
-      "computer": 0.59,
+      "computer": 0.61,
       "apRank": 13,
       "coachesRank": 13,
       "computerRanks": {
         "sagarin": 8,
-        "colley": 13,
+        "colley": 11,
         "billingsley": 13,
         "anderson": 12,
         "massey": 9,
@@ -2302,15 +2302,15 @@
       "rank": 21
     },
     "Iowa": {
-      "score": 0.6096248196248196,
+      "score": 0.6229581529581529,
       "ap": 0.6103030303030303,
       "coaches": 0.6285714285714286,
-      "computer": 0.59,
+      "computer": 0.63,
       "apRank": 11,
       "coachesRank": 11,
       "computerRanks": {
         "sagarin": 10,
-        "colley": 12,
+        "colley": 8,
         "billingsley": 12,
         "anderson": 11,
         "massey": 5,
@@ -2336,15 +2336,15 @@
       "rank": 2
     },
     "Indiana": {
-      "score": 0.7178152958152958,
+      "score": 0.7144819624819626,
       "ap": 0.7303030303030303,
       "coaches": 0.7531428571428571,
-      "computer": 0.67,
+      "computer": 0.66,
       "apRank": 8,
       "coachesRank": 7,
       "computerRanks": {
         "sagarin": 12,
-        "colley": 8,
+        "colley": 9,
         "billingsley": 5,
         "anderson": 8,
         "massey": 11,
@@ -2368,15 +2368,15 @@
       "rank": 26
     },
     "Texas Tech": {
-      "score": 0.6642453102453102,
+      "score": 0.6542453102453103,
       "ap": 0.6878787878787879,
       "coaches": 0.6748571428571428,
-      "computer": 0.63,
+      "computer": 0.6,
       "apRank": 9,
       "coachesRank": 9,
       "computerRanks": {
         "sagarin": 14,
-        "colley": 7,
+        "colley": 10,
         "billingsley": 11,
         "anderson": 10,
         "massey": 13,
@@ -2410,7 +2410,7 @@
       "coachesRank": 18,
       "computerRanks": {
         "sagarin": 16,
-        "colley": 19,
+        "colley": 17,
         "billingsley": 15,
         "anderson": 13,
         "massey": 17,
@@ -2419,15 +2419,15 @@
       "rank": 16
     },
     "Southern California": {
-      "score": 0.5100461760461761,
+      "score": 0.5033795093795094,
       "ap": 0.5424242424242425,
       "coaches": 0.5377142857142857,
-      "computer": 0.45,
+      "computer": 0.43,
       "apRank": 12,
       "coachesRank": 12,
       "computerRanks": {
         "sagarin": 17,
-        "colley": 11,
+        "colley": 13,
         "billingsley": 10,
         "anderson": 15,
         "massey": 16,
@@ -2436,15 +2436,15 @@
       "rank": 13
     },
     "BYU": {
-      "score": 0.6710360750360751,
+      "score": 0.681036075036075,
       "ap": 0.6593939393939394,
       "coaches": 0.6737142857142857,
-      "computer": 0.68,
+      "computer": 0.71,
       "apRank": 10,
       "coachesRank": 10,
       "computerRanks": {
         "sagarin": 18,
-        "colley": 10,
+        "colley": 7,
         "billingsley": 9,
         "anderson": 9,
         "massey": 7,
@@ -2788,7 +2788,7 @@
       "apRank": 21,
       "coachesRank": 23,
       "computerRanks": {
-        "colley": 17,
+        "colley": 19,
         "wolfe": 25
       },
       "rank": 24
