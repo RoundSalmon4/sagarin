@@ -39,13 +39,13 @@
     },
     "24": {
       id: 24,
-      label: "24 team (proposed 2027)",
+      label: "24 team (from 2027)",
       seeds: 24,
       conferenceTitleGames: false,
       byeSeeds: 8,
       firstRoundHosts: [9, 10, 11, 12, 13, 14, 15, 16],
       rounds: ["First Round", "Second Round", "Quarterfinal", "Semifinal", "Championship"],
-      resultSources: ["data/sim-24"]
+      resultSources: ["data/sim-24", "data/cfp-fields.json"]
     }
   };
 

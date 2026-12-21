@@ -56,13 +56,15 @@ Live at https://www.roundsalmon4.com/sagarin/ (the github.io URL redirects there
   result is folded into those two teams' records. The 12-team field follows the 2026 rules:
   the ACC, Big 12, Big Ten and SEC champions, the highest Group of 6 team, Notre Dame when it
   ranks in the top 12, and the best remaining resumes to fill 12, seeded 1-12 on the resume
-  score (top four get byes, seeds 5-8 host the first round). The 24-team field drops title
-  games and takes the four Power 4 regular-season champions, the highest Group of 6 team and
-  19 at-large, seeded 1-24 on the resume score (seeds 1-8 get byes, seeds 9-16 host the first
-  round). The G6 spot, the at-large spots and the seeds are all a resume call: the rating
-  minus five points per projected loss, plus a schedule bonus so a weak schedule cannot hide
-  behind a record, plus a bonus for winning the conference. The schedule weight and the
-  champion bonus are fit to the committee's own picks (see below).
+  score (top four get byes, seeds 5-8 host the first round). The 24-team field (starting in
+  2027) takes the four Power 4 champions, the highest-ranked Group of 6 team (not necessarily
+  a conference champion) and 19 at-large teams, seeded 1-24 (seeds 1-8 get byes and host the
+  second round, seeds 9-16 host the first round against seeds 17-24). Both formats use the
+  CFP ranking when available, otherwise the resume score: the rating minus five points per
+  projected loss, plus a schedule bonus so a weak schedule cannot hide behind a record, plus
+  a bonus for winning the conference. The schedule weight and the champion bonus are fit to
+  the committee's own picks (see below). Projected records stop at the end of the regular
+  season, so bowl and CFP games never count toward the field.
   Draws either the 12-team or the 24-team bracket,
   seeds only by default with an option to show predicted results, and lists the projected
   conference championship matchups under the field (with the winner and win odds in the
@@ -158,9 +160,10 @@ are skipped (the backfill logs each one).
 
 ## Resume weights
 
-The playoff predictor does not rank on the raw rating. It ranks on a resume score: the
-rating, minus a penalty for each projected loss, plus a bonus for every point the schedule
-sits above the FBS average, plus a bonus for winning the conference. The loss penalty is
+The playoff predictor uses the CFP ranking when it is available, and otherwise does not
+rank on the raw rating. The fallback is a resume score: the rating, minus a penalty for each
+projected loss, plus a bonus for every point the schedule sits above the FBS average, plus a
+bonus for winning the conference. The loss penalty is
 held at five points and the other two weights are fitted. The penalty is not fitted. It
 was set by hand before the schedule term existed and it stays at five because the selection
 comes out best there: with the weight fitted the same way, five ties for the best top 25
@@ -296,8 +299,8 @@ these sources:
   checked against the NCAA bracket. It is kept apart from the rankings because the two are
   not always the same list.
 - **The playoff formats** - the 12-team rules follow NCAA.com's explanation of the 2026
-  format, and the proposed 24-team plan follows ESPN's reporting. Those rules belong to their
-  authors.
+  format, and the 24-team rules follow the CFP's 24-team format fact sheet and NCAA.com's
+  explanation of the 2027 format. Those rules belong to their authors.
 - **The BCS computer rankings** - Colley Matrix (colleyrankings.com), Billingsley
   (cfrc.com), Anderson & Hester (andersonsports.com), Massey (masseyratings.com) and Wolfe
   (wolferatings.com), each read for its current top 25 and used with Sagarin for the
@@ -446,13 +449,18 @@ takes `--penalty` and `--refresh`; `fetch-cfp-fields.js` takes `--season` and `-
   overall record, then rating).
   The 12-team field follows the NCAA's 2026 rules: the ACC, Big 12, Big Ten and SEC
   champions, the highest Group of 6 team, Notre Dame when it ranks in the top 12, and the
-  best remaining resumes to fill 12, seeded 1-12 on the resume score (top four byes). The
-  24-team field follows the ESPN-reported 2027 plan: 19 at-large, the four Power 4
-  regular-season champions, and the highest Group of 6 team, seeded 1-24 on the resume score
-  (seeds 1-8 byes, 9-16 host the first round). The resume score is the rating minus the
-  five point per-loss penalty plus the fitted schedule weight and champion bonus
-  (`data/resume-weights.json`, see Resume weights above). This is a ratings model, not the
-  committee.
+  best remaining resumes to fill 12, seeded 1-12 (top four byes). The 24-team field follows
+  the CFP's 24-team format fact sheet starting in 2027: the four Power 4 champions, the
+  highest-ranked Group of 6 team (not necessarily a conference champion), and the 19
+  highest-ranked remaining teams in the final CFP ranking (Notre Dame has no automatic bid
+  and can only qualify as an at-large team), seeded 1-24 (seeds 1-8 byes and host the second
+  round, seeds 9-16 host the first round against seeds 17-24). Both formats
+  use the CFP ranking when it is available. When it is not, the G6 spot, the at-large spots
+  and the seeds use the resume score: the rating minus the five point per-loss penalty plus
+  the fitted schedule weight and champion bonus (`data/resume-weights.json`, see Resume
+  weights above). Projected records exclude postseason games, while the Now column uses
+  ESPN's current record including any bowl or CFP games already played. This is a ratings
+  model, not the committee.
 - This is an unaffiliated viewer. Ratings are Jeff Sagarin's.
 
 ## License

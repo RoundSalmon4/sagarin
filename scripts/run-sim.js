@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Full stochastic simulation runner for CI: replicates browser computeSim() exactly.
-// Loads ratings + ESPN data, runs 100,000 simulations, writes sim-12.json and sim-24.json.
+// Loads ratings + ESPN data, runs 100,000 simulations, writes sim-<format>-<method>.json.
 
 const fs = require('fs');
 const path = require('path');
@@ -193,25 +193,28 @@ function buildField(teams, method, format, regRec, ccgs, resumeWeights, espnReco
   var champOf = {};
   Object.keys(champs).forEach(function (c) { champOf[champs[c].team] = true; });
 
+  function methodScore(t) { return typeof t[method] === "number" ? t[method] : 0; }
   function atLargeScore(t) {
     var r = std[t.team];
-    return t[method] - resumeWeights.lossPenalty * (r ? r.ol : 0) + resumeWeights.sosWeight * ((t.sched || 0) - avgSched)
+    return methodScore(t) - resumeWeights.lossPenalty * (r ? r.ol : 0) + resumeWeights.sosWeight * ((t.sched || 0) - avgSched)
       + (champOf[t.team] ? resumeWeights.championBonus : 0);
   }
-  function byResume(a, b) { return (atLargeScore(b) - atLargeScore(a)) || (b[method] - a[method]); }
+  function byResume(a, b) { return (atLargeScore(b) - atLargeScore(a)) || (methodScore(b) - methodScore(a)); }
   var ranked = teams.slice().sort(byResume);
   function rankOf(t) { return ranked.indexOf(t) + 1; }
   function cfpOrder(a, b) {
     var ra = cfpRank && cfpRank[a.team] ? cfpRank[a.team] : 999;
     var rb = cfpRank && cfpRank[b.team] ? cfpRank[b.team] : 999;
-    return ra - rb;
+    return (ra - rb) || byResume(a, b);
   }
 
   if (is12) {
     var qual = P4.map(function (c) { return champs[c]; }).filter(Boolean);
     qual.forEach(function (t) { bid[t.team] = "P4 champ (" + mergeConf(t.conference) + ")"; });
 
-    var g6 = ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; })[0];
+    var g6 = hasCfp
+      ? ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; }).sort(cfpOrder)[0]
+      : ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; })[0];
     if (g6) { qual.push(g6); bid[g6.team] = "G6 bid (" + mergeConf(g6.conference) + ")"; }
 
     var nd = ranked.filter(function (t) { return t.team === "Notre Dame"; })[0];
@@ -238,18 +241,22 @@ function buildField(teams, method, format, regRec, ccgs, resumeWeights, espnReco
   } else {
     var p4 = P4.map(function (c) { return champs[c]; }).filter(Boolean);
     p4.forEach(function (t) { bid[t.team] = "P4 champ (" + mergeConf(t.conference) + ")"; });
-    var g6 = ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; })[0];
+    var g6 = hasCfp
+      ? ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; }).sort(cfpOrder)[0]
+      : ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; })[0];
     if (g6) bid[g6.team] = "G6 bid (" + mergeConf(g6.conference) + ")";
     var auto = p4.concat(g6 ? [g6] : []);
     var autoNames = {};
     auto.forEach(function (t) { autoNames[t.team] = true; });
-    var challengers = teams.filter(function (t) { return !autoNames[t.team]; })
-      .sort(function (a, b) { return (atLargeScore(b) - atLargeScore(a)) || (b[method] - a[method]); });
+    var challengers = teams.filter(function (t) { return !autoNames[t.team]; });
+    if (hasCfp) challengers.sort(cfpOrder);
+    else challengers.sort(byResume);
     var atLarge24 = challengers.slice(0, 19);
     atLarge24.forEach(function (t) { bid[t.team] = "At-large"; });
-    auto.concat(atLarge24)
-      .sort(function (a, b) { return (atLargeScore(b) - atLargeScore(a)) || (b[method] - a[method]); })
-      .forEach(function (t) { seeds.push(t); });
+    var field24 = auto.concat(atLarge24);
+    if (hasCfp) field24.sort(cfpOrder);
+    else field24.sort(byResume);
+    field24.forEach(function (t) { seeds.push(t); });
   }
   return { seeds: seeds, bid: bid, atLarge: challengers };
 }
@@ -332,8 +339,9 @@ function simContext(teams, espnGames, espnIdToSag, method, homeEdge) {
   var ccgGameIds = getCcgGameIds(espnGames, espnIdToSag, teams);
   espnGames.forEach(function (g) {
     var completed = g.completed && g.homeScore !== null && g.awayScore !== null;
-    // Match projectedRecords: unplayed postseason games are not projected.
-    if (!completed && g.seasonType === 3) return;
+    // Match projectedRecords: the field is decided on the regular season only,
+    // so postseason games are never counted.
+    if (g.seasonType === 3) return;
     var h = espnIdToSag[g.homeId];
     var a = espnIdToSag[g.awayId];
     if (completed) {
