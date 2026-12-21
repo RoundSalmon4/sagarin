@@ -161,7 +161,7 @@ function espnL(team, espnRecord) { return espnRecord && espnRecord[team] ? espnR
 function espnConfW(team, espnConfRecord) { return espnConfRecord && espnConfRecord[team] ? espnConfRecord[team].w : 0; }
 function espnConfL(team, espnConfRecord) { return espnConfRecord && espnConfRecord[team] ? espnConfRecord[team].l : 0; }
 
-function buildField(teams, method, format, regRec, ccgs, resumeWeights, espnRecord, espnConfRecord, ap) {
+function buildField(teams, method, format, regRec, ccgs, resumeWeights, espnRecord, espnConfRecord) {
   var is12 = Number(format) === 12;
   var champs = {};
 
@@ -182,10 +182,6 @@ function buildField(teams, method, format, regRec, ccgs, resumeWeights, espnReco
   var seeds = [null];
   var bid = {};
 
-  var apData = ap;
-  var hasCfp = apData && apData.primary === "cfp" && apData.byTeam;
-  var cfpRank = hasCfp ? apData.byTeam : null;
-
   // Resume score weights
   var avgSched = 0;
   for (var ai = 0; ai < teams.length; ai++) avgSched += teams[ai].sched || 0;
@@ -202,60 +198,44 @@ function buildField(teams, method, format, regRec, ccgs, resumeWeights, espnReco
   function byResume(a, b) { return (atLargeScore(b) - atLargeScore(a)) || (methodScore(b) - methodScore(a)); }
   var ranked = teams.slice().sort(byResume);
   function rankOf(t) { return ranked.indexOf(t) + 1; }
-  function cfpOrder(a, b) {
-    var ra = cfpRank && cfpRank[a.team] ? cfpRank[a.team] : 999;
-    var rb = cfpRank && cfpRank[b.team] ? cfpRank[b.team] : 999;
-    return (ra - rb) || byResume(a, b);
-  }
 
   if (is12) {
     var qual = P4.map(function (c) { return champs[c]; }).filter(Boolean);
     qual.forEach(function (t) { bid[t.team] = "P4 champ (" + mergeConf(t.conference) + ")"; });
 
-    var g6 = hasCfp
-      ? ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; }).sort(cfpOrder)[0]
-      : ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; })[0];
+    var g6 = ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; })[0];
     if (g6) { qual.push(g6); bid[g6.team] = "G6 bid (" + mergeConf(g6.conference) + ")"; }
 
     var nd = ranked.filter(function (t) { return t.team === "Notre Dame"; })[0];
-    var ndCfpRank = nd && cfpRank ? cfpRank[nd.team] : null;
-    if (nd && (ndCfpRank ? ndCfpRank <= 12 : rankOf(nd) <= 12)) {
+    if (nd && rankOf(nd) <= 12) {
       qual.push(nd);
-      bid[nd.team] = ndCfpRank ? "At-large (CFP top 12)" : "At-large (top 12)";
+      bid[nd.team] = "At-large (top 12)";
     }
 
     var used = {};
     qual.forEach(function (t) { used[t.team] = true; });
 
-    var challengers = teams.filter(function (t) { return !used[t.team]; });
-    if (hasCfp) challengers.sort(cfpOrder);
-    else challengers.sort(byResume);
+    var challengers = teams.filter(function (t) { return !used[t.team]; }).sort(byResume);
 
     var atLarge = challengers.slice(0, 12 - qual.length);
     atLarge.forEach(function (t) { bid[t.team] = "At-large"; });
 
     var field = qual.concat(atLarge);
-    if (hasCfp) field.sort(cfpOrder);
-    else field.sort(byResume);
+    field.sort(byResume);
     field.forEach(function (t) { seeds.push(t); });
   } else {
     var p4 = P4.map(function (c) { return champs[c]; }).filter(Boolean);
     p4.forEach(function (t) { bid[t.team] = "P4 champ (" + mergeConf(t.conference) + ")"; });
-    var g6 = hasCfp
-      ? ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; }).sort(cfpOrder)[0]
-      : ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; })[0];
+    var g6 = ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; })[0];
     if (g6) bid[g6.team] = "G6 bid (" + mergeConf(g6.conference) + ")";
     var auto = p4.concat(g6 ? [g6] : []);
     var autoNames = {};
     auto.forEach(function (t) { autoNames[t.team] = true; });
-    var challengers = teams.filter(function (t) { return !autoNames[t.team]; });
-    if (hasCfp) challengers.sort(cfpOrder);
-    else challengers.sort(byResume);
+    var challengers = teams.filter(function (t) { return !autoNames[t.team]; }).sort(byResume);
     var atLarge24 = challengers.slice(0, 19);
     atLarge24.forEach(function (t) { bid[t.team] = "At-large"; });
     var field24 = auto.concat(atLarge24);
-    if (hasCfp) field24.sort(cfpOrder);
-    else field24.sort(byResume);
+    field24.sort(byResume);
     field24.forEach(function (t) { seeds.push(t); });
   }
   return { seeds: seeds, bid: bid, atLarge: challengers };
@@ -376,7 +356,7 @@ function applyResult(rec, confOf, h, a, hWin) {
   if (a) { var ra = getRec(rec, a.team); ra.ow += hWin ? 0 : 1; ra.ol += hWin ? 1 : 0; if (same) { ra.cw += hWin ? 0 : 1; ra.cl += hWin ? 1 : 0; } }
 }
 
-function computeSim(format, method, ratings, espnGames, espnIdToSag, resume, homeEdge, fpiData, apData) {
+function computeSim(format, method, ratings, espnGames, espnIdToSag, resume, homeEdge, fpiData) {
   var teams = ratings.teams.filter(function (t) { return t.level === "A"; });
   // Enrich teams with FPI scores when running the FPI method so team["fpi"]
   // works throughout the simulation (champScore, simContext, play).
@@ -403,7 +383,7 @@ function computeSim(format, method, ratings, espnGames, espnIdToSag, resume, hom
       if (g.conf) { rh.cw += hw ? 1 : 0; rh.cl += hw ? 0 : 1; ra.cw += hw ? 0 : 1; ra.cl += hw ? 1 : 0; }
     }
     var ccgs = (format === 12) ? ccgOutcomes(teams, method, homeEdge, regRec, true, actualCcgs) : null;
-    var f = buildField(teams, method, format, regRec, ccgs, resumeWeights, null, null, apData);
+    var f = buildField(teams, method, format, regRec, ccgs, resumeWeights, null, null);
     for (var k = 1; k < f.seeds.length; k++) { var t = f.seeds[k]; if (t) fieldCount[t.team] = (fieldCount[t.team] || 0) + 1; }
     var r = runOnce(f.seeds, format, method, homeEdge, true);
     var c = r.champion.team.team;
@@ -464,7 +444,7 @@ function main() {
     const resume = JSON.parse(fs.readFileSync('data/resume-weights.json', 'utf8'));
     const bcs = JSON.parse(fs.readFileSync('data/bcs.json', 'utf8')) || null;
     const fpi = JSON.parse(fs.readFileSync('data/fpi.json', 'utf8')) || null;
-    const ap = JSON.parse(fs.readFileSync('data/ap-poll.json', 'utf8')) || null;
+
 
     // Build ESPN id -> Sagarin team mapping (same as core.js, WITH aliases)
     const teams = ratings.teams;
@@ -498,7 +478,7 @@ function main() {
           return;
         }
         console.log(`Running simulation: ${format}-team, ${method}...`);
-        const result = computeSim(format, method, ratings, espnGames, espnIdToSag, resume, homeEdges[method], fpi, ap);
+        const result = computeSim(format, method, ratings, espnGames, espnIdToSag, resume, homeEdges[method], fpi);
         // Attach BCS reference for predictor/sim use (strict-Sagarin data excluded from Teams/Conferences)
         if (bcs && bcs.ranks) {
           result.bcs = { source: bcs.source, fetched_at: bcs.fetched_at, signature: bcs.signature, top3: bcs.ranks.slice(0,3).map(function(r){ return { rank: r.rank, team: r.team, score: r.score }; }) };
