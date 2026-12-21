@@ -318,15 +318,11 @@
     var seeds = [null];
     var bid = {};
 
-    // Check if CFP rankings are available (primary poll is CFP)
-    var ap = SG.state.ap;
-    var hasCfp = ap && ap.primary === "cfp" && ap.byTeam;
-    var cfpRank = hasCfp ? ap.byTeam : null;
-
     // Resume score: selected rating minus a penalty per projected loss plus the
     // SOS weight times the schedule edge over the FBS average, plus a bonus for
-    // the projected conference champion. Drives the G6 spot, the at-large order
-    // and the seeds when CFP rankings are not available.
+    // the projected conference champion. Drives the projected G6 spot, at-large
+    // order and seeds. The committee's published final field replaces this
+    // projection once it exists at the end of the season.
     loadResumeWeights(method);
     var avgSched = 0;
     for (var ai = 0; ai < teams.length; ai++) avgSched += teams[ai].sched || 0;
@@ -346,72 +342,50 @@
     var ranked = teams.slice().sort(byResume);
     function rankOf(t) { return ranked.indexOf(t) + 1; }
 
-    // When CFP rankings are available, use them for the G6 bid, the at-large
-    // order and seeding, same as the 12-team field. P4 champs still get auto
-    // bids but are seeded by CFP rank. Teams outside the CFP top 25 fall back
-    // to the resume score.
-    function cfpOrder(a, b) {
-      var ra = cfpRank[a.team] || 999;
-      var rb = cfpRank[b.team] || 999;
-      return (ra - rb) || byResume(a, b);
-    }
-
     if (is12) {
       var qual = P4.map(function (c) { return champs[c]; }).filter(Boolean);
       qual.forEach(function (t) { bid[t.team] = "P4 champ (" + mergeConf(t.conference) + ")"; });
 
-      // G6 bid: highest G6 team in CFP ranking when available, else resume score
-      var g6 = hasCfp
-        ? ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; }).sort(cfpOrder)[0]
-        : ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; })[0];
+      // G6 bid: projected highest G6 team on the resume score
+      var g6 = ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; })[0];
       if (g6) { qual.push(g6); bid[g6.team] = "G6 bid (" + mergeConf(g6.conference) + ")"; }
 
-      // Notre Dame: auto bid if in CFP top 12, else resume top 12
+      // Notre Dame: projected at-large when it ranks in the projected top 12
       var nd = ranked.filter(function (t) { return t.team === "Notre Dame"; })[0];
-      var ndCfpRank = nd && cfpRank ? cfpRank[nd.team] : null;
-      if (nd && (ndCfpRank ? ndCfpRank <= 12 : rankOf(nd) <= 12)) {
+      if (nd && rankOf(nd) <= 12) {
         qual.push(nd);
-        bid[nd.team] = ndCfpRank ? "At-large (CFP top 12)" : "At-large (top 12)";
+        bid[nd.team] = "At-large (top 12)";
       }
 
       var used = {};
       qual.forEach(function (t) { used[t.team] = true; });
 
-      // At-large and seeding: CFP rank when available, else resume score
-      var challengers = teams.filter(function (t) { return !used[t.team]; });
-      if (hasCfp) challengers.sort(cfpOrder);
-      else challengers.sort(byResume);
+      // At-large and seeding: resume score
+      var challengers = teams.filter(function (t) { return !used[t.team]; }).sort(byResume);
 
       var atLarge = challengers.slice(0, 12 - qual.length);
       atLarge.forEach(function (t) { bid[t.team] = "At-large"; });
 
-      // Final field: auto bids + at-large, seeded by CFP rank or resume
+      // Final projected field: auto bids + at-large, seeded by resume score
       var field = qual.concat(atLarge);
-      if (hasCfp) field.sort(cfpOrder);
-      else field.sort(byResume);
+      field.sort(byResume);
       field.forEach(function (t) { seeds.push(t); });
     } else {
-      // 24-team field: four Power 4 champions, the highest-ranked Group of 6
-      // team (not necessarily a conference champion), and 19 at-large from the
-      // final CFP ranking, same ranking rule as the 12-team field. Before CFP
-      // rankings exist the resume score decides each spot and the seeds.
+      // 24-team projected field: four Power 4 champions, the projected highest
+      // Group of 6 team (not necessarily a conference champion), and 19 at-large
+      // on the resume score.
       var p4 = P4.map(function (c) { return champs[c]; }).filter(Boolean);
       p4.forEach(function (t) { bid[t.team] = "P4 champ (" + mergeConf(t.conference) + ")"; });
-      var g6 = hasCfp
-        ? ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; }).sort(cfpOrder)[0]
-        : ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; })[0];
+      var g6 = ranked.filter(function (t) { return G6.indexOf(mergeConf(t.conference)) !== -1; })[0];
       if (g6) bid[g6.team] = "G6 bid (" + mergeConf(g6.conference) + ")";
       var auto = p4.concat(g6 ? [g6] : []);
       var autoNames = {};
       auto.forEach(function (t) { autoNames[t.team] = true; });
-      var challengers = teams.filter(function (t) { return !autoNames[t.team]; });
-      if (hasCfp) challengers.sort(cfpOrder);
-      else challengers.sort(byResume);
+      var challengers = teams.filter(function (t) { return !autoNames[t.team]; }).sort(byResume);
       var atLarge24 = challengers.slice(0, 19);
       atLarge24.forEach(function (t) { bid[t.team] = "At-large"; });
       var field24 = auto.concat(atLarge24);
-      if (hasCfp) field24.sort(cfpOrder);
-      else field24.sort(byResume);
+      field24.sort(byResume);
       field24.forEach(function (t) { seeds.push(t); });
     }
     // atLarge is the full ranking of teams that missed the auto bids, so
@@ -844,13 +818,29 @@
     return html;
   }
 
-  // The committee's field is authoritative only in weeks where its rankings
-  // are published. Before the CFP rankings exist, the field and the bubble are
-  // still projections.
+  // The field is set only once the regular season is over and the committee's
+  // final field is published. Weekly CFP rankings alone do not close the field.
+  function regularSeasonComplete() {
+    var games = (SG.state.espn && SG.state.espn.games) || [];
+    if (!games.length) return false;
+    var idToSag = SG.state.espnIdToSag || {};
+    var today = new Date().toISOString().slice(0, 10);
+    for (var i = 0; i < games.length; i++) {
+      var g = games[i];
+      if (g.seasonType !== 2) continue;
+      if (g.completed && g.homeScore !== null && g.awayScore !== null) continue;
+      var h = idToSag[g.homeId], a = idToSag[g.awayId];
+      if (!((h && h.level === "A") || (a && a.level === "A"))) continue;
+      var day = String(g.date || "").slice(0, 10);
+      if (!day || day >= today) return false;
+    }
+    return true;
+  }
+
   function fieldIsSet() {
     var ap = SG.state.ap;
     var hasCfp = !!(ap && ap.primary === "cfp" && ap.byTeam);
-    return !!view.field && !!view.field.actual && hasCfp;
+    return !!view.field && !!view.field.actual && hasCfp && regularSeasonComplete();
   }
 
   function render() {
@@ -906,11 +896,9 @@
     var fitNote = isFpi 
       ? " FPI weights are scaled for FPI's smaller scale."
       : " The schedule weight and the champion bonus are fitted to the committee's picks and checked against a held-out season, so they move as more seasons are added.";
-    var apNow = SG.state.ap;
-    var hasCfp = !!(apNow && apNow.primary === "cfp" && apNow.byTeam);
     var rankingNote = fieldIsActual
-      ? "the field and seeds are the CFP committee's; "
-      : (hasCfp ? "the G6 bid, at-large spots and seeds use the CFP rankings; " : "the G6 bid, at-large spots and seeds use the resume score; ");
+      ? "the field and seeds are the CFP committee's final field; "
+      : "the G6 bid, at-large spots and seeds use the resume score; ";
     document.getElementById("playoffNote").textContent =
       "Model projection from " + sourceLabel + " ratings. " + standingsNote + " " +
       (Number(view.format) === 12
@@ -920,14 +908,14 @@
         : "24-team (from 2027): the four Power 4 champions, the highest-ranked Group of 6 team (not necessarily a conference champion), and 19 at-large teams; " +
           rankingNote +
           "seeds 1-8 earn a bye and host a second-round game, seeds 9-16 host the first round against seeds 17-24 (9v24, 10v23, 11v22, 12v21, 13v20, 14v19, 15v18, 16v17).") +
-      " When CFP rankings are not available, the G6 spot, the at-large spots and the seeds use a resume score: " + weightLabel + " rating minus " +
+      " The projected field uses a resume score: " + weightLabel + " rating minus " +
       AT_LARGE_LOSS_PENALTY + " points per projected loss plus " + AT_LARGE_SOS_WEIGHT +
       " points for every point the schedule sits above the FBS average" + scheduleNote + ", plus " +
       AT_LARGE_CHAMPION_BONUS + " points for a team projected to win its conference, so a weak schedule cannot hide behind a record and a conference title counts for something." + fitNote +
       " The projected field table shows the selected " + weightLabel + " rating for each team. The Now column uses ESPN's current record, including any bowl or CFP games already played. Projected records, resume scores, the bracket and simulations stop at the end of the regular season, so postseason games are never counted. " +
       (fieldIsActual
-        ? "Note: the field is set by the CFP committee, so there is no bubble. The bracket plays out a single predicted result (no randomness); the client simulation uses 20,000 runs per click. "
-        : "Note: the bracket plays out a single predicted result (no randomness); the bubble table uses 100,000 simulated seasons from the server for a stable answer per method; the client simulation uses 20,000 runs per click. When CFP rankings are not available, the field uses the resume score (including schedule weight) to decide who makes the predicted field. ") + fpiHomeEdgeNote +
+        ? "Note: the field is set by the CFP committee at the end of the season, so there is no bubble. The bracket plays out a single predicted result (no randomness); the client simulation uses 20,000 runs per click. "
+        : "Note: the bracket plays out a single predicted result (no randomness); the bubble table uses 100,000 simulated seasons from the server for a stable answer per method; the client simulation uses 20,000 runs per click. The projected field uses the resume score (including schedule weight) to decide who makes the predicted field. ") + fpiHomeEdgeNote +
       "Disclaimer: These models use predictive ratings (team strength) for field selection. Predictive ratings overvalue talent and undervalue on-field performance. The schedule weight is an attempt to mitigate this but can only do so much, as the ratings are the foundation of the model.";
     // Sim results come from a client-computed run (computeSim). With no run yet,
     // renderSim shows nothing; the bubble table separately shows the stable

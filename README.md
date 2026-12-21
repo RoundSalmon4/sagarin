@@ -59,12 +59,13 @@ Live at https://www.roundsalmon4.com/sagarin/ (the github.io URL redirects there
   score (top four get byes, seeds 5-8 host the first round). The 24-team field (starting in
   2027) takes the four Power 4 champions, the highest-ranked Group of 6 team (not necessarily
   a conference champion) and 19 at-large teams, seeded 1-24 (seeds 1-8 get byes and host the
-  second round, seeds 9-16 host the first round against seeds 17-24). Both formats use the
-  CFP ranking when available, otherwise the resume score: the rating minus five points per
-  projected loss, plus a schedule bonus so a weak schedule cannot hide behind a record, plus
-  a bonus for winning the conference. The schedule weight and the champion bonus are fit to
-  the committee's own picks (see below). Projected records stop at the end of the regular
-  season, so bowl and CFP games never count toward the field.
+  second round, seeds 9-16 host the first round against seeds 17-24). Before the committee's
+  final field is published, both formats predict with the resume score: the rating minus
+  five points per projected loss, plus a schedule bonus so a weak schedule cannot hide
+  behind a record, plus a bonus for winning the conference. The final committee field takes
+  over once it exists at the end of the season. The schedule weight and the champion bonus
+  are fit to the committee's own picks (see below). Projected records stop at the end of
+  the regular season, so bowl and CFP games never count toward the field.
   Draws either the 12-team or the 24-team bracket,
   seeds only by default with an option to show predicted results, and lists the projected
   conference championship matchups under the field (with the winner and win odds in the
@@ -160,10 +161,10 @@ are skipped (the backfill logs each one).
 
 ## Resume weights
 
-The playoff predictor uses the CFP ranking when it is available, and otherwise does not
-rank on the raw rating. The fallback is a resume score: the rating, minus a penalty for each
-projected loss, plus a bonus for every point the schedule sits above the FBS average, plus a
-bonus for winning the conference. The loss penalty is
+The playoff predictor does not rank on the raw rating. It uses a resume score: the rating,
+minus a penalty for each projected loss, plus a bonus for every point the schedule sits above
+the FBS average, plus a bonus for winning the conference. The committee's final field
+replaces the prediction once it is published at the end of the season. The loss penalty is
 held at five points and the other two weights are fitted. The penalty is not fitted. It
 was set by hand before the schedule term existed and it stays at five because the selection
 comes out best there: with the weight fitted the same way, five ties for the best top 25
@@ -454,13 +455,12 @@ takes `--penalty` and `--refresh`; `fetch-cfp-fields.js` takes `--season` and `-
   highest-ranked Group of 6 team (not necessarily a conference champion), and the 19
   highest-ranked remaining teams in the final CFP ranking (Notre Dame has no automatic bid
   and can only qualify as an at-large team), seeded 1-24 (seeds 1-8 byes and host the second
-  round, seeds 9-16 host the first round against seeds 17-24). Both formats
-  use the CFP ranking when it is available. When it is not, the G6 spot, the at-large spots
-  and the seeds use the resume score: the rating minus the five point per-loss penalty plus
-  the fitted schedule weight and champion bonus (`data/resume-weights.json`, see Resume
-  weights above). Projected records exclude postseason games, while the Now column uses
-  ESPN's current record including any bowl or CFP games already played. This is a ratings
-  model, not the committee.
+  round, seeds 9-16 host the first round against seeds 17-24). The projections use the
+  resume score until the committee's final field is published at the end of the season: the
+  rating minus the five point per-loss penalty plus the fitted schedule weight and champion
+  bonus (`data/resume-weights.json`, see Resume weights above). Projected records exclude
+  postseason games, while the Now column uses ESPN's current record including any bowl or
+  CFP games already played. This is a ratings model, not the committee.
 - This is an unaffiliated viewer. Ratings are Jeff Sagarin's.
 
 ## License
