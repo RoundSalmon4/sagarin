@@ -67,9 +67,9 @@ Live at https://www.roundsalmon4.com/sagarin/ (the github.io URL redirects there
   are fit to the committee's own picks (see below). Projected records stop at the end of
   the regular season, so bowl and CFP games never count toward the field.
   Draws either the 12-team or the 24-team bracket,
-  seeds only by default with an option to show predicted results, and lists the projected
+  seeds only by default with an option to play the bracket once, and lists the projected
   conference championship matchups under the field (with the winner and win odds in the
-  predicted-results view). A full-season Monte Carlo plays out the remaining games and the
+  play-bracket-once view). A full-season Monte Carlo plays out the remaining games and the
   projected title games 20,000 times, rebuilds the field from the simulated results, then
   runs the bracket, and reports each team's chance to make the field and to win it (top 14
   shown, with the count stated).
@@ -379,7 +379,7 @@ The site exposes console commands for debugging when URL parameters are set:
 Logs the playoff projection details: format, method, CFP availability, conference champions, field seeds with bid types, base records (completed games), projected records, and CFP ranks.
 
 ### Simulation queries
-Simulation runs are kept in memory on every run, so no URL parameter is needed. After clicking "Run simulation" on the Playoff Predictor tab, or running the Sim Deep Dive (both share the same run for a format), query them from the console:
+Simulation runs are kept in memory on every run, so no URL parameter is needed. After clicking "Simulate 20,000 seasons for odds" on the Playoff Predictor tab, or "Run 20,000-season simulation" on the Sim Deep Dive (both share the same run for a format), query them from the console:
 
 ```js
 // All runs where a team made the field

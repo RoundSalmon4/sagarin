@@ -716,7 +716,7 @@
     if (!playoffModule || !playoffView) {
       note.textContent = "Playoff module not available.";
       btn.disabled = false;
-      btn.textContent = "Run simulation";
+      btn.textContent = "Run 20,000-season simulation";
       loading.classList.add("hidden");
       return;
     }
@@ -755,7 +755,7 @@
         note.textContent = "Simulation failed: " + (e && e.message ? e.message : String(e)) + ". Please check data and try again.";
       } finally {
         btn.disabled = false;
-        btn.textContent = "Run / Re-run simulation";
+        btn.textContent = "Run 20,000-season simulation";
         loading.classList.add("hidden");
       }
     }, 40);
@@ -769,7 +769,7 @@
     var playoffSim = playoffView && playoffView.sim ? playoffView.sim[currentFormat] : null;
 
     if ((!view.sim || !view.sim.debugRuns) && (!playoffSim || !playoffSim.debugRuns)) {
-      document.getElementById("simdeepNote").textContent = "No simulation data. Click Run simulation first.";
+      document.getElementById("simdeepNote").textContent = "No simulation data. Click Run 20,000-season simulation first.";
       return;
     }
 
