@@ -276,10 +276,10 @@
         </label>
         <span class="toolbar-label">Bracket</span>
         <div class="segmented" id="bracketMode">
-          <button type="button" class="seg active" data-mode="seeds">Seeds only</button>
-          <button type="button" class="seg" data-mode="results">Predicted results</button>
+          <button type="button" class="seg active" data-mode="seeds" title="Show the projected bracket matchups without picking game winners">Seeds only</button>
+          <button type="button" class="seg" data-mode="results" title="Play out one predicted bracket using the selected rating method">Play bracket once</button>
         </div>
-        <button id="simBtn" type="button" class="btn">Simulate 20,000 seasons</button>
+        <button id="simBtn" type="button" class="btn" title="Run 20,000 full-season simulations to estimate field and championship odds">Simulate 20,000 seasons for odds</button>
       </div>
       <p class="note" id="playoffNote"></p>
       <div id="simResults" class="sim-results"></div>
@@ -359,7 +359,7 @@
 
     <section id="tab-simdeep" class="panel hidden">
       <div class="toolbar">
-        <button id="simdeepRunSim" type="button" class="btn" style="margin-right: 0.5rem;">Run / Re-run simulation</button>
+        <button id="simdeepRunSim" type="button" class="btn" style="margin-right: 0.5rem;" title="Run 20,000 full-season simulations and analyze the outcomes">Run 20,000-season simulation</button>
         <!-- Format options mirror assets/formats.js. -->
         <select id="simdeepFormat" aria-label="Playoff format" style="margin-right: 0.5rem; width: auto; min-width: 120px;">
           <option value="12">12 team (current)</option>

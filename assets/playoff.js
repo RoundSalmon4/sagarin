@@ -1,7 +1,7 @@
 /* Playoff predictor: projected CFP field. Conference champions come from real
    conference standings built from the prefetched ESPN games. Draws either the
    current 12-team bracket or the 24-team bracket starting in 2027, seeds only
-   by default with an option to show predicted results.
+   by default with an option to play the bracket once.
 
    Format handling: the list of supported formats lives in assets/formats.js
    (SG.FORMATS). Code that only applies to the 12-team field is tagged
