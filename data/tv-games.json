@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
-  "fetched_at": "2026-12-21T13:10:30.780Z",
+  "fetched_at": "2026-12-23T06:17:37.986Z",
   "season": 2026,
   "startWeek": 17,
   "games": [
@@ -250,7 +250,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "2393",
       "awayId": "2026",
       "homeName": "MTSU",
@@ -260,9 +260,9 @@
       "tv": "ESPN",
       "venue": "Brooks Stadium (SC)",
       "city": "Conway, SC",
-      "spread": 7,
-      "details": "APP -7",
-      "overUnder": 49.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874408",
@@ -270,7 +270,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "326",
       "awayId": "2711",
       "homeName": "Texas St",
@@ -280,9 +280,9 @@
       "tv": "ESPN",
       "venue": "Albertsons Stadium",
       "city": "Boise, ID",
-      "spread": -14,
-      "details": "TXST -14",
-      "overUnder": 56.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874409",
@@ -290,7 +290,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "193",
       "awayId": "48",
       "homeName": "Miami OH",
@@ -300,9 +300,9 @@
       "tv": "ESPN",
       "venue": "Juan Ramón Loubriel Stadium",
       "city": "Bayamon",
-      "spread": 2.5,
-      "details": "DEL -2.5",
-      "overUnder": 55.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874410",
@@ -310,7 +310,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "290",
       "awayId": "2649",
       "homeName": "GA Southern",
@@ -320,17 +320,17 @@
       "tv": "ESPN",
       "venue": "Acrisure Bounce House",
       "city": "Orlando, FL",
-      "spread": -10.5,
-      "details": "GASO -10.5",
-      "overUnder": 53.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874411",
-      "date": "2026-12-23T01:30Z",
+      "date": "2026-12-23T01:40Z",
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "264",
       "awayId": "9",
       "homeName": "Washington",
@@ -340,9 +340,9 @@
       "tv": "ESPN",
       "venue": "Independence Stadium",
       "city": "Shreveport, LA",
-      "spread": -9.5,
-      "details": "WASH -9.5",
-      "overUnder": 49.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874412",
@@ -362,7 +362,7 @@
       "city": "New Orleans, LA",
       "spread": 3,
       "details": "UL -3",
-      "overUnder": 48.5
+      "overUnder": 49.5
     },
     {
       "id": "401874413",
@@ -420,9 +420,9 @@
       "tv": "ESPN",
       "venue": "Ford Center At The Star",
       "city": "Frisco, TX",
-      "spread": 3,
-      "details": "LIB -3",
-      "overUnder": 44.5
+      "spread": 3.5,
+      "details": "LIB -3.5",
+      "overUnder": 43.5
     },
     {
       "id": "401874415",
@@ -442,7 +442,7 @@
       "city": "Albuquerque, NM",
       "spread": 1.5,
       "details": "WYO -1.5",
-      "overUnder": 45.5
+      "overUnder": 46.5
     },
     {
       "id": "401874416",
@@ -462,7 +462,7 @@
       "city": "Honolulu, HI",
       "spread": -2.5,
       "details": "UNLV -2.5",
-      "overUnder": 51.5
+      "overUnder": 50.5
     },
     {
       "id": "401874417",
@@ -500,8 +500,8 @@
       "tv": "ESPN",
       "venue": "Fenway Park",
       "city": "Boston, MA",
-      "spread": 5.5,
-      "details": "JMU -5.5",
+      "spread": 4.5,
+      "details": "JMU -4.5",
       "overUnder": 51.5
     },
     {
@@ -542,7 +542,7 @@
       "city": "Mobile, AL",
       "spread": 3.5,
       "details": "MRSH -3.5",
-      "overUnder": 47.5
+      "overUnder": 46.5
     },
     {
       "id": "401874422",
@@ -580,8 +580,8 @@
       "tv": "ESPN",
       "venue": "Navy-Marine Corps Memorial Stadium",
       "city": "Annapolis, MD",
-      "spread": -2.5,
-      "details": "VT -2.5",
+      "spread": -1.5,
+      "details": "VT -1.5",
       "overUnder": 49.5
     },
     {
@@ -660,8 +660,8 @@
       "tv": "ESPN",
       "venue": "Alamodome",
       "city": "San Antonio, TX",
-      "spread": -3.5,
-      "details": "ORE -3.5",
+      "spread": -3,
+      "details": "ORE -3",
       "overUnder": 56.5
     },
     {
@@ -740,8 +740,8 @@
       "tv": "ESPN",
       "venue": "Raymond James Stadium",
       "city": "Tampa, FL",
-      "spread": 2.5,
-      "details": "FLA -2.5",
+      "spread": 3,
+      "details": "FLA -3",
       "overUnder": 47.5
     },
     {
@@ -802,7 +802,7 @@
       "city": "Houston, TX",
       "spread": -3,
       "details": "MIZ -3",
-      "overUnder": 41.5
+      "overUnder": 42.5
     },
     {
       "id": "401874320",
@@ -962,7 +962,7 @@
       "city": "Nashville, TN",
       "spread": -1.5,
       "details": "MTST -1.5",
-      "overUnder": 50.5
+      "overUnder": 51.5
     },
     {
       "id": "401874300",
@@ -1025,5 +1025,5 @@
       "overUnder": null
     }
   ],
-  "signature": "55bbbb9c"
+  "signature": "e974896a"
 }

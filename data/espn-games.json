@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football",
-  "fetched_at": "2026-12-21T13:09:34.094Z",
+  "fetched_at": "2026-12-23T06:17:37.366Z",
   "season": 2026,
   "teams": [
     {
@@ -20416,48 +20416,48 @@
       "date": "2026-12-21T16:00Z",
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "2393",
       "awayId": "2026",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 10,
+      "awayScore": 45
     },
     {
       "id": "401874408",
       "date": "2026-12-21T19:30Z",
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "326",
       "awayId": "2711",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 65,
+      "awayScore": 17
     },
     {
       "id": "401874409",
       "date": "2026-12-22T18:30Z",
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "193",
       "awayId": "48",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 28,
+      "awayScore": 9
     },
     {
       "id": "401874410",
       "date": "2026-12-22T22:00Z",
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "290",
       "awayId": "2649",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 21,
+      "awayScore": 13
     },
     {
       "id": "401874411",
-      "date": "2026-12-23T01:30Z",
+      "date": "2026-12-23T01:40Z",
       "seasonType": 3,
       "neutral": true,
       "completed": false,
@@ -21664,11 +21664,11 @@
       "pa": 28.917
     },
     "326": {
-      "oy": 512,
-      "pp": 38.08,
-      "gp": 12,
-      "dy": 392.25,
-      "pa": 30.25
+      "oy": 509.7,
+      "pp": 40.15,
+      "gp": 13,
+      "dy": 380.846,
+      "pa": 29.231
     },
     "328": {
       "oy": 329.2,
@@ -21769,11 +21769,11 @@
       "pa": 35.667
     },
     "2026": {
-      "oy": 375.2,
-      "pp": 23.92,
-      "gp": 12,
-      "dy": 360.667,
-      "pa": 22.667
+      "oy": 385.1,
+      "pp": 25.54,
+      "gp": 13,
+      "dy": 356.615,
+      "pa": 21.692
     },
     "2029": {
       "oy": 383.7,
@@ -22126,11 +22126,11 @@
       "pa": 21.143
     },
     "2393": {
-      "oy": 373.5,
-      "pp": 28.75,
-      "gp": 12,
-      "dy": 408.833,
-      "pa": 30.833
+      "oy": 368.5,
+      "pp": 27.31,
+      "gp": 13,
+      "dy": 416.154,
+      "pa": 31.923
     },
     "2400": {
       "oy": 267,
@@ -22560,11 +22560,11 @@
       "pa": 24.692
     },
     "2711": {
-      "oy": 355.1,
-      "pp": 28,
-      "gp": 12,
-      "dy": 349.167,
-      "pa": 20.167
+      "oy": 346.5,
+      "pp": 27.15,
+      "gp": 13,
+      "dy": 359.385,
+      "pa": 23.615
     },
     "2717": {
       "oy": 400.4,
@@ -22665,5 +22665,5 @@
       "pa": 25.111
     }
   },
-  "signature": "b63c2b1a"
+  "signature": "084c2f57"
 }
