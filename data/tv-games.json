@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
-  "fetched_at": "2026-12-23T06:17:37.986Z",
+  "fetched_at": "2026-12-24T06:15:30.038Z",
   "season": 2026,
   "startWeek": 17,
   "games": [
@@ -350,7 +350,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "55",
       "awayId": "309",
       "homeName": "Jax State",
@@ -360,9 +360,9 @@
       "tv": "ESPN",
       "venue": "Caesars Superdome",
       "city": "New Orleans, LA",
-      "spread": 3,
-      "details": "UL -3",
-      "overUnder": 49.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874413",
@@ -370,7 +370,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "2005",
       "awayId": "2636",
       "homeName": "Air Force",
@@ -380,9 +380,9 @@
       "tv": "ESPN",
       "venue": "Amon G. Carter Stadium",
       "city": "Fort Worth, TX",
-      "spread": -10,
-      "details": "AF -10",
-      "overUnder": 54.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401915245",
@@ -390,7 +390,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "204",
       "awayId": "24",
       "homeName": "Oregon St",
@@ -400,9 +400,9 @@
       "tv": "CW",
       "venue": "Snapdragon Stadium",
       "city": "San Diego, CA",
-      "spread": -1.5,
-      "details": "ORST -1.5",
-      "overUnder": 64.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874414",
@@ -410,7 +410,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "167",
       "awayId": "2335",
       "homeName": "New Mexico",
@@ -420,9 +420,9 @@
       "tv": "ESPN",
       "venue": "Ford Center At The Star",
       "city": "Frisco, TX",
-      "spread": 3.5,
-      "details": "LIB -3.5",
-      "overUnder": 43.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874415",
@@ -460,8 +460,8 @@
       "tv": "ESPN",
       "venue": "Clarence T.C. Ching Athletics Complex",
       "city": "Honolulu, HI",
-      "spread": -2.5,
-      "details": "UNLV -2.5",
+      "spread": -3,
+      "details": "UNLV -3",
       "overUnder": 50.5
     },
     {
@@ -482,7 +482,7 @@
       "city": "Bronx, NY",
       "spread": -2.5,
       "details": "NU -2.5",
-      "overUnder": 42.5
+      "overUnder": 43.5
     },
     {
       "id": "401874418",
@@ -660,8 +660,8 @@
       "tv": "ESPN",
       "venue": "Alamodome",
       "city": "San Antonio, TX",
-      "spread": -3,
-      "details": "ORE -3",
+      "spread": -3.5,
+      "details": "ORE -3.5",
       "overUnder": 56.5
     },
     {
@@ -900,8 +900,8 @@
       "tv": "ABC",
       "venue": "Gerald J. Ford Stadium",
       "city": "Dallas, TX",
-      "spread": 7.5,
-      "details": "MEM -7.5",
+      "spread": 8.5,
+      "details": "MEM -8.5",
       "overUnder": 55.5
     },
     {
@@ -920,8 +920,8 @@
       "tv": "CW",
       "venue": "Casino Del Sol Stadium",
       "city": "Tucson, AZ",
-      "spread": -10.5,
-      "details": "NDSU -10.5",
+      "spread": -10,
+      "details": "NDSU -10",
       "overUnder": 44.5
     },
     {
@@ -1025,5 +1025,5 @@
       "overUnder": null
     }
   ],
-  "signature": "e974896a"
+  "signature": "f7c7fbe7"
 }

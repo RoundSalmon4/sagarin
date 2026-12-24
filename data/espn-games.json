@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football",
-  "fetched_at": "2026-12-23T06:17:37.366Z",
+  "fetched_at": "2026-12-24T06:15:29.511Z",
   "season": 2026,
   "teams": [
     {
@@ -20460,44 +20460,44 @@
       "date": "2026-12-23T01:40Z",
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "264",
       "awayId": "9",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 41,
+      "awayScore": 23
     },
     {
       "id": "401874412",
       "date": "2026-12-23T19:00Z",
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "55",
       "awayId": "309",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 25,
+      "awayScore": 31
     },
     {
       "id": "401874413",
       "date": "2026-12-23T22:30Z",
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "2005",
       "awayId": "2636",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 31,
+      "awayScore": 7
     },
     {
       "id": "401915245",
       "date": "2026-12-24T00:30Z",
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "204",
       "awayId": "24",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 35,
+      "awayScore": 50
     },
     {
       "id": "401874414",
@@ -20838,11 +20838,11 @@
       "pa": 26.917
     },
     "9": {
-      "oy": 390.6,
-      "pp": 27.5,
-      "gp": 12,
-      "dy": 340.75,
-      "pa": 27.583
+      "oy": 382.2,
+      "pp": 27.15,
+      "gp": 13,
+      "dy": 341.923,
+      "pa": 28.615
     },
     "12": {
       "oy": 431.7,
@@ -20950,10 +20950,10 @@
       "pa": 30.583
     },
     "48": {
-      "oy": 407.8,
-      "pp": 29.42,
-      "gp": 12,
-      "dy": 405.833,
+      "oy": 408.4,
+      "pp": 27.85,
+      "gp": 13,
+      "dy": 405.846,
       "pa": 28
     },
     "50": {
@@ -21314,11 +21314,11 @@
       "pa": 27
     },
     "193": {
-      "oy": 367.1,
-      "pp": 27.42,
-      "gp": 12,
-      "dy": 361.583,
-      "pa": 23.667
+      "oy": 370.1,
+      "pp": 27.46,
+      "gp": 13,
+      "dy": 365.692,
+      "pa": 22.538
     },
     "194": {
       "oy": 449.9,
@@ -21545,11 +21545,11 @@
       "pa": 26.667
     },
     "264": {
-      "oy": 368.9,
-      "pp": 26.5,
-      "gp": 12,
-      "dy": 350.667,
-      "pa": 21.833
+      "oy": 367.9,
+      "pp": 27.62,
+      "gp": 13,
+      "dy": 345.308,
+      "pa": 21.923
     },
     "265": {
       "oy": 338.9,
@@ -21601,11 +21601,11 @@
       "pa": 23.583
     },
     "290": {
-      "oy": 420.3,
-      "pp": 30.77,
-      "gp": 13,
-      "dy": 301.077,
-      "pa": 17
+      "oy": 411.8,
+      "pp": 30.07,
+      "gp": 14,
+      "dy": 292.857,
+      "pa": 16.714
     },
     "295": {
       "oy": 288.8,
@@ -22497,11 +22497,11 @@
       "pa": 31.75
     },
     "2649": {
-      "oy": 434.9,
-      "pp": 31.77,
-      "gp": 13,
-      "dy": 299.385,
-      "pa": 20.538
+      "oy": 417.1,
+      "pp": 30.43,
+      "gp": 14,
+      "dy": 299.5,
+      "pa": 20.571
     },
     "2653": {
       "oy": 328.3,
@@ -22665,5 +22665,5 @@
       "pa": 25.111
     }
   },
-  "signature": "084c2f57"
+  "signature": "335ed66b"
 }
