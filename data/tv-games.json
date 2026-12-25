@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
-  "fetched_at": "2026-12-24T06:15:30.038Z",
+  "fetched_at": "2026-12-25T06:03:16.091Z",
   "season": 2026,
   "startWeek": 17,
   "games": [
@@ -430,7 +430,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "2655",
       "awayId": "2751",
       "homeName": "Tulane",
@@ -440,9 +440,9 @@
       "tv": "ESPN",
       "venue": "University Stadium (NM)",
       "city": "Albuquerque, NM",
-      "spread": 1.5,
-      "details": "WYO -1.5",
-      "overUnder": 46.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874416",
@@ -450,7 +450,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "2439",
       "awayId": "21",
       "homeName": "UNLV",
@@ -460,9 +460,9 @@
       "tv": "ESPN",
       "venue": "Clarence T.C. Ching Athletics Complex",
       "city": "Honolulu, HI",
-      "spread": -3,
-      "details": "UNLV -3",
-      "overUnder": 50.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874417",
@@ -482,7 +482,7 @@
       "city": "Bronx, NY",
       "spread": -2.5,
       "details": "NU -2.5",
-      "overUnder": 43.5
+      "overUnder": 42.5
     },
     {
       "id": "401874418",
@@ -500,9 +500,9 @@
       "tv": "ESPN",
       "venue": "Fenway Park",
       "city": "Boston, MA",
-      "spread": 4.5,
-      "details": "JMU -4.5",
-      "overUnder": 51.5
+      "spread": 5.5,
+      "details": "JMU -5.5",
+      "overUnder": 50.5
     },
     {
       "id": "401874419",
@@ -520,8 +520,8 @@
       "tv": "ABC",
       "venue": "Bank of America Stadium",
       "city": "Charlotte, NC",
-      "spread": -6.5,
-      "details": "UNC -6.5",
+      "spread": -7,
+      "details": "UNC -7",
       "overUnder": 47.5
     },
     {
@@ -542,7 +542,7 @@
       "city": "Mobile, AL",
       "spread": 3.5,
       "details": "MRSH -3.5",
-      "overUnder": 46.5
+      "overUnder": 45.5
     },
     {
       "id": "401874422",
@@ -560,8 +560,8 @@
       "tv": "ABC",
       "venue": "Mountain America Stadium",
       "city": "Tempe, AZ",
-      "spread": -3,
-      "details": "UCF -3",
+      "spread": -3.5,
+      "details": "UCF -3.5",
       "overUnder": 41.5
     },
     {
@@ -582,7 +582,7 @@
       "city": "Annapolis, MD",
       "spread": -1.5,
       "details": "VT -1.5",
-      "overUnder": 49.5
+      "overUnder": 48.5
     },
     {
       "id": "401915453",
@@ -660,9 +660,9 @@
       "tv": "ESPN",
       "venue": "Alamodome",
       "city": "San Antonio, TX",
-      "spread": -3.5,
-      "details": "ORE -3.5",
-      "overUnder": 56.5
+      "spread": -3,
+      "details": "ORE -3",
+      "overUnder": 57.5
     },
     {
       "id": "401874427",
@@ -742,7 +742,7 @@
       "city": "Tampa, FL",
       "spread": 3,
       "details": "FLA -3",
-      "overUnder": 47.5
+      "overUnder": 46.5
     },
     {
       "id": "401874396",
@@ -782,7 +782,7 @@
       "city": "Las Vegas, NV",
       "spread": 1.5,
       "details": "USC -1.5",
-      "overUnder": 61.5
+      "overUnder": 62.5
     },
     {
       "id": "401874431",
@@ -820,8 +820,8 @@
       "tv": "TNT",
       "venue": "AT&T Stadium",
       "city": "Arlington, TX",
-      "spread": -9.5,
-      "details": "ND -9.5",
+      "spread": -10,
+      "details": "ND -10",
       "overUnder": 43.5
     },
     {
@@ -862,7 +862,7 @@
       "city": "Pasadena, CA",
       "spread": 3,
       "details": "TEX -3",
-      "overUnder": 51.5
+      "overUnder": 50.5
     },
     {
       "id": "401874432",
@@ -1025,5 +1025,5 @@
       "overUnder": null
     }
   ],
-  "signature": "f7c7fbe7"
+  "signature": "df7c8d3d"
 }
