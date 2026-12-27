@@ -15,18 +15,18 @@
     "Boise State": 100000
   },
   "champ": {
-    "Notre Dame": 22157,
-    "Georgia": 32276,
-    "Ohio State": 13091,
-    "Texas": 11781,
-    "Miami-Florida": 4632,
-    "Indiana": 2081,
-    "Mississippi": 1354,
-    "Wake Forest": 2979,
-    "Alabama": 4608,
-    "Tennessee": 2019,
-    "Utah": 2969,
-    "Boise State": 53
+    "Georgia": 32424,
+    "Ohio State": 13008,
+    "Tennessee": 1957,
+    "Notre Dame": 22454,
+    "Texas": 11664,
+    "Alabama": 4680,
+    "Miami-Florida": 4565,
+    "Wake Forest": 2907,
+    "Mississippi": 1322,
+    "Utah": 2990,
+    "Indiana": 1991,
+    "Boise State": 38
   },
   "bcs": {
     "source": [
@@ -37,8 +37,8 @@
       "https://masseyratings.com/cf/ratings",
       "https://wolferatings.com/ratings.htm"
     ],
-    "fetched_at": "2026-12-21T13:03:41.706Z",
-    "signature": "91b31c55",
+    "fetched_at": "2026-12-23T03:13:37.711Z",
+    "signature": "a60a6924",
     "top3": [
       {
         "rank": 1,

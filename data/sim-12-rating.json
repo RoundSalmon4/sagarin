@@ -3,30 +3,30 @@
   "field": {
     "Georgia": 100000,
     "Utah": 100000,
-    "Notre Dame": 100000,
     "Wake Forest": 100000,
+    "Notre Dame": 100000,
     "Tennessee": 100000,
+    "Iowa": 100000,
     "Texas": 100000,
     "Indiana": 100000,
-    "Iowa": 100000,
     "Miami-Florida": 100000,
-    "Texas Tech": 100000,
     "BYU": 100000,
+    "Texas Tech": 100000,
     "Boise State": 100000
   },
   "champ": {
-    "Georgia": 44161,
-    "Miami-Florida": 2177,
-    "Tennessee": 5627,
-    "Wake Forest": 7487,
-    "Texas": 8843,
-    "Notre Dame": 16854,
-    "Utah": 6671,
-    "Iowa": 2813,
-    "Indiana": 2433,
-    "Texas Tech": 1943,
-    "BYU": 978,
-    "Boise State": 13
+    "Iowa": 4065,
+    "Notre Dame": 13439,
+    "Texas": 7931,
+    "Georgia": 47850,
+    "Wake Forest": 11483,
+    "Tennessee": 4234,
+    "Utah": 6384,
+    "Indiana": 831,
+    "Miami-Florida": 1753,
+    "Texas Tech": 990,
+    "BYU": 1037,
+    "Boise State": 3
   },
   "bcs": {
     "source": [
@@ -37,8 +37,8 @@
       "https://masseyratings.com/cf/ratings",
       "https://wolferatings.com/ratings.htm"
     ],
-    "fetched_at": "2026-12-21T13:03:41.706Z",
-    "signature": "91b31c55",
+    "fetched_at": "2026-12-23T03:13:37.711Z",
+    "signature": "a60a6924",
     "top3": [
       {
         "rank": 1,
