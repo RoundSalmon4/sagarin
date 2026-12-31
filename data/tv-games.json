@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
-  "fetched_at": "2026-12-30T06:17:35.234Z",
+  "fetched_at": "2026-12-31T06:16:08.795Z",
   "season": 2026,
   "startWeek": 19,
   "games": [
@@ -670,7 +670,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "2",
       "awayId": "97",
       "homeName": "Auburn",
@@ -680,9 +680,9 @@
       "tv": "ESPN",
       "venue": "EverBank Stadium",
       "city": "Jacksonville, FL",
-      "spread": -14,
-      "details": "AUB -14",
-      "overUnder": 50.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874428",
@@ -690,7 +690,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "96",
       "awayId": "213",
       "homeName": "Kentucky",
@@ -700,9 +700,9 @@
       "tv": "ESPN",
       "venue": "Nissan Stadium",
       "city": "Nashville, TN",
-      "spread": -1.5,
-      "details": "UK -1.5",
-      "overUnder": 42.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874299",
@@ -710,7 +710,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "254",
       "awayId": "2390",
       "homeName": "Utah",
@@ -720,9 +720,9 @@
       "tv": "TNT",
       "venue": "State Farm Stadium",
       "city": "Glendale, AZ",
-      "spread": -1.5,
-      "details": "UTAH -1.5",
-      "overUnder": 63.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874429",
@@ -760,8 +760,8 @@
       "tv": "CBS",
       "venue": "Sun Bowl",
       "city": "El Paso, TX",
-      "spread": -7.5,
-      "details": "UCLA -7.5",
+      "spread": -10,
+      "details": "UCLA -10",
       "overUnder": 48.5
     },
     {
@@ -782,7 +782,7 @@
       "city": "Las Vegas, NV",
       "spread": -3.5,
       "details": "MISS -3.5",
-      "overUnder": 67.5
+      "overUnder": 68.5
     },
     {
       "id": "401874431",
@@ -800,8 +800,8 @@
       "tv": "ESPN",
       "venue": "Reliant Stadium",
       "city": "Houston, TX",
-      "spread": -3,
-      "details": "MIZ -3",
+      "spread": -2.5,
+      "details": "MIZ -2.5",
       "overUnder": 42.5
     },
     {
@@ -900,8 +900,8 @@
       "tv": "ABC",
       "venue": "Gerald J. Ford Stadium",
       "city": "Dallas, TX",
-      "spread": 10,
-      "details": "MEM -10",
+      "spread": 10.5,
+      "details": "MEM -10.5",
       "overUnder": 55.5
     },
     {
@@ -940,8 +940,8 @@
       "tv": "ABC",
       "venue": "Simmons Bank Liberty Stadium",
       "city": "Memphis, TN",
-      "spread": -6.5,
-      "details": "LSU -6.5",
+      "spread": -7,
+      "details": "LSU -7",
       "overUnder": 52.5
     },
     {
@@ -991,9 +991,9 @@
       "seasonType": 3,
       "neutral": true,
       "completed": false,
-      "homeId": "-1",
+      "homeId": "254",
       "awayId": "-2",
-      "homeName": "TBD",
+      "homeName": "Utah",
       "awayName": "TBD",
       "homeScore": null,
       "awayScore": null,
@@ -1025,5 +1025,5 @@
       "overUnder": null
     }
   ],
-  "signature": "c403a75c"
+  "signature": "152527e8"
 }

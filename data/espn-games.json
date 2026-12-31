@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football",
-  "fetched_at": "2026-12-30T06:17:34.981Z",
+  "fetched_at": "2026-12-31T06:16:08.202Z",
   "season": 2026,
   "teams": [
     {
@@ -2181,6 +2181,12 @@
       "displayName": "Rio Grande Red Storm",
       "location": "Rio Grande",
       "abbreviation": "RIO"
+    },
+    {
+      "id": "-2",
+      "displayName": "TBD",
+      "location": "TBD",
+      "abbreviation": "TBD"
     }
   ],
   "games": [
@@ -20647,33 +20653,33 @@
       "date": "2026-12-30T16:30Z",
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "2",
       "awayId": "97",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 61,
+      "awayScore": 17
     },
     {
       "id": "401874428",
       "date": "2026-12-30T20:00Z",
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "96",
       "awayId": "213",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 20,
+      "awayScore": 27
     },
     {
       "id": "401874299",
       "date": "2026-12-31T00:30Z",
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "254",
       "awayId": "2390",
-      "homeScore": null,
-      "awayScore": null
+      "homeScore": 35,
+      "awayScore": 18
     },
     {
       "id": "401874429",
@@ -20806,6 +20812,17 @@
       "awayId": "2571",
       "homeScore": null,
       "awayScore": null
+    },
+    {
+      "id": "401874301",
+      "date": "2027-01-16T00:30Z",
+      "seasonType": 3,
+      "neutral": true,
+      "completed": false,
+      "homeId": "254",
+      "awayId": "-2",
+      "homeScore": null,
+      "awayScore": null
     }
   ],
   "stats": {
@@ -20841,7 +20858,7 @@
       "oy": 382.2,
       "pp": 27.15,
       "gp": 13,
-      "dy": 341.923,
+      "dy": 342.308,
       "pa": 28.615
     },
     "12": {
@@ -21202,11 +21219,11 @@
       "pa": 17.538
     },
     "151": {
-      "oy": 347.9,
-      "pp": 21.25,
-      "gp": 12,
-      "dy": 322.917,
-      "pa": 22.833
+      "oy": 353.8,
+      "pp": 21.69,
+      "gp": 13,
+      "dy": 336.385,
+      "pa": 23.769
     },
     "152": {
       "oy": 385.2,
@@ -21335,11 +21352,11 @@
       "pa": 24.25
     },
     "197": {
-      "oy": 519.3,
-      "pp": 41.75,
-      "gp": 12,
-      "dy": 400.5,
-      "pa": 30.917
+      "oy": 511.6,
+      "pp": 41.92,
+      "gp": 13,
+      "dy": 394.538,
+      "pa": 30.154
     },
     "201": {
       "oy": 348.4,
@@ -21412,11 +21429,11 @@
       "pa": 24
     },
     "228": {
-      "oy": 336.5,
+      "oy": 335.5,
       "pp": 20.92,
-      "gp": 12,
-      "dy": 330.083,
-      "pa": 19.417
+      "gp": 13,
+      "dy": 336.923,
+      "pa": 21.308
     },
     "231": {
       "oy": 321.8,
@@ -21475,11 +21492,11 @@
       "pa": 19.5
     },
     "248": {
-      "oy": 478.3,
-      "pp": 34.58,
-      "gp": 12,
-      "dy": 386.083,
-      "pa": 24.333
+      "oy": 468.7,
+      "pp": 33.15,
+      "gp": 13,
+      "dy": 388.462,
+      "pa": 25.385
     },
     "249": {
       "oy": 486.9,
@@ -21545,7 +21562,7 @@
       "pa": 27.231
     },
     "264": {
-      "oy": 367.9,
+      "oy": 368.3,
       "pp": 27.62,
       "gp": 13,
       "dy": 345.308,
@@ -22280,11 +22297,11 @@
       "pa": 47.5
     },
     "2483": {
-      "oy": 417.3,
-      "pp": 34.17,
-      "gp": 12,
-      "dy": 334.167,
-      "pa": 20.5
+      "oy": 417.2,
+      "pp": 34.46,
+      "gp": 13,
+      "dy": 335.692,
+      "pa": 20.154
     },
     "2502": {
       "oy": 337.2,
@@ -22385,11 +22402,11 @@
       "pa": 34.583
     },
     "2579": {
-      "oy": 412.8,
-      "pp": 28.42,
-      "gp": 12,
-      "dy": 361.75,
-      "pa": 25
+      "oy": 419.3,
+      "pp": 28.92,
+      "gp": 13,
+      "dy": 366.538,
+      "pa": 25.154
     },
     "2582": {
       "oy": 386.8,
@@ -22665,5 +22682,5 @@
       "pa": 25.111
     }
   },
-  "signature": "efb9636d"
+  "signature": "369623de"
 }
