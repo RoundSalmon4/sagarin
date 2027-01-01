@@ -1,6 +1,6 @@
 {
   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard",
-  "fetched_at": "2026-12-31T06:16:08.795Z",
+  "fetched_at": "2027-01-01T06:03:13.719Z",
   "season": 2026,
   "startWeek": 19,
   "games": [
@@ -730,7 +730,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "158",
       "awayId": "57",
       "homeName": "Nebraska",
@@ -740,9 +740,9 @@
       "tv": "ESPN",
       "venue": "Raymond James Stadium",
       "city": "Tampa, FL",
-      "spread": 2.5,
-      "details": "FLA -2.5",
-      "overUnder": 47.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874396",
@@ -750,7 +750,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "26",
       "awayId": "2567",
       "homeName": "UCLA",
@@ -760,9 +760,9 @@
       "tv": "CBS",
       "venue": "Sun Bowl",
       "city": "El Paso, TX",
-      "spread": -10,
-      "details": "UCLA -10",
-      "overUnder": 48.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874430",
@@ -770,7 +770,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "145",
       "awayId": "30",
       "homeName": "Ole Miss",
@@ -780,9 +780,9 @@
       "tv": "ESPN",
       "venue": "Allegiant Stadium",
       "city": "Las Vegas, NV",
-      "spread": -3.5,
-      "details": "MISS -3.5",
-      "overUnder": 68.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874431",
@@ -790,7 +790,7 @@
       "week": 1,
       "seasonType": 3,
       "neutral": true,
-      "completed": false,
+      "completed": true,
       "homeId": "142",
       "awayId": "239",
       "homeName": "Missouri",
@@ -800,9 +800,9 @@
       "tv": "ESPN",
       "venue": "Reliant Stadium",
       "city": "Houston, TX",
-      "spread": -2.5,
-      "details": "MIZ -2.5",
-      "overUnder": 42.5
+      "spread": null,
+      "details": "",
+      "overUnder": null
     },
     {
       "id": "401874320",
@@ -820,9 +820,9 @@
       "tv": "TNT",
       "venue": "AT&T Stadium",
       "city": "Arlington, TX",
-      "spread": -10,
-      "details": "ND -10",
-      "overUnder": 43.5
+      "spread": -10.5,
+      "details": "ND -10.5",
+      "overUnder": 44.5
     },
     {
       "id": "401874342",
@@ -902,7 +902,7 @@
       "city": "Dallas, TX",
       "spread": 10.5,
       "details": "MEM -10.5",
-      "overUnder": 55.5
+      "overUnder": 54.5
     },
     {
       "id": "401923399",
@@ -1025,5 +1025,5 @@
       "overUnder": null
     }
   ],
-  "signature": "152527e8"
+  "signature": "c5ed4a67"
 }
